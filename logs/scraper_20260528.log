@@ -1,0 +1,640 @@
+2026-05-28 15:32:35 [INFO] scrapers.news_scraper: [Page 1] Fetching: https://motosaigon.vn/tin-tuc
+2026-05-28 15:32:37 [INFO] scrapers.base_scraper: GET https://motosaigon.vn/tin-tuc
+2026-05-28 15:32:38 [ERROR] scrapers.news_scraper: Failed on page 1: 404 Client Error: Not Found for url: https://motosaigon.vn/tin-tuc
+2026-05-28 15:32:38 [INFO] scrapers.news_scraper: Total articles scraped: 0
+2026-05-28 15:37:21 [INFO] scrapers.news_scraper: [Page 1] Fetching: https://motosaigon.vn
+2026-05-28 15:37:23 [INFO] scrapers.base_scraper: GET https://motosaigon.vn
+2026-05-28 15:37:23 [INFO] scrapers.news_scraper: Found 0 articles on page 1
+2026-05-28 15:37:23 [INFO] scrapers.news_scraper: No next page found, stopping.
+2026-05-28 15:37:23 [INFO] scrapers.news_scraper: Total articles scraped: 0
+2026-05-28 16:04:12 [INFO] main: === MotoVN Data Collection START ===
+2026-05-28 16:04:12 [INFO] main: --- Scraping: HONDA ---
+2026-05-28 16:04:12 [WARNING] main: No data returned from honda
+2026-05-28 16:04:12 [INFO] main: --- Scraping: YAMAHA ---
+2026-05-28 16:04:12 [WARNING] main: No data returned from yamaha
+2026-05-28 16:04:12 [INFO] main: --- Scraping: KAWASAKI ---
+2026-05-28 16:04:12 [WARNING] main: No data returned from kawasaki
+2026-05-28 16:04:12 [INFO] main: --- Scraping: TRIUMPH ---
+2026-05-28 16:04:12 [WARNING] main: No data returned from triumph
+2026-05-28 16:04:12 [INFO] main: --- Scraping: DUCATI ---
+2026-05-28 16:04:12 [WARNING] main: No data returned from ducati
+2026-05-28 16:04:12 [INFO] main: --- Scraping: APRILIA ---
+2026-05-28 16:04:12 [WARNING] main: No data returned from aprilia
+2026-05-28 16:04:12 [INFO] main: --- Scraping: HARLEY ---
+2026-05-28 16:04:12 [WARNING] main: No data returned from harley
+2026-05-28 16:04:12 [INFO] main: --- Scraping: ROYAL_ENFIELD ---
+2026-05-28 16:04:12 [WARNING] main: No data returned from royal_enfield
+2026-05-28 16:04:12 [INFO] main: --- Scraping: CFMOTO ---
+2026-05-28 16:04:12 [WARNING] main: No data returned from cfmoto
+2026-05-28 16:04:12 [INFO] main: --- Scraping: MOTO_GUZZI ---
+2026-05-28 16:04:12 [WARNING] main: No data returned from moto_guzzi
+2026-05-28 16:06:31 [INFO] main: === MotoVN Data Collection START ===
+2026-05-28 16:06:31 [INFO] main: --- Scraping: HONDA ---
+2026-05-28 16:06:31 [WARNING] main: No data returned from honda
+2026-05-28 16:06:31 [INFO] main: --- Scraping: YAMAHA ---
+2026-05-28 16:06:31 [WARNING] main: No data returned from yamaha
+2026-05-28 16:06:31 [INFO] main: --- Scraping: KAWASAKI ---
+2026-05-28 16:06:31 [WARNING] main: No data returned from kawasaki
+2026-05-28 16:06:31 [INFO] main: --- Scraping: TRIUMPH ---
+2026-05-28 16:06:31 [WARNING] main: No data returned from triumph
+2026-05-28 16:06:31 [INFO] main: --- Scraping: DUCATI ---
+2026-05-28 16:06:31 [WARNING] main: No data returned from ducati
+2026-05-28 16:06:31 [INFO] main: --- Scraping: APRILIA ---
+2026-05-28 16:06:31 [WARNING] main: No data returned from aprilia
+2026-05-28 16:06:31 [INFO] main: --- Scraping: HARLEY ---
+2026-05-28 16:06:31 [WARNING] main: No data returned from harley
+2026-05-28 16:06:31 [INFO] main: --- Scraping: ROYAL_ENFIELD ---
+2026-05-28 16:06:31 [WARNING] main: No data returned from royal_enfield
+2026-05-28 16:06:31 [INFO] main: --- Scraping: CFMOTO ---
+2026-05-28 16:06:31 [WARNING] main: No data returned from cfmoto
+2026-05-28 16:06:31 [INFO] main: --- Scraping: MOTO_GUZZI ---
+2026-05-28 16:06:31 [WARNING] main: No data returned from moto_guzzi
+2026-05-28 16:20:31 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham#xe-mo-to
+2026-05-28 16:20:32 [INFO] scrapers.honda_scraper: [honda] Found 34 cards
+2026-05-28 16:20:34 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/adv350?category=2 
+2026-05-28 16:20:34 [INFO] scrapers.honda_scraper:   → ADV350 | 165990000.0 VND
+2026-05-28 16:20:36 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/sh350i?category=2 
+2026-05-28 16:20:37 [INFO] scrapers.honda_scraper:   → SH350i | 151190000.0 VND
+2026-05-28 16:20:39 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/sh-mode-125?category=2 
+2026-05-28 16:20:39 [INFO] scrapers.honda_scraper:   → Sh mode 125 | 57132000.0 VND
+2026-05-28 16:20:41 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/vario-160?category=2 
+2026-05-28 16:20:42 [INFO] scrapers.honda_scraper:   → Vario 160 | 51990000.0 VND
+2026-05-28 16:20:44 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/air-blade-160125?category=2 
+2026-05-28 16:20:44 [INFO] scrapers.honda_scraper:   → Air Blade 160/125 | 42208363.0 VND
+2026-05-28 16:20:46 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/vario-125?category=2 
+2026-05-28 16:20:47 [INFO] scrapers.honda_scraper:   → Vario 125 | 40735637.0 VND
+2026-05-28 16:20:49 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/vision?category=2 
+2026-05-28 16:20:49 [INFO] scrapers.honda_scraper:   → Vision | 31310182.0 VND
+2026-05-28 16:20:51 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/lead-abs?category=2 
+2026-05-28 16:20:52 [INFO] scrapers.honda_scraper:   → LEAD ABS | 39557455.0 VND
+2026-05-28 16:20:54 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/sh160i125i?category=2 
+2026-05-28 16:20:54 [INFO] scrapers.honda_scraper:   → SH160i/125i | 76473818.0 VND
+2026-05-28 16:20:56 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/super-cub-c125?category=1 
+2026-05-28 16:20:57 [INFO] scrapers.honda_scraper:   → Super Cub C125 | 86292000.0 VND
+2026-05-28 16:20:59 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/ct125?category=1 
+2026-05-28 16:20:59 [INFO] scrapers.honda_scraper:   → CT125 | 85801091.0 VND
+2026-05-28 16:21:01 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/future-125-fi?category=1 
+2026-05-28 16:21:02 [INFO] scrapers.honda_scraper:   → Future 125 FI | 30524727.0 VND
+2026-05-28 16:21:04 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/wave-alpha-phien-ban-co-dien?category=1 
+2026-05-28 16:21:04 [INFO] scrapers.honda_scraper:   → Wave Alpha phiên bản cổ điển | 18939273.0 VND
+2026-05-28 16:21:06 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/blade?category=1 
+2026-05-28 16:21:06 [INFO] scrapers.honda_scraper:   → Blade | 18900000.0 VND
+2026-05-28 16:21:08 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/wave-alpha-110?category=1 
+2026-05-28 16:21:09 [INFO] scrapers.honda_scraper:   → Wave Alpha 110 | 17859273.0 VND
+2026-05-28 16:21:11 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/wave-rsx?category=1 
+2026-05-28 16:21:12 [INFO] scrapers.honda_scraper:   → Wave RSX | 22032000.0 VND
+2026-05-28 16:21:14 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr150r?category=3 
+2026-05-28 16:21:14 [INFO] scrapers.honda_scraper:   → CBR150R | 72290000.0 VND
+2026-05-28 16:21:16 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/winner-r?category=3 
+2026-05-28 16:21:17 [INFO] scrapers.honda_scraper:   → WINNER R | 46160000.0 VND
+2026-05-28 16:21:19 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/gold-wing-2025?category=4 
+2026-05-28 16:21:19 [INFO] scrapers.honda_scraper:   → Gold Wing 2025 | 1231500000.0 VND
+2026-05-28 16:21:21 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-05-28 16:21:21 [INFO] scrapers.honda_scraper:   → CBR1000RR-R Fireblade SP 2024 | 1051000000.0 VND
+2026-05-28 16:21:23 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2025-ban-adventure-sports?category=4 
+2026-05-28 16:21:24 [INFO] scrapers.honda_scraper:   → Africa Twin 2025 - Bản Adventure Sports | 620990000.0 VND
+2026-05-28 16:21:26 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2025-ban-tieu-chuan?category=4 
+2026-05-28 16:21:26 [INFO] scrapers.honda_scraper:   → Africa Twin 2025 - Bản Tiêu chuẩn | 540990000.0 VND
+2026-05-28 16:21:28 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000r-2023?category=4 
+2026-05-28 16:21:29 [INFO] scrapers.honda_scraper:   → CB1000R 2023 | 510500000.0 VND
+2026-05-28 16:21:31 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-1100-2025?category=4 
+2026-05-28 16:21:31 [INFO] scrapers.honda_scraper:   → Rebel 1100 2025 | 399990000.0 VND
+2026-05-28 16:21:33 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000-hornet?category=4 
+2026-05-28 16:21:34 [INFO] scrapers.honda_scraper:   → CB1000 Hornet | 339900000.0 VND
+2026-05-28 16:21:36 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/transalp-2025?category=4 
+2026-05-28 16:21:36 [INFO] scrapers.honda_scraper:   → Transalp 2025 | 299990000.0 VND
+2026-05-28 16:21:38 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr650r-2024?category=4 
+2026-05-28 16:21:39 [INFO] scrapers.honda_scraper:   → CBR650R 2024 | 264990000.0 VND
+2026-05-28 16:21:41 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb650r-2024?category=4 
+2026-05-28 16:21:41 [INFO] scrapers.honda_scraper:   → CB650R 2024 | 256990000.0 VND
+2026-05-28 16:21:43 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/nx500?category=4 
+2026-05-28 16:21:43 [INFO] scrapers.honda_scraper:   → NX500 | 194290000.0 VND
+2026-05-28 16:21:45 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr500r-2024?category=4 
+2026-05-28 16:21:46 [INFO] scrapers.honda_scraper:   → CBR500R 2024 | 192990000.0 VND
+2026-05-28 16:21:48 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb500-hornet?category=4 
+2026-05-28 16:21:49 [INFO] scrapers.honda_scraper:   → CB500 Hornet | 184990000.0 VND
+2026-05-28 16:21:51 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-500-2025?category=4 
+2026-05-28 16:21:51 [INFO] scrapers.honda_scraper:   → REBEL 500 2025 | 181300000.0 VND
+2026-05-28 16:21:53 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cl500?category=4 
+2026-05-28 16:21:53 [INFO] scrapers.honda_scraper:   → CL500 | 180990000.0 VND
+2026-05-28 16:21:55 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb350-hness?category=4 
+2026-05-28 16:21:56 [INFO] scrapers.honda_scraper:   → CB350 H'ness | 129990000.0 VND
+2026-05-28 16:21:56 [INFO] scrapers.honda_scraper: [honda] Total: 34 models
+2026-05-28 16:21:56 [INFO] utils.exporter: Saved 34 rows → data/raw\honda.csv
+2026-05-28 16:31:35 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham#xe-mo-to
+2026-05-28 16:31:35 [INFO] scrapers.honda_scraper: [honda] Found 34 cards total
+2026-05-28 16:31:37 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/gold-wing-2025?category=4 
+2026-05-28 16:31:38 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at gold-wing-2025?category=4 
+2026-05-28 16:31:38 [INFO] scrapers.honda_scraper:   → Gold Wing 2025                      | 1231500000.0 | touring
+2026-05-28 16:31:40 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-05-28 16:31:40 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-05-28 16:31:40 [INFO] scrapers.honda_scraper:   → CBR1000RR-R Fireblade SP 2024       | 1051000000.0 | sport
+2026-05-28 16:31:42 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2025-ban-adventure-sports?category=4 
+2026-05-28 16:31:42 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at africa-twin-2025-ban-adventure-sports?category=4 
+2026-05-28 16:31:42 [INFO] scrapers.honda_scraper:   → Africa Twin 2025 - Bản Adventure Sports | 620990000.0 | sport
+2026-05-28 16:31:44 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2025-ban-tieu-chuan?category=4 
+2026-05-28 16:31:45 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at africa-twin-2025-ban-tieu-chuan?category=4 
+2026-05-28 16:31:45 [INFO] scrapers.honda_scraper:   → Africa Twin 2025 - Bản Tiêu chuẩn   | 540990000.0 | adventure
+2026-05-28 16:31:47 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000r-2023?category=4 
+2026-05-28 16:31:47 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb1000r-2023?category=4 
+2026-05-28 16:31:47 [INFO] scrapers.honda_scraper:   → CB1000R 2023                        | 510500000.0 | naked
+2026-05-28 16:31:49 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-1100-2025?category=4 
+2026-05-28 16:31:50 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at rebel-1100-2025?category=4 
+2026-05-28 16:31:50 [INFO] scrapers.honda_scraper:   → Rebel 1100 2025                     | 399990000.0 | cruiser
+2026-05-28 16:31:52 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000-hornet?category=4 
+2026-05-28 16:31:52 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cb1000-hornet?category=4 
+2026-05-28 16:31:52 [INFO] scrapers.honda_scraper:   → CB1000 Hornet                       | 339900000.0 | naked
+2026-05-28 16:31:54 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/transalp-2025?category=4 
+2026-05-28 16:31:54 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at transalp-2025?category=4 
+2026-05-28 16:31:54 [INFO] scrapers.honda_scraper:   → Transalp 2025                       | 299990000.0 | adventure
+2026-05-28 16:31:56 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr650r-2024?category=4 
+2026-05-28 16:31:57 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr650r-2024?category=4 
+2026-05-28 16:31:57 [INFO] scrapers.honda_scraper:   → CBR650R 2024                        | 264990000.0 | sport
+2026-05-28 16:31:59 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb650r-2024?category=4 
+2026-05-28 16:31:59 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb650r-2024?category=4 
+2026-05-28 16:31:59 [INFO] scrapers.honda_scraper:   → CB650R 2024                         | 256990000.0 | naked
+2026-05-28 16:32:01 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/nx500?category=4 
+2026-05-28 16:32:02 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at nx500?category=4 
+2026-05-28 16:32:02 [INFO] scrapers.honda_scraper:   → NX500                               | 194290000.0 | adventure
+2026-05-28 16:32:04 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr500r-2024?category=4 
+2026-05-28 16:32:04 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr500r-2024?category=4 
+2026-05-28 16:32:04 [INFO] scrapers.honda_scraper:   → CBR500R 2024                        | 192990000.0 | sport
+2026-05-28 16:32:06 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb500-hornet?category=4 
+2026-05-28 16:32:06 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb500-hornet?category=4 
+2026-05-28 16:32:06 [INFO] scrapers.honda_scraper:   → CB500 Hornet                        | 184990000.0 | naked
+2026-05-28 16:32:08 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-500-2025?category=4 
+2026-05-28 16:32:09 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at rebel-500-2025?category=4 
+2026-05-28 16:32:09 [INFO] scrapers.honda_scraper:   → REBEL 500 2025                      | 181300000.0 | cruiser
+2026-05-28 16:32:11 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cl500?category=4 
+2026-05-28 16:32:11 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cl500?category=4 
+2026-05-28 16:32:11 [INFO] scrapers.honda_scraper:   → CL500                               | 180990000.0 | cruiser
+2026-05-28 16:32:13 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb350-hness?category=4 
+2026-05-28 16:32:14 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cb350-hness?category=4 
+2026-05-28 16:32:14 [INFO] scrapers.honda_scraper:   → CB350 H'ness                        | 129990000.0 | naked
+2026-05-28 16:32:14 [INFO] scrapers.honda_scraper: [honda] Total big bikes: 16
+2026-05-28 16:32:14 [INFO] utils.exporter: Saved 16 rows → data/raw\honda.csv
+2026-05-28 16:32:37 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham#xe-mo-to
+2026-05-28 16:32:38 [INFO] scrapers.honda_scraper: [honda] Found 34 cards total
+2026-05-28 16:32:40 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/gold-wing-2025?category=4 
+2026-05-28 16:32:40 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at gold-wing-2025?category=4 
+2026-05-28 16:32:40 [INFO] scrapers.honda_scraper:   → Gold Wing 2025                      | 1231500000.0 | touring
+2026-05-28 16:32:42 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-05-28 16:32:42 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-05-28 16:32:42 [INFO] scrapers.honda_scraper:   → CBR1000RR-R Fireblade SP 2024       | 1051000000.0 | sport
+2026-05-28 16:32:44 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2025-ban-adventure-sports?category=4 
+2026-05-28 16:32:45 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at africa-twin-2025-ban-adventure-sports?category=4 
+2026-05-28 16:32:45 [INFO] scrapers.honda_scraper:   → Africa Twin 2025 - Bản Adventure Sports | 620990000.0 | sport
+2026-05-28 16:32:47 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2025-ban-tieu-chuan?category=4 
+2026-05-28 16:32:47 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at africa-twin-2025-ban-tieu-chuan?category=4 
+2026-05-28 16:32:47 [INFO] scrapers.honda_scraper:   → Africa Twin 2025 - Bản Tiêu chuẩn   | 540990000.0 | adventure
+2026-05-28 16:32:49 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000r-2023?category=4 
+2026-05-28 16:32:49 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb1000r-2023?category=4 
+2026-05-28 16:32:49 [INFO] scrapers.honda_scraper:   → CB1000R 2023                        | 510500000.0 | naked
+2026-05-28 16:32:51 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-1100-2025?category=4 
+2026-05-28 16:32:52 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at rebel-1100-2025?category=4 
+2026-05-28 16:32:52 [INFO] scrapers.honda_scraper:   → Rebel 1100 2025                     | 399990000.0 | cruiser
+2026-05-28 16:32:54 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000-hornet?category=4 
+2026-05-28 16:32:54 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cb1000-hornet?category=4 
+2026-05-28 16:32:54 [INFO] scrapers.honda_scraper:   → CB1000 Hornet                       | 339900000.0 | naked
+2026-05-28 16:32:56 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/transalp-2025?category=4 
+2026-05-28 16:32:57 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at transalp-2025?category=4 
+2026-05-28 16:32:57 [INFO] scrapers.honda_scraper:   → Transalp 2025                       | 299990000.0 | adventure
+2026-05-28 16:32:59 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr650r-2024?category=4 
+2026-05-28 16:32:59 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr650r-2024?category=4 
+2026-05-28 16:32:59 [INFO] scrapers.honda_scraper:   → CBR650R 2024                        | 264990000.0 | sport
+2026-05-28 16:33:01 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb650r-2024?category=4 
+2026-05-28 16:33:02 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb650r-2024?category=4 
+2026-05-28 16:33:02 [INFO] scrapers.honda_scraper:   → CB650R 2024                         | 256990000.0 | naked
+2026-05-28 16:33:04 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/nx500?category=4 
+2026-05-28 16:33:04 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at nx500?category=4 
+2026-05-28 16:33:04 [INFO] scrapers.honda_scraper:   → NX500                               | 194290000.0 | adventure
+2026-05-28 16:33:06 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr500r-2024?category=4 
+2026-05-28 16:33:06 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr500r-2024?category=4 
+2026-05-28 16:33:06 [INFO] scrapers.honda_scraper:   → CBR500R 2024                        | 192990000.0 | sport
+2026-05-28 16:33:08 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb500-hornet?category=4 
+2026-05-28 16:33:09 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb500-hornet?category=4 
+2026-05-28 16:33:09 [INFO] scrapers.honda_scraper:   → CB500 Hornet                        | 184990000.0 | naked
+2026-05-28 16:33:11 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-500-2025?category=4 
+2026-05-28 16:33:11 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at rebel-500-2025?category=4 
+2026-05-28 16:33:11 [INFO] scrapers.honda_scraper:   → REBEL 500 2025                      | 181300000.0 | cruiser
+2026-05-28 16:33:13 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cl500?category=4 
+2026-05-28 16:33:14 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cl500?category=4 
+2026-05-28 16:33:14 [INFO] scrapers.honda_scraper:   → CL500                               | 180990000.0 | scrambler
+2026-05-28 16:33:16 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb350-hness?category=4 
+2026-05-28 16:33:16 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cb350-hness?category=4 
+2026-05-28 16:33:16 [INFO] scrapers.honda_scraper:   → CB350 H'ness                        | 129990000.0 | naked
+2026-05-28 16:33:16 [INFO] scrapers.honda_scraper: [honda] Total big bikes: 16
+2026-05-28 16:33:16 [INFO] utils.exporter: Saved 16 rows → data/raw\honda.csv
+2026-05-28 16:47:16 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham#xe-mo-to
+2026-05-28 16:47:17 [INFO] scrapers.honda_scraper: [honda] Found 34 cards total
+2026-05-28 16:47:19 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/gold-wing-2025?category=4 
+2026-05-28 16:47:19 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at gold-wing-2025?category=4 
+2026-05-28 16:47:19 [INFO] scrapers.honda_scraper:   → Gold Wing 2025                      | 1231500000.0 | touring
+2026-05-28 16:47:21 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-05-28 16:47:22 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-05-28 16:47:22 [INFO] scrapers.honda_scraper:   → CBR1000RR-R Fireblade SP 2024       | 1051000000.0 | sport
+2026-05-28 16:47:24 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2025-ban-adventure-sports?category=4 
+2026-05-28 16:47:24 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at africa-twin-2025-ban-adventure-sports?category=4 
+2026-05-28 16:47:24 [INFO] scrapers.honda_scraper:   → Africa Twin 2025 - Bản Adventure Sports | 620990000.0 | sport
+2026-05-28 16:47:26 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2025-ban-tieu-chuan?category=4 
+2026-05-28 16:47:26 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at africa-twin-2025-ban-tieu-chuan?category=4 
+2026-05-28 16:47:26 [INFO] scrapers.honda_scraper:   → Africa Twin 2025 - Bản Tiêu chuẩn   | 540990000.0 | adventure
+2026-05-28 16:47:29 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000r-2023?category=4 
+2026-05-28 16:47:29 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb1000r-2023?category=4 
+2026-05-28 16:47:29 [INFO] scrapers.honda_scraper:   → CB1000R 2023                        | 510500000.0 | naked
+2026-05-28 16:47:31 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-1100-2025?category=4 
+2026-05-28 16:47:31 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at rebel-1100-2025?category=4 
+2026-05-28 16:47:31 [INFO] scrapers.honda_scraper:   → Rebel 1100 2025                     | 399990000.0 | cruiser
+2026-05-28 16:47:33 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000-hornet?category=4 
+2026-05-28 16:47:34 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cb1000-hornet?category=4 
+2026-05-28 16:47:34 [INFO] scrapers.honda_scraper:   → CB1000 Hornet                       | 339900000.0 | naked
+2026-05-28 16:47:36 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/transalp-2025?category=4 
+2026-05-28 16:47:36 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at transalp-2025?category=4 
+2026-05-28 16:47:36 [INFO] scrapers.honda_scraper:   → Transalp 2025                       | 299990000.0 | adventure
+2026-05-28 16:47:38 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr650r-2024?category=4 
+2026-05-28 16:47:38 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr650r-2024?category=4 
+2026-05-28 16:47:38 [INFO] scrapers.honda_scraper:   → CBR650R 2024                        | 264990000.0 | sport
+2026-05-28 16:47:40 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb650r-2024?category=4 
+2026-05-28 16:47:41 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb650r-2024?category=4 
+2026-05-28 16:47:41 [INFO] scrapers.honda_scraper:   → CB650R 2024                         | 256990000.0 | naked
+2026-05-28 16:47:43 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/nx500?category=4 
+2026-05-28 16:47:43 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at nx500?category=4 
+2026-05-28 16:47:43 [INFO] scrapers.honda_scraper:   → NX500                               | 194290000.0 | adventure
+2026-05-28 16:47:45 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr500r-2024?category=4 
+2026-05-28 16:47:46 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr500r-2024?category=4 
+2026-05-28 16:47:46 [INFO] scrapers.honda_scraper:   → CBR500R 2024                        | 192990000.0 | sport
+2026-05-28 16:47:48 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb500-hornet?category=4 
+2026-05-28 16:47:48 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb500-hornet?category=4 
+2026-05-28 16:47:48 [INFO] scrapers.honda_scraper:   → CB500 Hornet                        | 184990000.0 | naked
+2026-05-28 16:47:50 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-500-2025?category=4 
+2026-05-28 16:47:50 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at rebel-500-2025?category=4 
+2026-05-28 16:47:50 [INFO] scrapers.honda_scraper:   → REBEL 500 2025                      | 181300000.0 | cruiser
+2026-05-28 16:47:52 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cl500?category=4 
+2026-05-28 16:47:53 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cl500?category=4 
+2026-05-28 16:47:53 [INFO] scrapers.honda_scraper:   → CL500                               | 180990000.0 | scrambler
+2026-05-28 16:47:55 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb350-hness?category=4 
+2026-05-28 16:47:55 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cb350-hness?category=4 
+2026-05-28 16:47:55 [INFO] scrapers.honda_scraper:   → CB350 H'ness                        | 129990000.0 | naked
+2026-05-28 16:47:55 [INFO] scrapers.honda_scraper: [honda] Total big bikes: 16
+2026-05-28 16:47:55 [INFO] utils.exporter: Saved 16 rows → data/raw\honda.csv
+2026-05-28 16:50:41 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham#xe-mo-to
+2026-05-28 16:50:42 [INFO] scrapers.honda_scraper: [honda] Found 34 cards total
+2026-05-28 16:50:44 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/gold-wing-2025?category=4 
+2026-05-28 16:50:44 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at gold-wing-2025?category=4 
+2026-05-28 16:50:44 [INFO] scrapers.honda_scraper:   → Gold Wing 2025                      | 1231500000.0 | touring
+2026-05-28 16:50:46 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-05-28 16:50:47 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-05-28 16:50:47 [INFO] scrapers.honda_scraper:   → CBR1000RR-R Fireblade SP 2024       | 1051000000.0 | sport
+2026-05-28 16:50:49 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2025-ban-adventure-sports?category=4 
+2026-05-28 16:50:49 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at africa-twin-2025-ban-adventure-sports?category=4 
+2026-05-28 16:50:49 [INFO] scrapers.honda_scraper:   → Africa Twin 2025 - Bản Adventure Sports | 620990000.0 | adventure
+2026-05-28 16:50:51 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2025-ban-tieu-chuan?category=4 
+2026-05-28 16:50:51 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at africa-twin-2025-ban-tieu-chuan?category=4 
+2026-05-28 16:50:51 [INFO] scrapers.honda_scraper:   → Africa Twin 2025 - Bản Tiêu chuẩn   | 540990000.0 | adventure
+2026-05-28 16:50:53 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000r-2023?category=4 
+2026-05-28 16:50:54 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb1000r-2023?category=4 
+2026-05-28 16:50:54 [INFO] scrapers.honda_scraper:   → CB1000R 2023                        | 510500000.0 | naked
+2026-05-28 16:50:56 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-1100-2025?category=4 
+2026-05-28 16:50:56 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at rebel-1100-2025?category=4 
+2026-05-28 16:50:56 [INFO] scrapers.honda_scraper:   → Rebel 1100 2025                     | 399990000.0 | cruiser
+2026-05-28 16:50:58 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000-hornet?category=4 
+2026-05-28 16:50:59 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cb1000-hornet?category=4 
+2026-05-28 16:50:59 [INFO] scrapers.honda_scraper:   → CB1000 Hornet                       | 339900000.0 | naked
+2026-05-28 16:51:01 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/transalp-2025?category=4 
+2026-05-28 16:51:01 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at transalp-2025?category=4 
+2026-05-28 16:51:01 [INFO] scrapers.honda_scraper:   → Transalp 2025                       | 299990000.0 | adventure
+2026-05-28 16:51:03 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr650r-2024?category=4 
+2026-05-28 16:51:04 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr650r-2024?category=4 
+2026-05-28 16:51:04 [INFO] scrapers.honda_scraper:   → CBR650R 2024                        | 264990000.0 | sport
+2026-05-28 16:51:06 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb650r-2024?category=4 
+2026-05-28 16:51:07 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb650r-2024?category=4 
+2026-05-28 16:51:07 [INFO] scrapers.honda_scraper:   → CB650R 2024                         | 256990000.0 | naked
+2026-05-28 16:51:09 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/nx500?category=4 
+2026-05-28 16:51:09 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at nx500?category=4 
+2026-05-28 16:51:09 [INFO] scrapers.honda_scraper:   → NX500                               | 194290000.0 | adventure
+2026-05-28 16:51:11 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr500r-2024?category=4 
+2026-05-28 16:51:12 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr500r-2024?category=4 
+2026-05-28 16:51:12 [INFO] scrapers.honda_scraper:   → CBR500R 2024                        | 192990000.0 | sport
+2026-05-28 16:51:14 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb500-hornet?category=4 
+2026-05-28 16:51:14 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb500-hornet?category=4 
+2026-05-28 16:51:14 [INFO] scrapers.honda_scraper:   → CB500 Hornet                        | 184990000.0 | naked
+2026-05-28 16:51:16 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-500-2025?category=4 
+2026-05-28 16:51:16 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at rebel-500-2025?category=4 
+2026-05-28 16:51:16 [INFO] scrapers.honda_scraper:   → REBEL 500 2025                      | 181300000.0 | cruiser
+2026-05-28 16:51:18 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cl500?category=4 
+2026-05-28 16:51:19 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cl500?category=4 
+2026-05-28 16:51:19 [INFO] scrapers.honda_scraper:   → CL500                               | 180990000.0 | scrambler
+2026-05-28 16:51:21 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb350-hness?category=4 
+2026-05-28 16:51:21 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cb350-hness?category=4 
+2026-05-28 16:51:21 [INFO] scrapers.honda_scraper:   → CB350 H'ness                        | 129990000.0 | naked
+2026-05-28 16:51:21 [INFO] scrapers.honda_scraper: [honda] Total big bikes: 16
+2026-05-28 16:51:21 [INFO] utils.exporter: Saved 16 rows → data/raw\honda.csv
+2026-05-28 16:57:36 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham#xe-mo-to
+2026-05-28 16:57:37 [INFO] scrapers.honda_scraper: [honda] Found 34 cards total
+2026-05-28 16:57:39 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/gold-wing-2025?category=4 
+2026-05-28 16:57:39 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at gold-wing-2025?category=4 
+2026-05-28 16:57:39 [INFO] scrapers.honda_scraper:   → Gold Wing 2025                      | 1231500000.0 | touring
+2026-05-28 16:57:41 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-05-28 16:57:42 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-05-28 16:57:42 [INFO] scrapers.honda_scraper:   → CBR1000RR-R Fireblade SP 2024       | 1051000000.0 | sport
+2026-05-28 16:57:44 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2025-ban-adventure-sports?category=4 
+2026-05-28 16:57:44 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at africa-twin-2025-ban-adventure-sports?category=4 
+2026-05-28 16:57:44 [INFO] scrapers.honda_scraper:   → Africa Twin 2025 - Bản Adventure Sports | 620990000.0 | adventure
+2026-05-28 16:57:46 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2025-ban-tieu-chuan?category=4 
+2026-05-28 16:57:47 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at africa-twin-2025-ban-tieu-chuan?category=4 
+2026-05-28 16:57:47 [INFO] scrapers.honda_scraper:   → Africa Twin 2025 - Bản Tiêu chuẩn   | 540990000.0 | adventure
+2026-05-28 16:57:49 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000r-2023?category=4 
+2026-05-28 16:57:49 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb1000r-2023?category=4 
+2026-05-28 16:57:49 [INFO] scrapers.honda_scraper:   → CB1000R 2023                        | 510500000.0 | naked
+2026-05-28 16:57:51 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-1100-2025?category=4 
+2026-05-28 16:57:51 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at rebel-1100-2025?category=4 
+2026-05-28 16:57:51 [INFO] scrapers.honda_scraper:   → Rebel 1100 2025                     | 399990000.0 | cruiser
+2026-05-28 16:57:53 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000-hornet?category=4 
+2026-05-28 16:57:54 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cb1000-hornet?category=4 
+2026-05-28 16:57:54 [INFO] scrapers.honda_scraper:   → CB1000 Hornet                       | 339900000.0 | naked
+2026-05-28 16:57:56 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/transalp-2025?category=4 
+2026-05-28 16:57:56 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at transalp-2025?category=4 
+2026-05-28 16:57:56 [INFO] scrapers.honda_scraper:   → Transalp 2025                       | 299990000.0 | adventure
+2026-05-28 16:57:58 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr650r-2024?category=4 
+2026-05-28 16:57:58 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr650r-2024?category=4 
+2026-05-28 16:57:58 [INFO] scrapers.honda_scraper:   → CBR650R 2024                        | 264990000.0 | sport
+2026-05-28 16:58:00 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb650r-2024?category=4 
+2026-05-28 16:58:01 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb650r-2024?category=4 
+2026-05-28 16:58:01 [INFO] scrapers.honda_scraper:   → CB650R 2024                         | 256990000.0 | naked
+2026-05-28 16:58:03 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/nx500?category=4 
+2026-05-28 16:58:03 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at nx500?category=4 
+2026-05-28 16:58:03 [INFO] scrapers.honda_scraper:   → NX500                               | 194290000.0 | adventure
+2026-05-28 16:58:05 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr500r-2024?category=4 
+2026-05-28 16:58:06 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr500r-2024?category=4 
+2026-05-28 16:58:06 [INFO] scrapers.honda_scraper:   → CBR500R 2024                        | 192990000.0 | sport
+2026-05-28 16:58:08 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb500-hornet?category=4 
+2026-05-28 16:58:08 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb500-hornet?category=4 
+2026-05-28 16:58:08 [INFO] scrapers.honda_scraper:   → CB500 Hornet                        | 184990000.0 | naked
+2026-05-28 16:58:10 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-500-2025?category=4 
+2026-05-28 16:58:11 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at rebel-500-2025?category=4 
+2026-05-28 16:58:11 [INFO] scrapers.honda_scraper:   → REBEL 500 2025                      | 181300000.0 | cruiser
+2026-05-28 16:58:13 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cl500?category=4 
+2026-05-28 16:58:13 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cl500?category=4 
+2026-05-28 16:58:13 [INFO] scrapers.honda_scraper:   → CL500                               | 180990000.0 | scrambler
+2026-05-28 16:58:15 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb350-hness?category=4 
+2026-05-28 16:58:16 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cb350-hness?category=4 
+2026-05-28 16:58:16 [INFO] scrapers.honda_scraper:   → CB350 H'ness                        | 129990000.0 | naked
+2026-05-28 16:58:16 [INFO] scrapers.honda_scraper: [honda] Total big bikes: 16
+2026-05-28 16:58:16 [INFO] utils.exporter: Saved 16 rows → data/raw\honda.csv
+2026-05-28 17:05:08 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/cong-cu-mua-hang/so-sanh-xe/xe-mo-to
+2026-05-28 17:05:10 [INFO] scrapers.kawasaki_scraper: [kawasaki] Found 25 cards
+2026-05-28 17:05:12 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/sport/ninja-500/2026-ninja-500
+2026-05-28 17:05:12 [INFO] scrapers.kawasaki_scraper:     [spec] Found 46 rows at 2026-ninja-500
+2026-05-28 17:05:12 [INFO] scrapers.kawasaki_scraper:   → NINJA 500                           | 151000.0 | sport
+2026-05-28 17:05:14 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/sport/ninja-650/2026-ninja-650
+2026-05-28 17:05:15 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2026-ninja-650
+2026-05-28 17:05:15 [INFO] scrapers.kawasaki_scraper:   → NINJA 650                           | 210000.0 | sport
+2026-05-28 17:05:17 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/supersport/ninja-zx-4rr/2026-ninja-zx-4rr
+2026-05-28 17:05:17 [INFO] scrapers.kawasaki_scraper:     [spec] Found 48 rows at 2026-ninja-zx-4rr
+2026-05-28 17:05:17 [INFO] scrapers.kawasaki_scraper:   → NINJA ZX-4RR                        | 229000.0 | sport
+2026-05-28 17:05:19 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/supersport/ninja-zx-6r/2026-ninja-zx-6r
+2026-05-28 17:05:20 [INFO] scrapers.kawasaki_scraper:     [spec] Found 48 rows at 2026-ninja-zx-6r
+2026-05-28 17:05:20 [INFO] scrapers.kawasaki_scraper:   → NINJA ZX-6R                         | 299000.0 | sport
+2026-05-28 17:05:22 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/hypersport/ninja-h2/2022-ninja-h2-carbon
+2026-05-28 17:05:22 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2022-ninja-h2-carbon
+2026-05-28 17:05:22 [INFO] scrapers.kawasaki_scraper:   → NINJA H2 CARBON                     | None | sport
+2026-05-28 17:05:24 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/hypersport/ninja-h2r/2022-ninja-h2r
+2026-05-28 17:05:25 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2022-ninja-h2r
+2026-05-28 17:05:25 [INFO] scrapers.kawasaki_scraper:   → NINJA H2R                           | 1875.0 | sport
+2026-05-28 17:05:27 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z500/2024-z500
+2026-05-28 17:05:27 [INFO] scrapers.kawasaki_scraper:     [spec] Found 42 rows at 2024-z500
+2026-05-28 17:05:27 [INFO] scrapers.kawasaki_scraper:   → Z500                                | None | naked
+2026-05-28 17:05:29 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z650/2026-z650-s
+2026-05-28 17:05:30 [INFO] scrapers.kawasaki_scraper:     [spec] Found 46 rows at 2026-z650-s
+2026-05-28 17:05:30 [INFO] scrapers.kawasaki_scraper:   → Z650                                | 199000.0 | naked
+2026-05-28 17:05:32 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z900/2025-z900
+2026-05-28 17:05:32 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2025-z900
+2026-05-28 17:05:32 [INFO] scrapers.kawasaki_scraper:   → Z900                                | 299000.0 | naked
+2026-05-28 17:05:34 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z1100/2026-z1100-se
+2026-05-28 17:05:35 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2026-z1100-se
+2026-05-28 17:05:35 [INFO] scrapers.kawasaki_scraper:   → Z1100 SE                            | 409000.0 | naked
+2026-05-28 17:05:37 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/retro-sport/z650rs/2023-z650rs
+2026-05-28 17:05:37 [INFO] scrapers.kawasaki_scraper:     [spec] Found 42 rows at 2023-z650rs
+2026-05-28 17:05:37 [INFO] scrapers.kawasaki_scraper:   → Z650RS                              | 233000.0 | sport
+2026-05-28 17:05:39 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/z-hypernaked/z-h2/2022-z-h2-se
+2026-05-28 17:05:40 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2022-z-h2-se
+2026-05-28 17:05:40 [INFO] scrapers.kawasaki_scraper:   → Z H2 SE                             | 789300.0 | naked
+2026-05-28 17:05:42 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w175/2025-w175-se-black-style
+2026-05-28 17:05:43 [INFO] scrapers.kawasaki_scraper:     [spec] Found 42 rows at 2025-w175-se-black-style
+2026-05-28 17:05:43 [INFO] scrapers.kawasaki_scraper:   → W175                                | 78000.0 | retro
+2026-05-28 17:05:45 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w230/2026-w230-abs
+2026-05-28 17:05:45 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2026-w230-abs
+2026-05-28 17:05:45 [INFO] scrapers.kawasaki_scraper:   → W230                                | 124900.0 | retro
+2026-05-28 17:05:47 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w800/2025-w800
+2026-05-28 17:05:48 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2025-w800
+2026-05-28 17:05:48 [INFO] scrapers.kawasaki_scraper:   → W800                                | 352400.0 | retro
+2026-05-28 17:05:50 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/eliminator/street-cruiser/eliminator/2025-eliminator-500
+2026-05-28 17:05:51 [INFO] scrapers.kawasaki_scraper:     [spec] Found 46 rows at 2025-eliminator-500
+2026-05-28 17:05:51 [INFO] scrapers.kawasaki_scraper:   → ELIMINATOR 500                      | None | cruiser
+2026-05-28 17:05:53 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/versys/adventure-touring/versys-650/2023-versys-650
+2026-05-28 17:05:54 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2023-versys-650
+2026-05-28 17:05:54 [INFO] scrapers.kawasaki_scraper:   → VERSYS 650                          | None | adventure
+2026-05-28 17:05:56 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/meguro/retro-classic/meguro-s1/2026-meguro-s1
+2026-05-28 17:05:57 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2026-meguro-s1
+2026-05-28 17:05:57 [INFO] scrapers.kawasaki_scraper:   → MEGURO S1                           | 134900.0 | retro
+2026-05-28 17:05:59 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/vulcan/sport-cruiser/vulcan-s/2023-vulcan-s-
+2026-05-28 17:06:00 [INFO] scrapers.kawasaki_scraper:     [spec] Found 44 rows at 2023-vulcan-s-
+2026-05-28 17:06:00 [INFO] scrapers.kawasaki_scraper:   → VULCAN S                            | None | sport
+2026-05-28 17:06:02 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/vulcan/sport-cruiser/vulcan-s/2023-vulcan-s-abs
+2026-05-28 17:06:02 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2023-vulcan-s-abs
+2026-05-28 17:06:02 [INFO] scrapers.kawasaki_scraper:   → VULCAN S ABS                        | None | sport
+2026-05-28 17:06:04 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/kle/rally-adventure/kle500/2026-kle500
+2026-05-28 17:06:06 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2026-kle500
+2026-05-28 17:06:06 [INFO] scrapers.kawasaki_scraper:   → KLE500                              | 174900.0 | adventure
+2026-05-28 17:06:08 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/kle/rally-adventure/kle500/2026-kle500-se
+2026-05-28 17:06:09 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2026-kle500-se
+2026-05-28 17:06:09 [INFO] scrapers.kawasaki_scraper:   → KLE500 SE                           | 184900.0 | adventure
+2026-05-28 17:06:11 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/dual-purpose/klx230/2023-klx230-s
+2026-05-28 17:06:12 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2023-klx230-s
+2026-05-28 17:06:12 [INFO] scrapers.kawasaki_scraper:   → KLX230S                             | 151000.0 | adventure
+2026-05-28 17:06:14 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/supermoto/klx230sm/2023-klx230sm
+2026-05-28 17:06:15 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2023-klx230sm
+2026-05-28 17:06:15 [INFO] scrapers.kawasaki_scraper:   → KLX230SM                            | 151000.0 | adventure
+2026-05-28 17:06:17 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/off-road/klx230r/2023-klx230r
+2026-05-28 17:06:18 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2023-klx230r
+2026-05-28 17:06:18 [INFO] scrapers.kawasaki_scraper:   → KLX230R                             | 148700.0 | adventure
+2026-05-28 17:06:18 [INFO] scrapers.kawasaki_scraper: [kawasaki] Total: 25 models
+2026-05-28 17:06:18 [INFO] utils.exporter: Saved 25 rows → data/raw\kawasaki.csv
+2026-05-28 17:09:57 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/cong-cu-mua-hang/so-sanh-xe/xe-mo-to
+2026-05-28 17:09:59 [INFO] scrapers.kawasaki_scraper: [kawasaki] Found 25 cards
+2026-05-28 17:10:01 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/sport/ninja-500/2026-ninja-500
+2026-05-28 17:10:01 [INFO] scrapers.kawasaki_scraper:     [spec] Found 46 rows at 2026-ninja-500
+2026-05-28 17:10:01 [INFO] scrapers.kawasaki_scraper:   → NINJA 500                           | 151000.0 | sport
+2026-05-28 17:10:03 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/sport/ninja-650/2026-ninja-650
+2026-05-28 17:10:03 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2026-ninja-650
+2026-05-28 17:10:03 [INFO] scrapers.kawasaki_scraper:   → NINJA 650                           | 210000.0 | sport
+2026-05-28 17:10:05 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/supersport/ninja-zx-4rr/2026-ninja-zx-4rr
+2026-05-28 17:10:06 [INFO] scrapers.kawasaki_scraper:     [spec] Found 48 rows at 2026-ninja-zx-4rr
+2026-05-28 17:10:06 [INFO] scrapers.kawasaki_scraper:   → NINJA ZX-4RR                        | 229000.0 | sport
+2026-05-28 17:10:08 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/supersport/ninja-zx-6r/2026-ninja-zx-6r
+2026-05-28 17:10:08 [INFO] scrapers.kawasaki_scraper:     [spec] Found 48 rows at 2026-ninja-zx-6r
+2026-05-28 17:10:08 [INFO] scrapers.kawasaki_scraper:   → NINJA ZX-6R                         | 299000.0 | sport
+2026-05-28 17:10:10 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/hypersport/ninja-h2/2022-ninja-h2-carbon
+2026-05-28 17:10:10 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2022-ninja-h2-carbon
+2026-05-28 17:10:10 [INFO] scrapers.kawasaki_scraper:   → NINJA H2 CARBON                     | None | sport
+2026-05-28 17:10:12 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/hypersport/ninja-h2r/2022-ninja-h2r
+2026-05-28 17:10:13 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2022-ninja-h2r
+2026-05-28 17:10:13 [INFO] scrapers.kawasaki_scraper:   → NINJA H2R                           | 1875.0 | sport
+2026-05-28 17:10:19 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/cong-cu-mua-hang/so-sanh-xe/xe-mo-to
+2026-05-28 17:10:22 [INFO] scrapers.kawasaki_scraper: [kawasaki] Found 25 cards
+2026-05-28 17:10:24 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/sport/ninja-500/2026-ninja-500
+2026-05-28 17:10:24 [INFO] scrapers.kawasaki_scraper:     [spec] Found 46 rows at 2026-ninja-500
+2026-05-28 17:10:24 [INFO] scrapers.kawasaki_scraper:   → NINJA 500                           | 151000.0 | sport
+2026-05-28 17:10:26 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/sport/ninja-650/2026-ninja-650
+2026-05-28 17:10:27 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2026-ninja-650
+2026-05-28 17:10:27 [INFO] scrapers.kawasaki_scraper:   → NINJA 650                           | 210000.0 | sport
+2026-05-28 17:10:29 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/supersport/ninja-zx-4rr/2026-ninja-zx-4rr
+2026-05-28 17:10:29 [INFO] scrapers.kawasaki_scraper:     [spec] Found 48 rows at 2026-ninja-zx-4rr
+2026-05-28 17:10:29 [INFO] scrapers.kawasaki_scraper:   → NINJA ZX-4RR                        | 229000.0 | sport
+2026-05-28 17:10:31 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/supersport/ninja-zx-6r/2026-ninja-zx-6r
+2026-05-28 17:10:31 [INFO] scrapers.kawasaki_scraper:     [spec] Found 48 rows at 2026-ninja-zx-6r
+2026-05-28 17:10:31 [INFO] scrapers.kawasaki_scraper:   → NINJA ZX-6R                         | 299000.0 | sport
+2026-05-28 17:10:33 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/hypersport/ninja-h2/2022-ninja-h2-carbon
+2026-05-28 17:10:34 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2022-ninja-h2-carbon
+2026-05-28 17:10:34 [INFO] scrapers.kawasaki_scraper:   → NINJA H2 CARBON                     | None | sport
+2026-05-28 17:10:36 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/hypersport/ninja-h2r/2022-ninja-h2r
+2026-05-28 17:10:36 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2022-ninja-h2r
+2026-05-28 17:10:36 [INFO] scrapers.kawasaki_scraper:   → NINJA H2R                           | 1875.0 | sport
+2026-05-28 17:10:38 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z500/2024-z500
+2026-05-28 17:10:38 [INFO] scrapers.kawasaki_scraper:     [spec] Found 42 rows at 2024-z500
+2026-05-28 17:10:38 [INFO] scrapers.kawasaki_scraper:   → Z500                                | None | naked
+2026-05-28 17:10:40 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z650/2026-z650-s
+2026-05-28 17:10:40 [INFO] scrapers.kawasaki_scraper:     [spec] Found 46 rows at 2026-z650-s
+2026-05-28 17:10:40 [INFO] scrapers.kawasaki_scraper:   → Z650                                | 199000.0 | naked
+2026-05-28 17:10:42 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z900/2025-z900
+2026-05-28 17:10:43 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2025-z900
+2026-05-28 17:10:43 [INFO] scrapers.kawasaki_scraper:   → Z900                                | 299000.0 | naked
+2026-05-28 17:10:45 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z1100/2026-z1100-se
+2026-05-28 17:10:45 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2026-z1100-se
+2026-05-28 17:10:45 [INFO] scrapers.kawasaki_scraper:   → Z1100 SE                            | 409000.0 | naked
+2026-05-28 17:10:47 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/retro-sport/z650rs/2023-z650rs
+2026-05-28 17:10:47 [INFO] scrapers.kawasaki_scraper:     [spec] Found 42 rows at 2023-z650rs
+2026-05-28 17:10:47 [INFO] scrapers.kawasaki_scraper:   → Z650RS                              | 233000.0 | sport
+2026-05-28 17:10:49 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/z-hypernaked/z-h2/2022-z-h2-se
+2026-05-28 17:10:50 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2022-z-h2-se
+2026-05-28 17:10:50 [INFO] scrapers.kawasaki_scraper:   → Z H2 SE                             | 789300.0 | naked
+2026-05-28 17:10:52 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w175/2025-w175-se-black-style
+2026-05-28 17:10:52 [INFO] scrapers.kawasaki_scraper:     [spec] Found 42 rows at 2025-w175-se-black-style
+2026-05-28 17:10:52 [INFO] scrapers.kawasaki_scraper:   → W175                                | 78000.0 | other
+2026-05-28 17:10:54 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w230/2026-w230-abs
+2026-05-28 17:10:55 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2026-w230-abs
+2026-05-28 17:10:55 [INFO] scrapers.kawasaki_scraper:   → W230                                | 124900.0 | other
+2026-05-28 17:10:57 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w800/2025-w800
+2026-05-28 17:10:57 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2025-w800
+2026-05-28 17:10:57 [INFO] scrapers.kawasaki_scraper:   → W800                                | 352400.0 | other
+2026-05-28 17:10:59 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/eliminator/street-cruiser/eliminator/2025-eliminator-500
+2026-05-28 17:11:00 [INFO] scrapers.kawasaki_scraper:     [spec] Found 46 rows at 2025-eliminator-500
+2026-05-28 17:11:00 [INFO] scrapers.kawasaki_scraper:   → ELIMINATOR 500                      | None | cruiser
+2026-05-28 17:11:02 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/versys/adventure-touring/versys-650/2023-versys-650
+2026-05-28 17:11:02 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2023-versys-650
+2026-05-28 17:11:02 [INFO] scrapers.kawasaki_scraper:   → VERSYS 650                          | None | adventure
+2026-05-28 17:11:04 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/meguro/retro-classic/meguro-s1/2026-meguro-s1
+2026-05-28 17:11:05 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2026-meguro-s1
+2026-05-28 17:11:05 [INFO] scrapers.kawasaki_scraper:   → MEGURO S1                           | 134900.0 | other
+2026-05-28 17:11:07 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/vulcan/sport-cruiser/vulcan-s/2023-vulcan-s-
+2026-05-28 17:11:07 [INFO] scrapers.kawasaki_scraper:     [spec] Found 44 rows at 2023-vulcan-s-
+2026-05-28 17:11:07 [INFO] scrapers.kawasaki_scraper:   → VULCAN S                            | None | sport
+2026-05-28 17:11:09 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/vulcan/sport-cruiser/vulcan-s/2023-vulcan-s-abs
+2026-05-28 17:11:10 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2023-vulcan-s-abs
+2026-05-28 17:11:10 [INFO] scrapers.kawasaki_scraper:   → VULCAN S ABS                        | None | sport
+2026-05-28 17:11:12 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/kle/rally-adventure/kle500/2026-kle500
+2026-05-28 17:11:13 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2026-kle500
+2026-05-28 17:11:13 [INFO] scrapers.kawasaki_scraper:   → KLE500                              | 174900.0 | adventure
+2026-05-28 17:11:15 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/kle/rally-adventure/kle500/2026-kle500-se
+2026-05-28 17:11:15 [INFO] scrapers.kawasaki_scraper:     [spec] Found 45 rows at 2026-kle500-se
+2026-05-28 17:11:15 [INFO] scrapers.kawasaki_scraper:   → KLE500 SE                           | 184900.0 | adventure
+2026-05-28 17:11:17 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/dual-purpose/klx230/2023-klx230-s
+2026-05-28 17:11:18 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2023-klx230-s
+2026-05-28 17:11:18 [INFO] scrapers.kawasaki_scraper:   → KLX230S                             | 151000.0 | adventure
+2026-05-28 17:11:20 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/supermoto/klx230sm/2023-klx230sm
+2026-05-28 17:11:22 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2023-klx230sm
+2026-05-28 17:11:22 [INFO] scrapers.kawasaki_scraper:   → KLX230SM                            | 151000.0 | adventure
+2026-05-28 17:11:24 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/off-road/klx230r/2023-klx230r
+2026-05-28 17:11:24 [INFO] scrapers.kawasaki_scraper:     [spec] Found 43 rows at 2023-klx230r
+2026-05-28 17:11:24 [INFO] scrapers.kawasaki_scraper:   → KLX230R                             | 148700.0 | adventure
+2026-05-28 17:11:24 [INFO] scrapers.kawasaki_scraper: [kawasaki] Total: 25 models
+2026-05-28 17:11:24 [INFO] utils.exporter: Saved 25 rows → data/raw\kawasaki.csv
+2026-05-28 17:17:08 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/cong-cu-mua-hang/so-sanh-xe/xe-mo-to
+2026-05-28 17:17:10 [INFO] scrapers.kawasaki_scraper: [kawasaki] Found 25 cards
+2026-05-28 17:17:12 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/sport/ninja-500/2026-ninja-500
+2026-05-28 17:17:13 [INFO] scrapers.kawasaki_scraper:     [spec] 46 rows | 2026-ninja-500
+2026-05-28 17:17:13 [INFO] scrapers.kawasaki_scraper:   → NINJA 500                           | None | sport
+2026-05-28 17:17:15 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/sport/ninja-650/2026-ninja-650
+2026-05-28 17:17:15 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2026-ninja-650
+2026-05-28 17:17:15 [INFO] scrapers.kawasaki_scraper:   → NINJA 650                           | None | sport
+2026-05-28 17:17:17 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/supersport/ninja-zx-4rr/2026-ninja-zx-4rr
+2026-05-28 17:17:17 [INFO] scrapers.kawasaki_scraper:     [spec] 48 rows | 2026-ninja-zx-4rr
+2026-05-28 17:17:17 [INFO] scrapers.kawasaki_scraper:   → NINJA ZX-4RR                        | None | sport
+2026-05-28 17:17:19 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/supersport/ninja-zx-6r/2026-ninja-zx-6r
+2026-05-28 17:17:19 [INFO] scrapers.kawasaki_scraper:     [spec] 48 rows | 2026-ninja-zx-6r
+2026-05-28 17:17:19 [INFO] scrapers.kawasaki_scraper:   → NINJA ZX-6R                         | None | sport
+2026-05-28 17:17:21 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/hypersport/ninja-h2/2022-ninja-h2-carbon
+2026-05-28 17:17:22 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2022-ninja-h2-carbon
+2026-05-28 17:17:22 [INFO] scrapers.kawasaki_scraper:   → NINJA H2 CARBON                     | None | sport
+2026-05-28 17:17:24 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/hypersport/ninja-h2r/2022-ninja-h2r
+2026-05-28 17:17:24 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2022-ninja-h2r
+2026-05-28 17:17:24 [INFO] scrapers.kawasaki_scraper:   → NINJA H2R                           | None | sport
+2026-05-28 17:17:26 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z500/2024-z500
+2026-05-28 17:17:26 [INFO] scrapers.kawasaki_scraper:     [spec] 42 rows | 2024-z500
+2026-05-28 17:17:26 [INFO] scrapers.kawasaki_scraper:   → Z500                                | None | naked
+2026-05-28 17:17:28 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z650/2026-z650-s
+2026-05-28 17:17:29 [INFO] scrapers.kawasaki_scraper:     [spec] 46 rows | 2026-z650-s
+2026-05-28 17:17:29 [INFO] scrapers.kawasaki_scraper:   → Z650                                | None | naked
+2026-05-28 17:17:31 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z900/2025-z900
+2026-05-28 17:17:31 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2025-z900
+2026-05-28 17:17:31 [INFO] scrapers.kawasaki_scraper:   → Z900                                | None | naked
+2026-05-28 17:17:33 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z1100/2026-z1100-se
+2026-05-28 17:17:33 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-z1100-se
+2026-05-28 17:17:33 [INFO] scrapers.kawasaki_scraper:   → Z1100 SE                            | None | naked
+2026-05-28 17:17:35 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/retro-sport/z650rs/2023-z650rs
+2026-05-28 17:17:35 [INFO] scrapers.kawasaki_scraper:     [spec] 42 rows | 2023-z650rs
+2026-05-28 17:17:35 [INFO] scrapers.kawasaki_scraper:   → Z650RS                              | None | sport
+2026-05-28 17:17:37 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/z-hypernaked/z-h2/2022-z-h2-se
+2026-05-28 17:17:38 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2022-z-h2-se
+2026-05-28 17:17:38 [INFO] scrapers.kawasaki_scraper:   → Z H2 SE                             | None | naked
+2026-05-28 17:17:40 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w175/2025-w175-se-black-style
+2026-05-28 17:17:40 [INFO] scrapers.kawasaki_scraper:     [spec] 42 rows | 2025-w175-se-black-style
+2026-05-28 17:17:40 [INFO] scrapers.kawasaki_scraper:   → W175                                | None | retro
+2026-05-28 17:17:42 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w230/2026-w230-abs
+2026-05-28 17:17:43 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-w230-abs
+2026-05-28 17:17:43 [INFO] scrapers.kawasaki_scraper:   → W230                                | None | retro
+2026-05-28 17:17:45 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w800/2025-w800
+2026-05-28 17:17:45 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2025-w800
+2026-05-28 17:17:45 [INFO] scrapers.kawasaki_scraper:   → W800                                | None | retro
+2026-05-28 17:17:47 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/eliminator/street-cruiser/eliminator/2025-eliminator-500
+2026-05-28 17:17:48 [INFO] scrapers.kawasaki_scraper:     [spec] 46 rows | 2025-eliminator-500
+2026-05-28 17:17:48 [INFO] scrapers.kawasaki_scraper:   → ELIMINATOR 500                      | None | cruiser
+2026-05-28 17:17:50 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/versys/adventure-touring/versys-650/2023-versys-650
+2026-05-28 17:17:50 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-versys-650
+2026-05-28 17:17:50 [INFO] scrapers.kawasaki_scraper:   → VERSYS 650                          | None | adventure
+2026-05-28 17:17:52 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/meguro/retro-classic/meguro-s1/2026-meguro-s1
+2026-05-28 17:17:54 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-meguro-s1
+2026-05-28 17:17:54 [INFO] scrapers.kawasaki_scraper:   → MEGURO S1                           | None | retro
+2026-05-28 17:17:56 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/vulcan/sport-cruiser/vulcan-s/2023-vulcan-s-
+2026-05-28 17:17:57 [INFO] scrapers.kawasaki_scraper:     [spec] 44 rows | 2023-vulcan-s-
+2026-05-28 17:17:57 [INFO] scrapers.kawasaki_scraper:   → VULCAN S                            | None | sport
+2026-05-28 17:17:59 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/vulcan/sport-cruiser/vulcan-s/2023-vulcan-s-abs
+2026-05-28 17:18:00 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-vulcan-s-abs
+2026-05-28 17:18:00 [INFO] scrapers.kawasaki_scraper:   → VULCAN S ABS                        | None | sport
+2026-05-28 17:18:02 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/kle/rally-adventure/kle500/2026-kle500
+2026-05-28 17:18:03 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-kle500
+2026-05-28 17:18:03 [INFO] scrapers.kawasaki_scraper:   → KLE500                              | None | adventure
+2026-05-28 17:18:05 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/kle/rally-adventure/kle500/2026-kle500-se
+2026-05-28 17:18:05 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-kle500-se
+2026-05-28 17:18:05 [INFO] scrapers.kawasaki_scraper:   → KLE500 SE                           | None | adventure
+2026-05-28 17:18:07 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/dual-purpose/klx230/2023-klx230-s
+2026-05-28 17:18:09 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-klx230-s
+2026-05-28 17:18:09 [INFO] scrapers.kawasaki_scraper:   → KLX230S                             | None | adventure
+2026-05-28 17:18:11 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/supermoto/klx230sm/2023-klx230sm
+2026-05-28 17:18:12 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-klx230sm
+2026-05-28 17:18:12 [INFO] scrapers.kawasaki_scraper:   → KLX230SM                            | None | adventure
+2026-05-28 17:18:14 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/off-road/klx230r/2023-klx230r
+2026-05-28 17:18:15 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-klx230r
+2026-05-28 17:18:15 [INFO] scrapers.kawasaki_scraper:   → KLX230R                             | None | adventure
+2026-05-28 17:18:15 [INFO] scrapers.kawasaki_scraper: [kawasaki] Total: 25 models
+2026-05-28 17:18:15 [INFO] utils.exporter: Saved 25 rows → data/raw\kawasaki.csv
