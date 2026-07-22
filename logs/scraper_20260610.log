@@ -1,0 +1,144 @@
+2026-06-10 21:51:38 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/
+2026-06-10 21:51:39 [INFO] scrapers.ducati_scraper: [ducati] 22 URLs to scrape
+2026-06-10 21:51:41 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/diavel-v4
+2026-06-10 21:51:41 [INFO] scrapers.ducati_scraper:     [detail OK] diavel-v4                      cc=1158.0 hp=168.0 wt=236.0
+2026-06-10 21:51:41 [INFO] scrapers.ducati_scraper:   → Diavel V4                        |   1139M | 1158.0cc | 168.0hp
+2026-06-10 21:51:43 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-950-sp
+2026-06-10 21:51:43 [INFO] scrapers.ducati_scraper:     [detail partial] hypermotard-950-sp
+2026-06-10 21:51:43 [INFO] scrapers.ducati_scraper:   → Hypermotard 950                  |    460M | —cc | 114.0hp
+2026-06-10 21:51:43 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 RVE              |    474M | —cc | 114.0hp
+2026-06-10 21:51:43 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 SP               |    532M | —cc | 114.0hp
+2026-06-10 21:51:45 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-698-mono
+2026-06-10 21:51:46 [INFO] scrapers.ducati_scraper:     [detail OK] hypermotard-698-mono           cc=659.0 hp=77.5 wt=151.0
+2026-06-10 21:51:46 [INFO] scrapers.ducati_scraper:   → Hypermotard 698 Mono             |    429M | 659.0cc | 77.5hp
+2026-06-10 21:51:48 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/new-monster
+2026-06-10 21:51:48 [INFO] scrapers.ducati_scraper:     [detail OK] new-monster                    cc=None hp=111.0 wt=166.0
+2026-06-10 21:51:48 [INFO] scrapers.ducati_scraper:   → Monster 937                      |    439M | —cc | 111.0hp
+2026-06-10 21:51:50 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4
+2026-06-10 21:51:50 [INFO] scrapers.ducati_scraper:     [detail OK] multistrada-v4                 cc=None hp=170.0 wt=215.0
+2026-06-10 21:51:50 [INFO] scrapers.ducati_scraper:   → Multistrada V4 S                 |    899M | —cc | 170.0hp
+2026-06-10 21:51:52 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v2v2-s
+2026-06-10 21:51:53 [INFO] scrapers.ducati_scraper:     [detail OK] multistrada-v2v2-s             cc=None hp=113.0 wt=199.0
+2026-06-10 21:51:53 [INFO] scrapers.ducati_scraper:   → Multistrada V2 S                 |    679M | —cc | 113.0hp
+2026-06-10 21:51:55 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4-rs
+2026-06-10 21:51:55 [INFO] scrapers.ducati_scraper:     [detail OK] multistrada-v4-rs              cc=1103.0 hp=180.0 wt=225.0
+2026-06-10 21:51:55 [INFO] scrapers.ducati_scraper:   → Multistrada V4 RS                |   1900M | 1103.0cc | 180.0hp
+2026-06-10 21:51:57 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v2-new
+2026-06-10 21:51:57 [INFO] scrapers.ducati_scraper:     [detail OK] panigale-v2-new                cc=955.0 hp=155.0 wt=193.0
+2026-06-10 21:51:57 [INFO] scrapers.ducati_scraper:   → Panigale New V2                  |    570M | 955.0cc | 155.0hp
+2026-06-10 21:51:59 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v4s-new
+2026-06-10 21:52:00 [INFO] scrapers.ducati_scraper:     [detail OK] panigale-v4s-new               cc=1103.0 hp=215.5 wt=189.0
+2026-06-10 21:52:00 [INFO] scrapers.ducati_scraper:   → Panigale V4 S                    |    945M | 1103.0cc | 215.5hp
+2026-06-10 21:52:02 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/supersport-950
+2026-06-10 21:52:02 [INFO] scrapers.ducati_scraper:     [detail OK] supersport-950                 cc=None hp=110.0 wt=184.0
+2026-06-10 21:52:02 [INFO] scrapers.ducati_scraper:   → New SuperSport 950 S             |    538M | —cc | 110.0hp
+2026-06-10 21:52:04 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v4
+2026-06-10 21:52:04 [INFO] scrapers.ducati_scraper:     [detail OK] streetfighter-v4               cc=None hp=205 wt=180.0
+2026-06-10 21:52:04 [INFO] scrapers.ducati_scraper:   → Streetfighter V4 S               |    790M | —cc | 205hp
+2026-06-10 21:52:06 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v2
+2026-06-10 21:52:07 [INFO] scrapers.ducati_scraper:     [detail OK] streetfighter-v2               cc=None hp=153.0 wt=178.0
+2026-06-10 21:52:07 [INFO] scrapers.ducati_scraper:   → Streetfighter V2                 |    570M | —cc | 153.0hp
+2026-06-10 21:52:09 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx
+2026-06-10 21:52:09 [INFO] scrapers.ducati_scraper:     [detail OK] desertx                        cc=None hp=110.0 wt=202.0
+2026-06-10 21:52:09 [INFO] scrapers.ducati_scraper:   → DesertX                          |    598M | —cc | 110.0hp
+2026-06-10 21:52:11 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx-rally
+2026-06-10 21:52:11 [INFO] scrapers.ducati_scraper:     [detail OK] desertx-rally                  cc=937.0 hp=110.0 wt=211.0
+2026-06-10 21:52:11 [INFO] scrapers.ducati_scraper:   → DesertX Rally                    |    679M | 937.0cc | 110.0hp
+2026-06-10 21:52:13 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/icon
+2026-06-10 21:52:13 [INFO] scrapers.ducati_scraper:     [detail partial] icon
+2026-06-10 21:52:13 [WARNING] scrapers.ducati_scraper:   [no price] Scrambler Icon
+2026-06-10 21:52:13 [INFO] scrapers.ducati_scraper:   [skip no specs] Scrambler Icon
+2026-06-10 21:52:15 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/nightshift
+2026-06-10 21:52:16 [INFO] scrapers.ducati_scraper:     [detail partial] nightshift
+2026-06-10 21:52:16 [WARNING] scrapers.ducati_scraper:   [no price] Scrambler Nightshift
+2026-06-10 21:52:16 [INFO] scrapers.ducati_scraper:   [skip no specs] Scrambler Nightshift
+2026-06-10 21:52:18 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/full-throttle
+2026-06-10 21:52:18 [INFO] scrapers.ducati_scraper:     [detail partial] full-throttle
+2026-06-10 21:52:18 [WARNING] scrapers.ducati_scraper:   [no price] Scrambler Full Throttle
+2026-06-10 21:52:18 [INFO] scrapers.ducati_scraper:   [skip no specs] Scrambler Full Throttle
+2026-06-10 21:52:20 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/icon
+2026-06-10 21:52:20 [INFO] scrapers.ducati_scraper:     [detail partial] icon
+2026-06-10 21:52:20 [WARNING] scrapers.ducati_scraper:   [no price] ICON
+2026-06-10 21:52:20 [INFO] scrapers.ducati_scraper:   [skip no specs] ICON
+2026-06-10 21:52:22 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/nightshift
+2026-06-10 21:52:22 [INFO] scrapers.ducati_scraper:     [detail partial] nightshift
+2026-06-10 21:52:22 [WARNING] scrapers.ducati_scraper:   [no price] NIGHTSHIFT
+2026-06-10 21:52:22 [INFO] scrapers.ducati_scraper:   [skip no specs] NIGHTSHIFT
+2026-06-10 21:52:24 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/full-throttle
+2026-06-10 21:52:25 [INFO] scrapers.ducati_scraper:     [detail partial] full-throttle
+2026-06-10 21:52:25 [WARNING] scrapers.ducati_scraper:   [no price] FULL THROTTLE
+2026-06-10 21:52:25 [INFO] scrapers.ducati_scraper:   [skip no specs] FULL THROTTLE
+2026-06-10 21:52:27 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v4
+2026-06-10 21:52:28 [INFO] scrapers.ducati_scraper:     [detail OK] panigale-v4                    cc=None hp=214.0 wt=175.0
+2026-06-10 21:52:28 [INFO] scrapers.ducati_scraper:   → Panigale V4                      |    746M | —cc | 214.0hp
+2026-06-10 21:52:30 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v4-sp
+2026-06-10 21:52:30 [INFO] scrapers.ducati_scraper:     [detail OK] panigale-v4-sp                 cc=None hp=214.0 wt=173.0
+2026-06-10 21:52:30 [INFO] scrapers.ducati_scraper:   → Panigale V4 SP Mới               |    945M | —cc | 214.0hp
+2026-06-10 21:52:30 [INFO] scrapers.ducati_scraper: [ducati] Total: 18 models
+2026-06-10 21:52:30 [INFO] utils.exporter: Saved 18 rows → data/raw\ducati.csv
+2026-06-10 22:57:54 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/
+2026-06-10 22:57:55 [INFO] scrapers.ducati_scraper: [ducati] 20 unique URLs
+2026-06-10 22:57:57 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/diavel-v4
+2026-06-10 22:57:57 [INFO] scrapers.ducati_scraper:     [diavel-v4                     ] cc=1158.0 hp=168.0 wt=236.0
+2026-06-10 22:57:57 [INFO] scrapers.ducati_scraper:   → Diavel V4                        |   1139M | 1158.0cc | 168.0hp
+2026-06-10 22:57:59 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-950-sp
+2026-06-10 22:58:00 [INFO] scrapers.ducati_scraper:     [hypermotard-950-sp            ] cc=— hp=— wt=—
+2026-06-10 22:58:00 [INFO] scrapers.ducati_scraper:   → Hypermotard 950                  |    460M | —cc | 114.0hp
+2026-06-10 22:58:00 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 RVE              |    474M | —cc | 114.0hp
+2026-06-10 22:58:00 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 SP               |    532M | —cc | 114.0hp
+2026-06-10 22:58:02 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-698-mono
+2026-06-10 22:58:02 [INFO] scrapers.ducati_scraper:     [hypermotard-698-mono          ] cc=659.0 hp=77.5 wt=151.0
+2026-06-10 22:58:02 [INFO] scrapers.ducati_scraper:   → Hypermotard 698 Mono             |    429M | 659.0cc | 77.5hp
+2026-06-10 22:58:04 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/new-monster
+2026-06-10 22:58:04 [INFO] scrapers.ducati_scraper:     [new-monster                   ] cc=— hp=111.0 wt=166.0
+2026-06-10 22:58:04 [INFO] scrapers.ducati_scraper:   → Monster 937                      |    439M | —cc | 111.0hp
+2026-06-10 22:58:06 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4
+2026-06-10 22:58:06 [INFO] scrapers.ducati_scraper:     [multistrada-v4                ] cc=— hp=170.0 wt=215.0
+2026-06-10 22:58:06 [INFO] scrapers.ducati_scraper:   → Multistrada V4 S                 |    899M | —cc | 170.0hp
+2026-06-10 22:58:08 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v2v2-s
+2026-06-10 22:58:09 [INFO] scrapers.ducati_scraper:     [multistrada-v2v2-s            ] cc=— hp=113.0 wt=199.0
+2026-06-10 22:58:09 [INFO] scrapers.ducati_scraper:   → Multistrada V2 S                 |    679M | —cc | 113.0hp
+2026-06-10 22:58:11 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4-rs
+2026-06-10 22:58:11 [INFO] scrapers.ducati_scraper:     [multistrada-v4-rs             ] cc=1103.0 hp=180.0 wt=225.0
+2026-06-10 22:58:11 [INFO] scrapers.ducati_scraper:   → Multistrada V4 RS                |   1900M | 1103.0cc | 180.0hp
+2026-06-10 22:58:13 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v2-new
+2026-06-10 22:58:13 [INFO] scrapers.ducati_scraper:     [panigale-v2-new               ] cc=955.0 hp=155.0 wt=193.0
+2026-06-10 22:58:13 [INFO] scrapers.ducati_scraper:   → Panigale New V2                  |    570M | 955.0cc | 155.0hp
+2026-06-10 22:58:15 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v4s-new
+2026-06-10 22:58:16 [INFO] scrapers.ducati_scraper:     [panigale-v4s-new              ] cc=1103.0 hp=215.5 wt=189.0
+2026-06-10 22:58:16 [INFO] scrapers.ducati_scraper:   → Panigale V4 S                    |    945M | 1103.0cc | 215.5hp
+2026-06-10 22:58:18 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/supersport-950
+2026-06-10 22:58:18 [INFO] scrapers.ducati_scraper:     [supersport-950                ] cc=— hp=110.0 wt=184.0
+2026-06-10 22:58:18 [INFO] scrapers.ducati_scraper:   → New SuperSport 950 S             |    538M | —cc | 110.0hp
+2026-06-10 22:58:20 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v4
+2026-06-10 22:58:20 [INFO] scrapers.ducati_scraper:     [streetfighter-v4              ] cc=— hp=205 wt=180.0
+2026-06-10 22:58:20 [INFO] scrapers.ducati_scraper:   → Streetfighter V4 S               |    790M | —cc | 205hp
+2026-06-10 22:58:22 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v2
+2026-06-10 22:58:23 [INFO] scrapers.ducati_scraper:     [streetfighter-v2              ] cc=— hp=153.0 wt=178.0
+2026-06-10 22:58:23 [INFO] scrapers.ducati_scraper:   → Streetfighter V2                 |    570M | —cc | 153.0hp
+2026-06-10 22:58:25 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx
+2026-06-10 22:58:25 [INFO] scrapers.ducati_scraper:     [desertx                       ] cc=— hp=110.0 wt=202.0
+2026-06-10 22:58:25 [INFO] scrapers.ducati_scraper:   → DesertX                          |    598M | —cc | 110.0hp
+2026-06-10 22:58:27 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx-rally
+2026-06-10 22:58:27 [INFO] scrapers.ducati_scraper:     [desertx-rally                 ] cc=937.0 hp=110.0 wt=211.0
+2026-06-10 22:58:27 [INFO] scrapers.ducati_scraper:   → DesertX Rally                    |    679M | 937.0cc | 110.0hp
+2026-06-10 22:58:29 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/icon
+2026-06-10 22:58:29 [INFO] scrapers.ducati_scraper:     [icon                          ] cc=— hp=— wt=—
+2026-06-10 22:58:29 [INFO] scrapers.ducati_scraper:   [skip empty] Scrambler Icon
+2026-06-10 22:58:31 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/nightshift
+2026-06-10 22:58:32 [INFO] scrapers.ducati_scraper:     [nightshift                    ] cc=— hp=— wt=—
+2026-06-10 22:58:32 [INFO] scrapers.ducati_scraper:   [skip empty] Scrambler Nightshift
+2026-06-10 22:58:34 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/full-throttle
+2026-06-10 22:58:34 [INFO] scrapers.ducati_scraper:     [full-throttle                 ] cc=— hp=— wt=—
+2026-06-10 22:58:34 [INFO] scrapers.ducati_scraper:   [skip empty] Scrambler Full Throttle
+2026-06-10 22:58:36 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/icon
+2026-06-10 22:58:36 [INFO] scrapers.ducati_scraper:     [icon                          ] cc=— hp=— wt=—
+2026-06-10 22:58:36 [INFO] scrapers.ducati_scraper:   [skip empty] ICON
+2026-06-10 22:58:38 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/nightshift
+2026-06-10 22:58:38 [INFO] scrapers.ducati_scraper:     [nightshift                    ] cc=— hp=— wt=—
+2026-06-10 22:58:38 [INFO] scrapers.ducati_scraper:   [skip empty] NIGHTSHIFT
+2026-06-10 22:58:40 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/full-throttle
+2026-06-10 22:58:41 [INFO] scrapers.ducati_scraper:     [full-throttle                 ] cc=— hp=— wt=—
+2026-06-10 22:58:41 [INFO] scrapers.ducati_scraper:   [skip empty] FULL THROTTLE
+2026-06-10 22:58:41 [INFO] scrapers.ducati_scraper: [ducati] Total: 16 models
+2026-06-10 22:58:41 [INFO] utils.exporter: Saved 16 rows → data/raw\ducati.csv

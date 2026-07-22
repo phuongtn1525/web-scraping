@@ -5,9 +5,16 @@ from scrapers.triumph_scraper      import TriumphScraper
 from scrapers.ducati_scraper       import DucatiScraper
 from scrapers.aprilia_scraper      import ApriliaScraper
 from scrapers.harley_scraper       import HarleyScraper
-from scrapers.royal_enfield_scraper import RoyalEnfieldScraper
+from scrapers.royalenfield_scraper import RoyalEnfieldScraper
 from scrapers.cfmoto_scraper       import CFMotoScraper
-from scrapers.moto_guzzi_scraper   import MotoGuzziScraper
+from scrapers.motoguzzi_scraper    import MotoGuzziScraper
+from scrapers.bmw_scraper          import BMWScraper
+from scrapers.voge_scraper         import VOGEScraper
+# from scrapers.hyosung_scraper      import HyosungScraper
+from scrapers.benda_scraper        import BendaScraper
+from scrapers.qjmotor_scraper       import QJMotorScraper
+from scrapers.brixton_scraper      import BrixtonScraper
+from scrapers.kove_scraper         import KoveScraper
 
 ALL_SCRAPERS = [
     HondaScraper,
@@ -20,4 +27,11 @@ ALL_SCRAPERS = [
     RoyalEnfieldScraper,
     CFMotoScraper,
     MotoGuzziScraper,
+    BMWScraper,
+    # HyosungScraper,
+    BendaScraper,
+    KoveScraper,
+    QJMotorScraper,
+    BrixtonScraper,
+    VOGEScraper,
 ]

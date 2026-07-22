@@ -1,0 +1,1422 @@
+2026-06-19 09:04:36 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/aprilia
+2026-06-19 09:04:39 [INFO] scrapers.aprilia_scraper: [aprilia] Found 15 cards total
+2026-06-19 09:04:41 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-rsv4-base/
+2026-06-19 09:04:42 [INFO] scrapers.aprilia_scraper:   → Aprilia RSV4 Base              | 765000000.0 | 1099cc | sport
+2026-06-19 09:04:44 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-sx-125/
+2026-06-19 09:04:46 [INFO] scrapers.aprilia_scraper:   → Aprilia SX 125                 | 92500000.0 | 124.2cc | supermoto
+2026-06-19 09:04:48 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-touno-v4/
+2026-06-19 09:04:48 [INFO] scrapers.aprilia_scraper:   → Aprilia Tuono V4               | 680000000.0 | 1100cc | naked
+2026-06-19 09:04:48 [INFO] scrapers.aprilia_scraper:   [skip] Aprilia SR GT 200 Replica
+2026-06-19 09:04:48 [INFO] scrapers.aprilia_scraper:   [skip] Aprilia SR GT 200
+2026-06-19 09:04:50 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-rx-125/
+2026-06-19 09:04:51 [INFO] scrapers.aprilia_scraper:   → Aprilia RX 125                 | 91500000.0 | 125cc | dual_sport
+2026-06-19 09:04:51 [INFO] scrapers.aprilia_scraper:   [skip] Aprilia SR GT 200 Sport
+2026-06-19 09:04:53 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-tuager-660/
+2026-06-19 09:04:53 [INFO] scrapers.aprilia_scraper:   → Aprilia Tuareg 660             | 498000000.0 | 660cc | adventure
+2026-06-19 09:04:55 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-touno-v4-factory/
+2026-06-19 09:04:55 [INFO] scrapers.aprilia_scraper:   → Aprilia Tuono V4 Factory       | 750000000.0 | 1100cc | naked
+2026-06-19 09:04:57 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-touno-660/
+2026-06-19 09:04:59 [INFO] scrapers.aprilia_scraper:   → Aprilia Tuono 660              | 475000000.0 | 660cc | naked
+2026-06-19 09:05:01 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-rs660/
+2026-06-19 09:05:03 [WARNING] scrapers.aprilia_scraper: [aprilia] Missing specs for https://motoplexsaigon.com/product/aprilia-rs660/: torque_nm
+2026-06-19 09:05:03 [INFO] scrapers.aprilia_scraper:   → Aprilia RS660                  | 485000000.0 | 660cc | sport
+2026-06-19 09:05:03 [INFO] scrapers.aprilia_scraper:   [skip] Găng tay thể thao Aprilia
+2026-06-19 09:05:03 [INFO] scrapers.aprilia_scraper:   [skip] Kit nâng xe Aprilia
+2026-06-19 09:05:03 [INFO] scrapers.aprilia_scraper:   [skip] Tay côn Aprilia
+2026-06-19 09:05:05 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-rsv4-factory/
+2026-06-19 09:05:05 [INFO] scrapers.aprilia_scraper:   → Aprilia RSV4 Factory           | 895000000.0 | 1100cc | sport
+2026-06-19 09:05:05 [INFO] scrapers.aprilia_scraper: [aprilia] Total: 9 models
+2026-06-19 09:05:05 [INFO] utils.exporter: Saved 9 rows → data/raw\aprilia2.csv
+2026-06-19 09:05:34 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/modeloverview.html#/filter-tat-ca
+2026-06-19 09:05:35 [INFO] scrapers.bmw_scraper: [bmw] Found 18 candidate model URLs
+2026-06-19 09:05:35 [INFO] scrapers.bmw_scraper: [bmw] Parsed 15 listing prices
+2026-06-19 09:05:37 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/m/m1000r.html
+2026-06-19 09:05:40 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/m/m1000r/technicaldata.html
+2026-06-19 09:05:40 [INFO] scrapers.bmw_scraper:     [tech spec] m/m1000r/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:05:40 [INFO] scrapers.bmw_scraper:   → M 1000 R                     | 1269000000.0 | 999cc | 16.5L | naked
+2026-06-19 09:05:42 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/f900xr.html
+2026-06-19 09:05:45 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/f900xr/technicaldata.html
+2026-06-19 09:05:45 [INFO] scrapers.bmw_scraper:     [tech spec] sport/f900xr/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:05:45 [INFO] scrapers.bmw_scraper:   → F 900 XR                     | 589000000.0 | 895cc | 15.5L | touring
+2026-06-19 09:05:47 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/s1000rr.html
+2026-06-19 09:05:50 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/s1000rr/technicaldata.html
+2026-06-19 09:05:50 [INFO] scrapers.bmw_scraper:     [tech spec] sport/s1000rr/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:05:50 [INFO] scrapers.bmw_scraper:   → S 1000 RR                    | 869000000.0 | 999cc | 16.5L | sport
+2026-06-19 09:05:52 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs-adventure.html
+2026-06-19 09:05:54 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs-adventure/technicaldata.html
+2026-06-19 09:05:55 [INFO] scrapers.bmw_scraper:     [tech spec] adventure/r1300gs-adventure/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:05:55 [INFO] scrapers.bmw_scraper:   → R 1300 GS Adventure          | 859000000.0 | 1300cc | 30L | adventure
+2026-06-19 09:05:57 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs.html
+2026-06-19 09:05:59 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs/technicaldata.html
+2026-06-19 09:06:00 [INFO] scrapers.bmw_scraper:     [tech spec] adventure/r1300gs/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:06:00 [INFO] scrapers.bmw_scraper:   → R 1300 GS                    | 789000000.0 | 1300cc | 19L | adventure
+2026-06-19 09:06:02 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/tour/r1250rt.html
+2026-06-19 09:06:06 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/tour/r1250rt/technicaldata.html
+2026-06-19 09:06:06 [INFO] scrapers.bmw_scraper:     [tech spec] tour/r1250rt/technicaldata.html | parsed=['cylinders', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg', 'displacement_cc']
+2026-06-19 09:06:06 [INFO] scrapers.bmw_scraper:   → R 1250 RT                    | 1099000000.0 | 1254cc | 25L | touring
+2026-06-19 09:06:08 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r2022.html
+2026-06-19 09:06:11 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r2022/technicaldata.html
+2026-06-19 09:06:11 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/s1000r2022/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:06:11 [INFO] scrapers.bmw_scraper:   → S 1000 R 2022                | 649000000.0 | 999cc | 16.5L | naked
+2026-06-19 09:06:13 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r.html
+2026-06-19 09:06:15 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r/technicaldata.html
+2026-06-19 09:06:16 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/s1000r/technicaldata.html | parsed=['horsepower_hp', 'displacement_cc', 'torque_nm', 'cylinders', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:06:16 [INFO] scrapers.bmw_scraper:   → S 1000 R 2025                | 779000000.0 | 999cc | 16.5L | naked
+2026-06-19 09:06:18 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/f900r.html
+2026-06-19 09:06:20 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/f900r/technicaldata.html
+2026-06-19 09:06:21 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/f900r/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:06:21 [INFO] scrapers.bmw_scraper:   → F 900 R                      | 459000000.0 | 895cc | 13L | naked
+2026-06-19 09:06:23 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18.html
+2026-06-19 09:06:25 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18/technicaldata.html
+2026-06-19 09:06:25 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:06:25 [INFO] scrapers.bmw_scraper:   → R 18                         | 829000000.0 | 1802cc | 16L | cruiser
+2026-06-19 09:06:27 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-classic.html
+2026-06-19 09:06:30 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-classic/technicaldata.html
+2026-06-19 09:06:31 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-classic/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:06:31 [INFO] scrapers.bmw_scraper:   → R 18 Classic                 | 959000000.0 | 1802cc | 16L | cruiser
+2026-06-19 09:06:33 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-b.html
+2026-06-19 09:06:35 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-b/technicaldata.html
+2026-06-19 09:06:35 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-b/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:06:35 [INFO] scrapers.bmw_scraper:   → R 18 B                       | 1139000000.0 | 1802cc | 24L | cruiser
+2026-06-19 09:06:37 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-transcontinental.html
+2026-06-19 09:06:40 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-transcontinental/technicaldata.html
+2026-06-19 09:06:40 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-transcontinental/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:06:40 [INFO] scrapers.bmw_scraper:   → R 18 Transcontinental        | 1339000000.0 | 1802cc | 24L | cruiser
+2026-06-19 09:06:42 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r12-ninet.html
+2026-06-19 09:06:45 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r12-ninet/technicaldata.html
+2026-06-19 09:06:46 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r12-ninet/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:06:46 [INFO] scrapers.bmw_scraper:   → R 12 nineT                   | None | 1170cc | 16L | classic
+2026-06-19 09:06:48 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninet.html
+2026-06-19 09:06:50 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninet/technicaldata.html
+2026-06-19 09:06:51 [WARNING] scrapers.bmw_scraper: [bmw] Cannot fetch technical page https://www.bmw-motorcycles.vn/vi/models/heritage/rninet/technicaldata.html: 404 Client Error: Not Found for url: https://www.bmw-motorcycles.vn/vi/models/heritage/rninet/technicaldata.html
+2026-06-19 09:06:51 [WARNING] scrapers.bmw_scraper: [bmw] Missing specs for R nineT: cylinders, tank_liter
+2026-06-19 09:06:51 [INFO] scrapers.bmw_scraper:   → R nineT                      | 689000000.0 | 1170cc | NoneL | scrambler
+2026-06-19 09:06:53 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninetscrambler.html
+2026-06-19 09:06:55 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninetscrambler/technicaldata.html
+2026-06-19 09:06:56 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/rninetscrambler/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 09:06:56 [INFO] scrapers.bmw_scraper:   → R nineT Scrambler            | 629000000.0 | 1170cc | 17L | scrambler
+2026-06-19 09:06:56 [INFO] scrapers.bmw_scraper:   [skip] https://www.bmw-motorcycles.vn/vi/models/urban_mobility/c400gt.html
+2026-06-19 09:06:56 [INFO] scrapers.bmw_scraper:   [skip] https://www.bmw-motorcycles.vn/vi/models/urban_mobility/ce04.html
+2026-06-19 09:06:56 [INFO] scrapers.bmw_scraper: [bmw] Total: 16 models
+2026-06-19 09:06:56 [INFO] utils.exporter: [bmw2] +16 new rows → 16 total → data/raw\bmw2.csv
+2026-06-19 09:07:16 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/
+2026-06-19 09:07:17 [INFO] scrapers.ducati_scraper: [ducati] 17 unique URLs
+2026-06-19 09:07:19 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/diavel-v4
+2026-06-19 09:07:19 [INFO] scrapers.ducati_scraper:     [diavel-v4                     ] cc=1158.0 hp=168.0 wt=236.0
+2026-06-19 09:07:19 [WARNING] scrapers.ducati_scraper:   [no price] Diavel V4
+2026-06-19 09:07:19 [INFO] scrapers.ducati_scraper:   → Diavel V4                        |      0M | 1158.0cc | 168.0hp
+2026-06-19 09:07:21 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-950-sp
+2026-06-19 09:07:21 [INFO] scrapers.ducati_scraper:     [hypermotard-950-sp            ] cc=— hp=— wt=—
+2026-06-19 09:07:23 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/hypermotard-950-tech-specs
+2026-06-19 09:07:24 [INFO] scrapers.ducati_scraper:     [hypermotard-950-tech-specs    ] cc=937.0 hp=114.0 wt=200.0
+2026-06-19 09:07:24 [INFO] scrapers.ducati_scraper:   → Hypermotard 950                  |    460M | 937.0cc | 114.0hp
+2026-06-19 09:07:24 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 RVE              |    474M | 937.0cc | 114.0hp
+2026-06-19 09:07:24 [WARNING] scrapers.ducati_scraper:   [no price] Hypermotard 950 SP
+2026-06-19 09:07:24 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 SP               |      0M | 937.0cc | 114.0hp
+2026-06-19 09:07:26 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-698-mono
+2026-06-19 09:07:26 [INFO] scrapers.ducati_scraper:     [hypermotard-698-mono          ] cc=659.0 hp=77.5 wt=151.0
+2026-06-19 09:07:26 [WARNING] scrapers.ducati_scraper:   [no price] Hypermotard 698 Mono
+2026-06-19 09:07:26 [INFO] scrapers.ducati_scraper:   → Hypermotard 698 Mono             |      0M | 659.0cc | 77.5hp
+2026-06-19 09:07:28 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/new-monster
+2026-06-19 09:07:28 [INFO] scrapers.ducati_scraper:     [new-monster                   ] cc=937.0 hp=111.0 wt=188.0
+2026-06-19 09:07:28 [INFO] scrapers.ducati_scraper:   → Monster 937                      |    439M | 937.0cc | 111.0hp
+2026-06-19 09:07:30 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4
+2026-06-19 09:07:31 [INFO] scrapers.ducati_scraper:     [multistrada-v4                ] cc=1158.0 hp=170.0 wt=215.0
+2026-06-19 09:07:31 [INFO] scrapers.ducati_scraper:   → Multistrada V4 S                 |    899M | 1158.0cc | 170.0hp
+2026-06-19 09:07:33 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v2v2-s
+2026-06-19 09:07:33 [INFO] scrapers.ducati_scraper:     [multistrada-v2v2-s            ] cc=937.0 hp=113.0 wt=199.0
+2026-06-19 09:07:33 [WARNING] scrapers.ducati_scraper:   [no price] Multistrada V2 S
+2026-06-19 09:07:33 [INFO] scrapers.ducati_scraper:   → Multistrada V2 S                 |      0M | 937.0cc | 113.0hp
+2026-06-19 09:07:35 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4-rs
+2026-06-19 09:07:35 [INFO] scrapers.ducati_scraper:     [multistrada-v4-rs             ] cc=1103.0 hp=180.0 wt=225.0
+2026-06-19 09:07:35 [WARNING] scrapers.ducati_scraper:   [no price] Multistrada V4 RS
+2026-06-19 09:07:35 [INFO] scrapers.ducati_scraper:   → Multistrada V4 RS                |      0M | 1103.0cc | 180.0hp
+2026-06-19 09:07:37 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v2-new
+2026-06-19 09:07:37 [INFO] scrapers.ducati_scraper:     [panigale-v2-new               ] cc=955.0 hp=155.0 wt=193.0
+2026-06-19 09:07:37 [WARNING] scrapers.ducati_scraper:   [no price] Panigale New V2
+2026-06-19 09:07:37 [INFO] scrapers.ducati_scraper:   → Panigale New V2                  |      0M | 955.0cc | 155.0hp
+2026-06-19 09:07:39 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v4s-new
+2026-06-19 09:07:40 [INFO] scrapers.ducati_scraper:     [panigale-v4s-new              ] cc=1103.0 hp=215.5 wt=192.0
+2026-06-19 09:07:40 [INFO] scrapers.ducati_scraper:   → Panigale V4 S                    |    945M | 1103.0cc | 215.5hp
+2026-06-19 09:07:42 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/supersport-950
+2026-06-19 09:07:42 [INFO] scrapers.ducati_scraper:     [supersport-950                ] cc=937.0 hp=110.0 wt=210.0
+2026-06-19 09:07:42 [INFO] scrapers.ducati_scraper:   → New SuperSport 950 S             |    538M | 937.0cc | 110.0hp
+2026-06-19 09:07:44 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v4
+2026-06-19 09:07:44 [INFO] scrapers.ducati_scraper:     [streetfighter-v4              ] cc=1103.0 hp=205 wt=180.0
+2026-06-19 09:07:44 [INFO] scrapers.ducati_scraper:   → Streetfighter V4 S               |    790M | 1103.0cc | 205hp
+2026-06-19 09:07:46 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v2
+2026-06-19 09:07:47 [INFO] scrapers.ducati_scraper:     [streetfighter-v2              ] cc=955.0 hp=153.0 wt=178.0
+2026-06-19 09:07:47 [WARNING] scrapers.ducati_scraper:   [no price] Streetfighter V2
+2026-06-19 09:07:47 [INFO] scrapers.ducati_scraper:   → Streetfighter V2                 |      0M | 955.0cc | 153.0hp
+2026-06-19 09:07:49 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx
+2026-06-19 09:07:49 [INFO] scrapers.ducati_scraper:     [desertx                       ] cc=937.0 hp=110.0 wt=223.0
+2026-06-19 09:07:49 [WARNING] scrapers.ducati_scraper:   [no price] DesertX
+2026-06-19 09:07:49 [INFO] scrapers.ducati_scraper:   → DesertX                          |      0M | 937.0cc | 110.0hp
+2026-06-19 09:07:51 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx-rally
+2026-06-19 09:07:51 [INFO] scrapers.ducati_scraper:     [desertx-rally                 ] cc=937.0 hp=110.0 wt=211.0
+2026-06-19 09:07:51 [WARNING] scrapers.ducati_scraper:   [no price] DesertX Rally
+2026-06-19 09:07:51 [INFO] scrapers.ducati_scraper:   → DesertX Rally                    |      0M | 937.0cc | 110.0hp
+2026-06-19 09:07:53 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/icon
+2026-06-19 09:07:53 [INFO] scrapers.ducati_scraper:     [icon                          ] cc=803.0 hp=73.0 wt=176.0
+2026-06-19 09:07:53 [WARNING] scrapers.ducati_scraper:   [no price] Scrambler Icon
+2026-06-19 09:07:53 [INFO] scrapers.ducati_scraper:   → Scrambler Icon                   |      0M | 803.0cc | 73.0hp
+2026-06-19 09:07:55 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/nightshift
+2026-06-19 09:07:56 [INFO] scrapers.ducati_scraper:     [nightshift                    ] cc=803.0 hp=73.0 wt=182.0
+2026-06-19 09:07:56 [WARNING] scrapers.ducati_scraper:   [no price] Scrambler Nightshift
+2026-06-19 09:07:56 [INFO] scrapers.ducati_scraper:   → Scrambler Nightshift             |      0M | 803.0cc | 73.0hp
+2026-06-19 09:07:58 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/full-throttle
+2026-06-19 09:07:58 [INFO] scrapers.ducati_scraper:     [full-throttle                 ] cc=803.0 hp=73.0 wt=176.0
+2026-06-19 09:07:58 [WARNING] scrapers.ducati_scraper:   [no price] Scrambler Full Throttle
+2026-06-19 09:07:58 [INFO] scrapers.ducati_scraper:   → Scrambler Full Throttle          |      0M | 803.0cc | 73.0hp
+2026-06-19 09:07:58 [INFO] scrapers.ducati_scraper: [ducati] Total: 19 models
+2026-06-19 09:07:58 [INFO] utils.exporter: [ducati2] +19 new rows → 19 total → data/raw\ducati2.csv
+2026-06-19 09:11:22 [WARNING] scrapers.harley_scraper: [harley] Cannot parse local price file data/raw/harley_official_index.html: name 'Path' is not defined
+2026-06-19 09:11:22 [WARNING] scrapers.harley_scraper: [harley] Cannot parse local price file data/raw/harley_official_2025.html: name 'Path' is not defined
+2026-06-19 09:11:22 [WARNING] scrapers.harley_scraper: [harley] Cannot parse local price file harley_official_index.html: name 'Path' is not defined
+2026-06-19 09:11:22 [WARNING] scrapers.harley_scraper: [harley] Cannot parse local price file harley_official_2025.html: name 'Path' is not defined
+2026-06-19 09:11:22 [INFO] scrapers.harley_scraper: [harley] Price index built: 0 entries
+2026-06-19 09:11:22 [INFO] scrapers.harley_scraper: [harley] Official VN dealer models: 19
+2026-06-19 09:11:24 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55194/flhrxsroadkingspecial
+2026-06-19 09:11:25 [INFO] scrapers.harley_scraper:   → Road King Special              | None | 1868cc | touring
+2026-06-19 09:11:27 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55195/2025flhxstreetglide
+2026-06-19 09:11:29 [INFO] scrapers.harley_scraper:   → Street Glide                   | None | 1923cc | touring
+2026-06-19 09:11:31 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55196/2025fltrxroadglide
+2026-06-19 09:11:32 [INFO] scrapers.harley_scraper:   → Road Glide                     | None | 1923cc | touring
+2026-06-19 09:11:34 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55234/2025fltrxstsecvoroadglidest
+2026-06-19 09:11:36 [INFO] scrapers.harley_scraper:   → CVO Road Glide ST              | None | 1977cc | touring
+2026-06-19 09:11:38 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55235/2025fltrxsecvoroadglide
+2026-06-19 09:11:38 [INFO] scrapers.harley_scraper:   → CVO Road Glide                 | None | 1977cc | touring
+2026-06-19 09:11:40 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55236/2024flhxsecvostreetglide
+2026-06-19 09:11:41 [INFO] scrapers.harley_scraper:   → CVO Street Glide               | None | 1977cc | touring
+2026-06-19 09:11:43 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55247/2025flhxstreetglideultra
+2026-06-19 09:11:43 [INFO] scrapers.harley_scraper:   → Street Glide Ultra             | None | 1923cc | touring
+2026-06-19 09:11:45 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55233/fxbrbreakout
+2026-06-19 09:11:46 [INFO] scrapers.harley_scraper:   → Breakout                       | None | 1923cc | cruiser
+2026-06-19 09:11:48 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55237/flfbfatboy
+2026-06-19 09:11:48 [INFO] scrapers.harley_scraper:   → Fat Boy                        | None | 1923cc | cruiser
+2026-06-19 09:11:50 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55238/flhcheritageclassic
+2026-06-19 09:11:50 [INFO] scrapers.harley_scraper:   → Heritage Classic               | None | 1923cc | cruiser
+2026-06-19 09:11:52 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55239/fxlrslowriders
+2026-06-19 09:11:53 [INFO] scrapers.harley_scraper:   → Low Rider S                    | None | 1923cc | cruiser
+2026-06-19 09:11:55 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55240/fxlrstlowriderst
+2026-06-19 09:11:55 [INFO] scrapers.harley_scraper:   → Low Rider ST                   | None | 1923cc | cruiser
+2026-06-19 09:11:57 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55246/fxbbsstreetbob
+2026-06-19 09:11:58 [INFO] scrapers.harley_scraper:   → Street Bob                     | None | 1923cc | cruiser
+2026-06-19 09:12:00 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/182880/flfbfatboygrayghost
+2026-06-19 09:12:00 [INFO] scrapers.harley_scraper:   → Fat Boy Gray Ghost             | None | 1923cc | cruiser
+2026-06-19 09:12:02 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1318/55244/ra1250spanamericast
+2026-06-19 09:12:03 [WARNING] scrapers.harley_scraper: [harley] Missing specs for Pan America 1250 ST: seat_height_mm
+2026-06-19 09:12:03 [INFO] scrapers.harley_scraper:   → Pan America 1250 ST            | None | 1252cc | adventure
+2026-06-19 09:12:05 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1318/55243/ra1250spanamericaspecial
+2026-06-19 09:12:05 [WARNING] scrapers.harley_scraper: [harley] Missing specs for Pan America 1250 Special: seat_height_mm
+2026-06-19 09:12:05 [INFO] scrapers.harley_scraper:   → Pan America 1250 Special       | None | 1252cc | adventure
+2026-06-19 09:12:07 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/2/55241/rh975snightsterspecial
+2026-06-19 09:12:08 [INFO] scrapers.harley_scraper:   → Nightster Special              | None | 975cc | sport
+2026-06-19 09:12:10 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/2/55242/rh975nightster
+2026-06-19 09:12:10 [INFO] scrapers.harley_scraper:   → Nightster                      | None | 975cc | sport
+2026-06-19 09:12:12 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/2/55245/rh1250ssportsters
+2026-06-19 09:12:13 [INFO] scrapers.harley_scraper:   → Sportster S                    | None | 1252cc | sport
+2026-06-19 09:12:13 [INFO] scrapers.harley_scraper: [harley] Total: 19 models
+2026-06-19 09:12:13 [INFO] utils.exporter: [harley2] +19 new rows → 19 total → data/raw\harley2.csv
+2026-06-19 09:13:53 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham#xe-mo-to
+2026-06-19 09:13:54 [INFO] scrapers.honda_scraper: [honda] Found 33 cards total
+2026-06-19 09:13:56 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/gold-wing-2025?category=4 
+2026-06-19 09:13:57 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at gold-wing-2025?category=4 
+2026-06-19 09:13:57 [INFO] scrapers.honda_scraper:   → Gold Wing 2025                      | 1231500000.0 | touring
+2026-06-19 09:13:59 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-06-19 09:13:59 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr1000rr-r-fireblade-sp-2024?category=4 
+2026-06-19 09:13:59 [INFO] scrapers.honda_scraper:   → CBR1000RR-R Fireblade SP 2024       | 1051000000.0 | sport
+2026-06-19 09:14:01 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2026-ban-adventure-sports?category=4 
+2026-06-19 09:14:01 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at africa-twin-2026-ban-adventure-sports?category=4 
+2026-06-19 09:14:01 [INFO] scrapers.honda_scraper:   → Africa Twin 2026 - Bản Adventure Sports | 620990000.0 | adventure
+2026-06-19 09:14:03 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/africa-twin-2026-ban-tieu-chuan?category=4 
+2026-06-19 09:14:04 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at africa-twin-2026-ban-tieu-chuan?category=4 
+2026-06-19 09:14:04 [INFO] scrapers.honda_scraper:   → Africa Twin 2026 - Bản Tiêu chuẩn   | 540990000.0 | adventure
+2026-06-19 09:14:06 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-1100-2025?category=4 
+2026-06-19 09:14:07 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at rebel-1100-2025?category=4 
+2026-06-19 09:14:07 [INFO] scrapers.honda_scraper:   → Rebel 1100 2025                     | 399990000.0 | cruiser
+2026-06-19 09:14:09 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb1000-hornet?category=4 
+2026-06-19 09:14:09 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cb1000-hornet?category=4 
+2026-06-19 09:14:09 [INFO] scrapers.honda_scraper:   → CB1000 Hornet                       | 339900000.0 | naked
+2026-06-19 09:14:11 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/transalp-2025?category=4 
+2026-06-19 09:14:11 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at transalp-2025?category=4 
+2026-06-19 09:14:11 [INFO] scrapers.honda_scraper:   → Transalp 2025                       | 299990000.0 | adventure
+2026-06-19 09:14:13 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr650r-2024?category=4 
+2026-06-19 09:14:14 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr650r-2024?category=4 
+2026-06-19 09:14:14 [INFO] scrapers.honda_scraper:   → CBR650R 2024                        | 264990000.0 | sport
+2026-06-19 09:14:16 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb650r-2024?category=4 
+2026-06-19 09:14:16 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb650r-2024?category=4 
+2026-06-19 09:14:16 [INFO] scrapers.honda_scraper:   → CB650R 2024                         | 256990000.0 | naked
+2026-06-19 09:14:18 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/nx500?category=4 
+2026-06-19 09:14:19 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at nx500?category=4 
+2026-06-19 09:14:19 [INFO] scrapers.honda_scraper:   → NX500                               | 194290000.0 | adventure
+2026-06-19 09:14:21 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cbr500r-2024?category=4 
+2026-06-19 09:14:21 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cbr500r-2024?category=4 
+2026-06-19 09:14:21 [INFO] scrapers.honda_scraper:   → CBR500R 2024                        | 192990000.0 | sport
+2026-06-19 09:14:23 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb500-hornet?category=4 
+2026-06-19 09:14:23 [INFO] scrapers.honda_scraper:     [spec] Found 20 spec rows at cb500-hornet?category=4 
+2026-06-19 09:14:23 [INFO] scrapers.honda_scraper:   → CB500 Hornet                        | 184990000.0 | naked
+2026-06-19 09:14:25 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/rebel-500-2025?category=4 
+2026-06-19 09:14:26 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at rebel-500-2025?category=4 
+2026-06-19 09:14:26 [INFO] scrapers.honda_scraper:   → REBEL 500 2025                      | 181300000.0 | cruiser
+2026-06-19 09:14:28 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cl500?category=4 
+2026-06-19 09:14:28 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cl500?category=4 
+2026-06-19 09:14:28 [INFO] scrapers.honda_scraper:   → CL500                               | 180990000.0 | scrambler
+2026-06-19 09:14:30 [INFO] scrapers.base_scraper: [HONDA] GET https://www.honda.com.vn/xe-may/san-pham/cb350-hness?category=4 
+2026-06-19 09:14:31 [INFO] scrapers.honda_scraper:     [spec] Found 19 spec rows at cb350-hness?category=4 
+2026-06-19 09:14:31 [INFO] scrapers.honda_scraper:   → CB350 H'ness                        | 129990000.0 | naked
+2026-06-19 09:14:31 [INFO] scrapers.honda_scraper: [honda] Total big bikes: 15
+2026-06-19 09:14:31 [INFO] utils.exporter: [honda2] +15 new rows → 15 total → data/raw\honda2.csv
+2026-06-19 09:32:50 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/cong-cu-mua-hang/so-sanh-xe/xe-mo-to
+2026-06-19 09:32:55 [INFO] scrapers.kawasaki_scraper: [kawasaki] Found 25 cards
+2026-06-19 09:32:57 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/sport/ninja-500/2026-ninja-500
+2026-06-19 09:32:57 [INFO] scrapers.kawasaki_scraper:     [spec] 46 rows | 2026-ninja-500
+2026-06-19 09:32:57 [INFO] scrapers.kawasaki_scraper:   → NINJA 500                           | 151000000.0 | sport
+2026-06-19 09:32:59 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/sport/ninja-650/2026-ninja-650
+2026-06-19 09:32:59 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2026-ninja-650
+2026-06-19 09:32:59 [INFO] scrapers.kawasaki_scraper:   → NINJA 650                           | 210000000.0 | sport
+2026-06-19 09:33:01 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/supersport/ninja-zx-4rr/2026-ninja-zx-4rr
+2026-06-19 09:33:04 [INFO] scrapers.kawasaki_scraper:     [spec] 48 rows | 2026-ninja-zx-4rr
+2026-06-19 09:33:04 [INFO] scrapers.kawasaki_scraper:   → NINJA ZX-4RR                        | 229000000.0 | sport
+2026-06-19 09:33:06 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/supersport/ninja-zx-6r/2026-ninja-zx-6r
+2026-06-19 09:33:07 [INFO] scrapers.kawasaki_scraper:     [spec] 48 rows | 2026-ninja-zx-6r
+2026-06-19 09:33:07 [INFO] scrapers.kawasaki_scraper:   → NINJA ZX-6R                         | 299000000.0 | sport
+2026-06-19 09:33:09 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/hypersport/ninja-h2/2022-ninja-h2-carbon
+2026-06-19 09:33:09 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2022-ninja-h2-carbon
+2026-06-19 09:33:09 [INFO] scrapers.kawasaki_scraper:   → NINJA H2 CARBON                     | 1372500000.0 | sport
+2026-06-19 09:33:11 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/hypersport/ninja-h2r/2022-ninja-h2r
+2026-06-19 09:33:11 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2022-ninja-h2r
+2026-06-19 09:33:11 [INFO] scrapers.kawasaki_scraper:   → NINJA H2R                           | 1875000000.0 | sport
+2026-06-19 09:33:13 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z500/2024-z500
+2026-06-19 09:33:14 [INFO] scrapers.kawasaki_scraper:     [spec] 42 rows | 2024-z500
+2026-06-19 09:33:14 [INFO] scrapers.kawasaki_scraper:   → Z500                                | 170600000.0 | naked
+2026-06-19 09:33:16 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z650/2026-z650-s
+2026-06-19 09:33:16 [INFO] scrapers.kawasaki_scraper:     [spec] 46 rows | 2026-z650-s
+2026-06-19 09:33:16 [INFO] scrapers.kawasaki_scraper:   → Z650                                | 199000000.0 | naked
+2026-06-19 09:33:18 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z900/2025-z900
+2026-06-19 09:33:18 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2025-z900
+2026-06-19 09:33:18 [INFO] scrapers.kawasaki_scraper:   → Z900                                | 299000000.0 | naked
+2026-06-19 09:33:20 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z1100/2026-z1100-se
+2026-06-19 09:33:21 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-z1100-se
+2026-06-19 09:33:21 [INFO] scrapers.kawasaki_scraper:   → Z1100 SE                            | 409000000.0 | naked
+2026-06-19 09:33:23 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/retro-sport/z650rs/2023-z650rs
+2026-06-19 09:33:23 [INFO] scrapers.kawasaki_scraper:     [spec] 42 rows | 2023-z650rs
+2026-06-19 09:33:23 [INFO] scrapers.kawasaki_scraper:   → Z650RS                              | 233000000.0 | retro
+2026-06-19 09:33:25 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/z-hypernaked/z-h2/2022-z-h2-se
+2026-06-19 09:33:28 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2022-z-h2-se
+2026-06-19 09:33:28 [INFO] scrapers.kawasaki_scraper:   → Z H2 SE                             | 789300000.0 | naked
+2026-06-19 09:33:30 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w175/2025-w175-se-black-style
+2026-06-19 09:33:31 [INFO] scrapers.kawasaki_scraper:     [spec] 42 rows | 2025-w175-se-black-style
+2026-06-19 09:33:31 [INFO] scrapers.kawasaki_scraper:   → W175                                | 78000000.0 | retro
+2026-06-19 09:33:33 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w230/2026-w230-abs
+2026-06-19 09:33:34 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-w230-abs
+2026-06-19 09:33:34 [INFO] scrapers.kawasaki_scraper:   → W230                                | 124900000.0 | retro
+2026-06-19 09:33:36 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w800/2025-w800
+2026-06-19 09:33:39 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2025-w800
+2026-06-19 09:33:39 [INFO] scrapers.kawasaki_scraper:   → W800                                | 352400000.0 | retro
+2026-06-19 09:33:41 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/eliminator/street-cruiser/eliminator/2025-eliminator-500
+2026-06-19 09:33:42 [INFO] scrapers.kawasaki_scraper:     [spec] 46 rows | 2025-eliminator-500
+2026-06-19 09:33:42 [INFO] scrapers.kawasaki_scraper:   → ELIMINATOR 500                      | 182800000.0 | cruiser
+2026-06-19 09:33:44 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/versys/adventure-touring/versys-650/2023-versys-650
+2026-06-19 09:33:44 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-versys-650
+2026-06-19 09:33:44 [INFO] scrapers.kawasaki_scraper:   → VERSYS 650                          | 251200000.0 | touring
+2026-06-19 09:33:46 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/meguro/retro-classic/meguro-s1/2026-meguro-s1
+2026-06-19 09:33:47 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-meguro-s1
+2026-06-19 09:33:47 [INFO] scrapers.kawasaki_scraper:   → MEGURO S1                           | 134900000.0 | retro
+2026-06-19 09:33:49 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/vulcan/sport-cruiser/vulcan-s/2023-vulcan-s-
+2026-06-19 09:33:50 [INFO] scrapers.kawasaki_scraper:     [spec] 44 rows | 2023-vulcan-s-
+2026-06-19 09:33:50 [INFO] scrapers.kawasaki_scraper:   → VULCAN S                            | 241000000.0 | cruiser
+2026-06-19 09:33:52 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/vulcan/sport-cruiser/vulcan-s/2023-vulcan-s-abs
+2026-06-19 09:33:52 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-vulcan-s-abs
+2026-06-19 09:33:52 [INFO] scrapers.kawasaki_scraper:   → VULCAN S ABS                        | 251000000.0 | cruiser
+2026-06-19 09:33:54 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/kle/rally-adventure/kle500/2026-kle500
+2026-06-19 09:33:58 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-kle500
+2026-06-19 09:33:58 [INFO] scrapers.kawasaki_scraper:   → KLE500                              | 174900000.0 | adventure
+2026-06-19 09:34:00 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/kle/rally-adventure/kle500/2026-kle500-se
+2026-06-19 09:34:03 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-kle500-se
+2026-06-19 09:34:03 [INFO] scrapers.kawasaki_scraper:   → KLE500 SE                           | 184900000.0 | adventure
+2026-06-19 09:34:05 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/dual-purpose/klx230/2023-klx230-s
+2026-06-19 09:34:06 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-klx230-s
+2026-06-19 09:34:06 [INFO] scrapers.kawasaki_scraper:   → KLX230S                             | 151000000.0 | adventure
+2026-06-19 09:34:08 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/supermoto/klx230sm/2023-klx230sm
+2026-06-19 09:34:09 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-klx230sm
+2026-06-19 09:34:09 [INFO] scrapers.kawasaki_scraper:   → KLX230SM                            | 151000000.0 | adventure
+2026-06-19 09:34:11 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/off-road/klx230r/2023-klx230r
+2026-06-19 09:34:15 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-klx230r
+2026-06-19 09:34:15 [INFO] scrapers.kawasaki_scraper:   → KLX230R                             | 148700000.0 | adventure
+2026-06-19 09:34:15 [INFO] scrapers.kawasaki_scraper: [kawasaki] Total: 25 models
+2026-06-19 09:34:15 [INFO] utils.exporter: [kawasaki2] +25 new rows → 25 total → data/raw\kawasaki2.csv
+2026-06-19 09:37:11 [INFO] scrapers.base_scraper: [MOTO_GUZZI] GET https://motoplexhanoi.com/pages/moto-guzzi
+2026-06-19 09:37:13 [INFO] scrapers.motoguzzi_scraper: [moto_guzzi] Found 23 cards total
+2026-06-19 09:37:15 [INFO] scrapers.base_scraper: [MOTO_GUZZI] GET https://motoplexsaigon.com/product/moto-guzzi-v9-bober/
+2026-06-19 09:37:18 [INFO] scrapers.motoguzzi_scraper:   → Moto Guzzi V9 Bobber           | 415000000.0 | 850cc | cruiser
+2026-06-19 09:37:20 [INFO] scrapers.base_scraper: [MOTO_GUZZI] GET https://motoplexsaigon.com/product/moto-guzzi-v100/
+2026-06-19 09:37:21 [INFO] scrapers.motoguzzi_scraper:   → Moto Guzzi V100                | 535000000.0 | 1100cc | sport_touring
+2026-06-19 09:37:23 [INFO] scrapers.base_scraper: [MOTO_GUZZI] GET https://motoplexsaigon.com/product/moto-guzzi-v85-tt/
+2026-06-19 09:37:24 [INFO] scrapers.motoguzzi_scraper:   → Moto Guzzi V85 TT              | 465000000.0 | 850cc | adventure
+2026-06-19 09:37:26 [INFO] scrapers.base_scraper: [MOTO_GUZZI] GET https://motoplexsaigon.com/product/moto-guzzi-v7-stone/
+2026-06-19 09:37:27 [INFO] scrapers.motoguzzi_scraper:   → Moto Guzzi V7 Stone            | 385000000.0 | 850cc | classic
+2026-06-19 09:37:29 [INFO] scrapers.base_scraper: [MOTO_GUZZI] GET https://motoplexsaigon.com/product/moto-guzzi-v7-special/
+2026-06-19 09:37:30 [INFO] scrapers.motoguzzi_scraper:   → Moto Guzzi V7 Special          | 405000000.0 | 850cc | classic
+2026-06-19 09:37:30 [INFO] scrapers.motoguzzi_scraper: [moto_guzzi] Total: 5 models
+2026-06-19 09:37:30 [INFO] utils.exporter: [motoguzzi2] +5 new rows → 5 total → data/raw\motoguzzi2.csv
+2026-06-19 09:38:32 [INFO] scrapers.base_scraper: [ROYAL_ENFIELD] GET https://www.royalenfield.com/vn/vi/motorcycles/
+2026-06-19 09:38:33 [INFO] scrapers.royalenfield_scraper: [royal_enfield] Found 5 cards total
+2026-06-19 09:38:35 [INFO] scrapers.base_scraper: [ROYAL_ENFIELD] GET https://www.royalenfield.com/vn/vi/motorcycles/guerrilla-450/
+2026-06-19 09:38:35 [INFO] scrapers.royalenfield_scraper:     [html spec] rows=0
+2026-06-19 09:38:37 [INFO] scrapers.base_scraper: [ROYAL_ENFIELD] GET https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-guerrilla-450-technical-specifications-vietnam.pdf
+2026-06-19 09:38:38 [INFO] scrapers.royalenfield_scraper:     [pdf spec] pages=2 | royal-enfield-guerrilla-450-technical-specifications-vietnam.pdf
+2026-06-19 09:38:38 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=1 text_len=116
+2026-06-19 09:38:38 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=2 text_len=1601
+2026-06-19 09:38:38 [INFO] scrapers.royalenfield_scraper:   → Guerrilla 450                  | 169000000.0 | naked | spec_market=VN
+2026-06-19 09:38:40 [INFO] scrapers.base_scraper: [ROYAL_ENFIELD] GET https://www.royalenfield.com/vn/vi/motorcycles/hunter-350/
+2026-06-19 09:38:40 [INFO] scrapers.royalenfield_scraper:     [html spec] rows=40
+2026-06-19 09:38:42 [INFO] scrapers.base_scraper: [ROYAL_ENFIELD] GET https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-hunter-350-technical-specifications-new.pdf
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] pages=16 | royal-enfield-hunter-350-technical-specifications-new.pdf
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=1 text_len=0
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=2 text_len=358
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=3 text_len=286
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=4 text_len=284
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=5 text_len=247
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=6 text_len=139
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=7 text_len=227
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=8 text_len=131
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=9 text_len=130
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=10 text_len=192
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=11 text_len=80
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=12 text_len=1626
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=13 text_len=1538
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=14 text_len=147
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=15 text_len=848
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=16 text_len=262
+2026-06-19 09:38:43 [INFO] scrapers.royalenfield_scraper:   → Hunter 350                     | 109000000.0 | naked | spec_market=VN
+2026-06-19 09:38:45 [INFO] scrapers.base_scraper: [ROYAL_ENFIELD] GET https://www.royalenfield.com/vn/vi/motorcycles/new-himalayan/
+2026-06-19 09:38:46 [INFO] scrapers.royalenfield_scraper:     [html spec] rows=0
+2026-06-19 09:38:46 [INFO] scrapers.royalenfield_scraper: [royal_enfield] No VN spec PDF found: https://www.royalenfield.com/vn/vi/motorcycles/new-himalayan/
+2026-06-19 09:38:46 [INFO] scrapers.royalenfield_scraper: [royal_enfield] Foreign spec fallback needed for https://www.royalenfield.com/vn/vi/motorcycles/new-himalayan/: displacement_cc, cylinders, horsepower_hp, torque_nm, weight_kg, seat_height_mm, tank_liter
+2026-06-19 09:38:48 [INFO] scrapers.base_scraper: [ROYAL_ENFIELD] GET https://www.royalenfield.com/in/en/motorcycles/new-himalayan/
+2026-06-19 09:38:48 [INFO] scrapers.royalenfield_scraper:     [html spec] rows=39
+2026-06-19 09:38:50 [INFO] scrapers.base_scraper: [ROYAL_ENFIELD] GET https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-himalayan-450-updated-technical-specifications-india.pdf
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] pages=21 | royal-enfield-himalayan-450-updated-technical-specifications-india.pdf
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=1 text_len=0
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=2 text_len=130
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=3 text_len=435
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=4 text_len=476
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=5 text_len=465
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=6 text_len=174
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=7 text_len=171
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=8 text_len=129
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=9 text_len=150
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=10 text_len=148
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=11 text_len=221
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=12 text_len=322
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=13 text_len=690
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=14 text_len=928
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=15 text_len=362
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=16 text_len=227
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=17 text_len=279
+2026-06-19 09:38:51 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=18 text_len=864
+2026-06-19 09:38:52 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=19 text_len=45
+2026-06-19 09:38:52 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=20 text_len=1647
+2026-06-19 09:38:52 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=21 text_len=0
+2026-06-19 09:38:52 [INFO] scrapers.royalenfield_scraper: [royal_enfield] Added foreign specs from IN: displacement_cc, cylinders, horsepower_hp, torque_nm, weight_kg, seat_height_mm, tank_liter
+2026-06-19 09:38:52 [INFO] scrapers.royalenfield_scraper:   → New Himalayan 450              | 189000000.0 | adventure | spec_market=IN
+2026-06-19 09:38:54 [INFO] scrapers.base_scraper: [ROYAL_ENFIELD] GET https://www.royalenfield.com/vn/vi/motorcycles/super-meteor-650/
+2026-06-19 09:38:54 [INFO] scrapers.royalenfield_scraper:     [html spec] rows=0
+2026-06-19 09:38:57 [INFO] scrapers.base_scraper: [ROYAL_ENFIELD] GET https://www.royalenfield.com/content/dam/royal-enfield/australia/motorcycles/super-meteor-650/royal-enfield-super-meteor-650-technical-specifications.pdf
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] pages=13 | royal-enfield-super-meteor-650-technical-specifications.pdf
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=1 text_len=0
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=2 text_len=457
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=3 text_len=385
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=4 text_len=388
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=5 text_len=169
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=6 text_len=158
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=7 text_len=174
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=8 text_len=172
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=9 text_len=189
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=10 text_len=11
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=11 text_len=0
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=12 text_len=993
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=13 text_len=236
+2026-06-19 09:38:58 [INFO] scrapers.royalenfield_scraper:   → Super Meteor 650               | 219000000.0 | cruiser | spec_market=VN
+2026-06-19 09:39:00 [INFO] scrapers.base_scraper: [ROYAL_ENFIELD] GET https://www.royalenfield.com/vn/vi/motorcycles/classic-350/
+2026-06-19 09:39:00 [INFO] scrapers.royalenfield_scraper:     [html spec] rows=0
+2026-06-19 09:39:02 [INFO] scrapers.base_scraper: [ROYAL_ENFIELD] GET https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-classic-350-technical-specifications_australia.pdf
+2026-06-19 09:39:03 [INFO] scrapers.royalenfield_scraper:     [pdf spec] pages=2 | royal-enfield-classic-350-technical-specifications_australia.pdf
+2026-06-19 09:39:03 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=1 text_len=79
+2026-06-19 09:39:03 [INFO] scrapers.royalenfield_scraper:     [pdf spec] page=2 text_len=1483
+2026-06-19 09:39:03 [INFO] scrapers.royalenfield_scraper:   → Classic 350                    | 129000000.0 | classic | spec_market=VN
+2026-06-19 09:39:03 [INFO] scrapers.royalenfield_scraper: [royal_enfield] Total: 5 models
+2026-06-19 09:39:03 [INFO] utils.exporter: [royalenfield2] +5 new rows → 5 total → data/raw\royalenfield2.csv
+2026-06-19 09:39:34 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/mo-to
+2026-06-19 09:39:35 [INFO] scrapers.triumph_scraper: [triumph] Found 34 cards on https://www.triumph-motorcycles.com.vn/mo-to
+2026-06-19 09:39:37 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/speed-400
+2026-06-19 09:39:38 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | speed-400
+2026-06-19 09:39:38 [INFO] scrapers.triumph_scraper:   → SPEED 400                           | 189900000.0 | classic
+2026-06-19 09:39:40 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/scrambler-400-x
+2026-06-19 09:39:41 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | scrambler-400-x
+2026-06-19 09:39:41 [INFO] scrapers.triumph_scraper:   → SCRAMBLER 400 X                     | 209900000.0 | scrambler
+2026-06-19 09:39:43 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/scrambler-1200
+2026-06-19 09:39:43 [INFO] scrapers.triumph_scraper:     [spec] 8 rows | scrambler-1200
+2026-06-19 09:39:43 [INFO] scrapers.triumph_scraper:   [skip no specs] SCRAMBLER 1200
+2026-06-19 09:39:45 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/bonneville-t100
+2026-06-19 09:39:46 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | bonneville-t100
+2026-06-19 09:39:46 [INFO] scrapers.triumph_scraper:   → BONNEVILLE T100                     | 469900000.0 | classic
+2026-06-19 09:39:46 [INFO] scrapers.triumph_scraper:   [skip category] BONNEVILLE T120
+2026-06-19 09:39:48 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/bonneville-bobber
+2026-06-19 09:39:50 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | bonneville-bobber
+2026-06-19 09:39:50 [INFO] scrapers.triumph_scraper:   → BONNEVILLE BOBBER                   | 676900000.0 | cruiser
+2026-06-19 09:39:52 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/bonneville-speed-master
+2026-06-19 09:39:54 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | bonneville-speed-master
+2026-06-19 09:39:54 [INFO] scrapers.triumph_scraper:   → BONNEVILLE SPEEDMASTER              | 676900000.0 | cruiser
+2026-06-19 09:39:56 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/new-street-scrambler
+2026-06-19 09:39:56 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | new-street-scrambler
+2026-06-19 09:39:56 [INFO] scrapers.triumph_scraper:   → SCRAMBLER 900                       | 459900000.0 | scrambler
+2026-06-19 09:39:58 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/speed-twin-900
+2026-06-19 09:40:00 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | speed-twin-900
+2026-06-19 09:40:00 [INFO] scrapers.triumph_scraper:   → SPEED TWIN 900                      | 399900000.0 | classic
+2026-06-19 09:40:02 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/speed-twin-1200-1
+2026-06-19 09:40:02 [INFO] scrapers.triumph_scraper:     [spec] 8 rows | speed-twin-1200-1
+2026-06-19 09:40:02 [INFO] scrapers.triumph_scraper:   [skip no specs] SPEED TWIN 1200
+2026-06-19 09:40:04 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/trident-660
+2026-06-19 09:40:05 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | trident-660
+2026-06-19 09:40:05 [INFO] scrapers.triumph_scraper:   → TRIDENT 660                         | 275000000.0 | naked
+2026-06-19 09:40:07 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/street-triple-765-r
+2026-06-19 09:40:07 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | street-triple-765-r
+2026-06-19 09:40:07 [INFO] scrapers.triumph_scraper:   → STREET TRIPLE 765 R                 | 364900000.0 | naked
+2026-06-19 09:40:09 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/street-triple-765-rs
+2026-06-19 09:40:09 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | street-triple-765-rs
+2026-06-19 09:40:09 [INFO] scrapers.triumph_scraper:   → STREET TRIPLE 765 RS                | 445000000.0 | naked
+2026-06-19 09:40:11 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/speed-triple-1200-rs
+2026-06-19 09:40:12 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | speed-triple-1200-rs
+2026-06-19 09:40:12 [INFO] scrapers.triumph_scraper:   → SPEED TRIPLE 1200 RS                | 579000000.0 | naked
+2026-06-19 09:40:14 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/daytona-660
+2026-06-19 09:40:14 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | daytona-660
+2026-06-19 09:40:14 [INFO] scrapers.triumph_scraper:   → DAYTONA 660                         | 279900000.0 | sport
+2026-06-19 09:40:16 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/rocket-3-gt
+2026-06-19 09:40:16 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | rocket-3-gt
+2026-06-19 09:40:16 [INFO] scrapers.triumph_scraper:   → ROCKET 3 GT                         | 899000000.0 | cruiser
+2026-06-19 09:40:18 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/rocket-3-r
+2026-06-19 09:40:19 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | rocket-3-r
+2026-06-19 09:40:19 [INFO] scrapers.triumph_scraper:   → ROCKET 3 R                          | 869000000.0 | cruiser
+2026-06-19 09:40:21 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/tiger-sport-660
+2026-06-19 09:40:21 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | tiger-sport-660
+2026-06-19 09:40:21 [INFO] scrapers.triumph_scraper:   → TIGER SPORT 660                     | 299900000.0 | touring
+2026-06-19 09:40:23 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/tiger-sport-800
+2026-06-19 09:40:24 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | tiger-sport-800
+2026-06-19 09:40:24 [INFO] scrapers.triumph_scraper:   → TIGER SPORT 800                     | 399900000.0 | touring
+2026-06-19 09:40:26 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/tiger-850-sport
+2026-06-19 09:40:26 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | tiger-850-sport
+2026-06-19 09:40:26 [INFO] scrapers.triumph_scraper:   → TIGER 850 SPORT                     | 369000000.0 | touring
+2026-06-19 09:40:26 [INFO] scrapers.triumph_scraper:   [skip category] TIGER 900
+2026-06-19 09:40:28 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/tiger-1200
+2026-06-19 09:40:28 [INFO] scrapers.triumph_scraper:     [spec] 8 rows | tiger-1200
+2026-06-19 09:40:28 [INFO] scrapers.triumph_scraper:   [skip no specs] TIGER 1200
+2026-06-19 09:40:30 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/tiger-900-rally-pro
+2026-06-19 09:40:30 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | tiger-900-rally-pro
+2026-06-19 09:40:30 [INFO] scrapers.triumph_scraper:   → Tiger 900 Rally Pro                 | 529900000.0 | adventure
+2026-06-19 09:40:32 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/tiger-900-gt-pro
+2026-06-19 09:40:33 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | tiger-900-gt-pro
+2026-06-19 09:40:33 [INFO] scrapers.triumph_scraper:   → Tiger 900 GT Pro                    | 499900000.0 | adventure
+2026-06-19 09:40:35 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/speed-twin-1200-rs
+2026-06-19 09:40:35 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | speed-twin-1200-rs
+2026-06-19 09:40:35 [INFO] scrapers.triumph_scraper:   → SPEED TWIN 1200 RS                  | 663900000.0 | classic
+2026-06-19 09:40:37 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/scrambler-1200-xe-2024
+2026-06-19 09:40:37 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | scrambler-1200-xe-2024
+2026-06-19 09:40:37 [INFO] scrapers.triumph_scraper:   → SCRAMBLER 1200 XE                   | 619900000.0 | scrambler
+2026-06-19 09:40:39 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/scrambler-1200-x-2024
+2026-06-19 09:40:40 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | scrambler-1200-x-2024
+2026-06-19 09:40:40 [INFO] scrapers.triumph_scraper:   → SCRAMBLER 1200 X                    | 551900000.0 | scrambler
+2026-06-19 09:40:42 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/mo-to?page=0&cats=896&price=&sort=
+2026-06-19 09:40:42 [INFO] scrapers.triumph_scraper: [triumph] Found 32 cards on https://www.triumph-motorcycles.com.vn/mo-to?page=0&cats=896&price=&sort=
+2026-06-19 09:40:42 [INFO] scrapers.triumph_scraper:   [skip category] BONNEVILLE T120
+2026-06-19 09:40:42 [INFO] scrapers.triumph_scraper:   [skip category] TIGER 900
+2026-06-19 09:40:44 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/tiger-1200-rally-explorer
+2026-06-19 09:40:44 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | tiger-1200-rally-explorer
+2026-06-19 09:40:44 [INFO] scrapers.triumph_scraper:   → Tiger 1200 Rally Explorer           | 679000000.0 | adventure
+2026-06-19 09:40:46 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/tiger-1200-rally-pro
+2026-06-19 09:40:47 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | tiger-1200-rally-pro
+2026-06-19 09:40:47 [INFO] scrapers.triumph_scraper:   → Tiger 1200 Rally Pro                | 639000000.0 | adventure
+2026-06-19 09:40:49 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/tiger-1200-gt-explorer
+2026-06-19 09:40:49 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | tiger-1200-gt-explorer
+2026-06-19 09:40:49 [INFO] scrapers.triumph_scraper:   → Tiger 1200 GT Explorer              | 659000000.0 | adventure
+2026-06-19 09:40:51 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/tiger-1200-gt-pro
+2026-06-19 09:40:51 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | tiger-1200-gt-pro
+2026-06-19 09:40:51 [INFO] scrapers.triumph_scraper:   → Tiger 1200 GT Pro                   | 619000000.0 | adventure
+2026-06-19 09:40:53 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/tiger-900-gt
+2026-06-19 09:40:53 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | tiger-900-gt
+2026-06-19 09:40:53 [INFO] scrapers.triumph_scraper:   → Tiger 900 GT                        | 425000000.0 | adventure
+2026-06-19 09:40:55 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/mo-to?page=0&cats=897&price=&sort=
+2026-06-19 09:40:55 [INFO] scrapers.triumph_scraper: [triumph] Found 35 cards on https://www.triumph-motorcycles.com.vn/mo-to?page=0&cats=897&price=&sort=
+2026-06-19 09:40:55 [INFO] scrapers.triumph_scraper:   [skip category] BONNEVILLE T120
+2026-06-19 09:40:55 [INFO] scrapers.triumph_scraper:   [skip category] TIGER 900
+2026-06-19 09:40:57 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/speed-twin-1200
+2026-06-19 09:40:58 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | speed-twin-1200
+2026-06-19 09:40:58 [INFO] scrapers.triumph_scraper:   → Speed Twin 1200                     | 599900000.0 | classic
+2026-06-19 09:41:00 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/bonneville-t120
+2026-06-19 09:41:00 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | bonneville-t120
+2026-06-19 09:41:00 [INFO] scrapers.triumph_scraper:   → Bonneville T120                     | 602900000.0 | classic
+2026-06-19 09:41:02 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/bonneville-t120-black
+2026-06-19 09:41:02 [INFO] scrapers.triumph_scraper:     [spec] 42 rows | bonneville-t120-black
+2026-06-19 09:41:02 [INFO] scrapers.triumph_scraper:   → Bonneville T120 Black               | 612900000.0 | classic
+2026-06-19 09:41:04 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/mo-to?page=0&cats=892&price=&sort=
+2026-06-19 09:41:05 [INFO] scrapers.triumph_scraper: [triumph] Found 26 cards on https://www.triumph-motorcycles.com.vn/mo-to?page=0&cats=892&price=&sort=
+2026-06-19 09:41:05 [INFO] scrapers.triumph_scraper:   [skip category] BONNEVILLE T120
+2026-06-19 09:41:05 [INFO] scrapers.triumph_scraper:   [skip category] TIGER 900
+2026-06-19 09:41:07 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/mo-to?page=0&cats=1017&price=&sort=
+2026-06-19 09:41:07 [INFO] scrapers.triumph_scraper: [triumph] Found 23 cards on https://www.triumph-motorcycles.com.vn/mo-to?page=0&cats=1017&price=&sort=
+2026-06-19 09:41:07 [INFO] scrapers.triumph_scraper:   [skip category] BONNEVILLE T120
+2026-06-19 09:41:07 [INFO] scrapers.triumph_scraper:   [skip category] TIGER 900
+2026-06-19 09:41:09 [INFO] scrapers.base_scraper: [TRIUMPH] GET https://www.triumph-motorcycles.com.vn/mo-to?page=0&cats=1002&price=&sort=
+2026-06-19 09:41:09 [INFO] scrapers.triumph_scraper: [triumph] Found 24 cards on https://www.triumph-motorcycles.com.vn/mo-to?page=0&cats=1002&price=&sort=
+2026-06-19 09:41:09 [INFO] scrapers.triumph_scraper:   [skip category] BONNEVILLE T120
+2026-06-19 09:41:09 [INFO] scrapers.triumph_scraper:   [skip category] TIGER 900
+2026-06-19 09:41:09 [INFO] scrapers.triumph_scraper: [triumph] Fallback: trying 8 direct URLs…
+2026-06-19 09:41:09 [INFO] scrapers.triumph_scraper: [triumph] Total: 30 models
+2026-06-19 09:41:09 [INFO] utils.exporter: [triumph2] +30 new rows → 30 total → data/raw\triumph2.csv
+2026-06-19 09:41:33 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/
+2026-06-19 09:41:42 [ERROR] scrapers.yamaha_scraper: [yamaha] Cannot fetch listing: HTTPSConnectionPool(host='www.revzoneyamaha-motor.com.vn', port=443): Max retries exceeded with url: /bikes/ (Caused by ResponseError('too many 500 error responses'))
+2026-06-19 09:41:42 [INFO] utils.exporter: [yamaha2] +0 new rows → 0 total → data/raw\yamaha2.csv
+2026-06-19 09:49:37 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/
+2026-06-19 09:49:47 [ERROR] scrapers.yamaha_scraper: [yamaha] Cannot fetch listing: HTTPSConnectionPool(host='www.revzoneyamaha-motor.com.vn', port=443): Max retries exceeded with url: /bikes/ (Caused by ResponseError('too many 500 error responses'))
+2026-06-19 09:49:47 [INFO] utils.exporter: Saved 0 rows → data/raw\yamaha3.csv
+2026-06-19 10:24:40 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/
+2026-06-19 10:24:41 [INFO] scrapers.ducati_scraper: [ducati] 17 unique URLs
+2026-06-19 10:24:43 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/diavel-v4
+2026-06-19 10:24:43 [INFO] scrapers.ducati_scraper:     [diavel-v4                     ] cc=1158.0 hp=168.0 wt=236.0
+2026-06-19 10:24:43 [INFO] scrapers.ducati_scraper:   → Diavel V4                        | contact | 1158.0cc | 168.0hp
+2026-06-19 10:24:45 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-950-sp
+2026-06-19 10:24:45 [INFO] scrapers.ducati_scraper:     [hypermotard-950-sp            ] cc=— hp=— wt=—
+2026-06-19 10:24:47 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/hypermotard-950-tech-specs
+2026-06-19 10:24:48 [INFO] scrapers.ducati_scraper:     [hypermotard-950-tech-specs    ] cc=937.0 hp=114.0 wt=200.0
+2026-06-19 10:24:48 [INFO] scrapers.ducati_scraper:   → Hypermotard 950                  |    460M | 937.0cc | 114.0hp
+2026-06-19 10:24:48 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 RVE              |    474M | 937.0cc | 114.0hp
+2026-06-19 10:24:48 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 SP               | contact | 937.0cc | 114.0hp
+2026-06-19 10:24:50 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-698-mono
+2026-06-19 10:24:50 [INFO] scrapers.ducati_scraper:     [hypermotard-698-mono          ] cc=659.0 hp=77.5 wt=151.0
+2026-06-19 10:24:50 [INFO] scrapers.ducati_scraper:   → Hypermotard 698 Mono             | contact | 659.0cc | 77.5hp
+2026-06-19 10:24:52 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/new-monster
+2026-06-19 10:24:52 [INFO] scrapers.ducati_scraper:     [new-monster                   ] cc=937.0 hp=111.0 wt=188.0
+2026-06-19 10:24:52 [INFO] scrapers.ducati_scraper:   → Monster 937                      |    439M | 937.0cc | 111.0hp
+2026-06-19 10:24:54 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4
+2026-06-19 10:24:55 [INFO] scrapers.ducati_scraper:     [multistrada-v4                ] cc=1158.0 hp=170.0 wt=215.0
+2026-06-19 10:24:55 [INFO] scrapers.ducati_scraper:   → Multistrada V4 S                 |    899M | 1158.0cc | 170.0hp
+2026-06-19 10:24:57 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v2v2-s
+2026-06-19 10:24:57 [INFO] scrapers.ducati_scraper:     [multistrada-v2v2-s            ] cc=937.0 hp=113.0 wt=199.0
+2026-06-19 10:24:57 [INFO] scrapers.ducati_scraper:   → Multistrada V2 S                 | contact | 937.0cc | 113.0hp
+2026-06-19 10:24:59 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4-rs
+2026-06-19 10:24:59 [INFO] scrapers.ducati_scraper:     [multistrada-v4-rs             ] cc=1103.0 hp=180.0 wt=225.0
+2026-06-19 10:24:59 [INFO] scrapers.ducati_scraper:   → Multistrada V4 RS                | contact | 1103.0cc | 180.0hp
+2026-06-19 10:25:01 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v2-new
+2026-06-19 10:25:02 [INFO] scrapers.ducati_scraper:     [panigale-v2-new               ] cc=955.0 hp=155.0 wt=193.0
+2026-06-19 10:25:02 [INFO] scrapers.ducati_scraper:   → Panigale New V2                  | contact | 955.0cc | 155.0hp
+2026-06-19 10:25:04 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v4s-new
+2026-06-19 10:25:04 [INFO] scrapers.ducati_scraper:     [panigale-v4s-new              ] cc=1103.0 hp=215.5 wt=192.0
+2026-06-19 10:25:04 [INFO] scrapers.ducati_scraper:   → Panigale V4 S                    |    945M | 1103.0cc | 215.5hp
+2026-06-19 10:25:06 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/supersport-950
+2026-06-19 10:25:06 [INFO] scrapers.ducati_scraper:     [supersport-950                ] cc=937.0 hp=110.0 wt=210.0
+2026-06-19 10:25:06 [INFO] scrapers.ducati_scraper:   → New SuperSport 950 S             |    538M | 937.0cc | 110.0hp
+2026-06-19 10:25:08 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v4
+2026-06-19 10:25:09 [INFO] scrapers.ducati_scraper:     [streetfighter-v4              ] cc=1103.0 hp=205 wt=180.0
+2026-06-19 10:25:09 [INFO] scrapers.ducati_scraper:   → Streetfighter V4 S               |    790M | 1103.0cc | 205hp
+2026-06-19 10:25:11 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v2
+2026-06-19 10:25:11 [INFO] scrapers.ducati_scraper:     [streetfighter-v2              ] cc=955.0 hp=153.0 wt=178.0
+2026-06-19 10:25:11 [INFO] scrapers.ducati_scraper:   → Streetfighter V2                 | contact | 955.0cc | 153.0hp
+2026-06-19 10:25:13 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx
+2026-06-19 10:25:13 [INFO] scrapers.ducati_scraper:     [desertx                       ] cc=937.0 hp=110.0 wt=223.0
+2026-06-19 10:25:13 [INFO] scrapers.ducati_scraper:   → DesertX                          | contact | 937.0cc | 110.0hp
+2026-06-19 10:25:15 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx-rally
+2026-06-19 10:25:15 [INFO] scrapers.ducati_scraper:     [desertx-rally                 ] cc=937.0 hp=110.0 wt=211.0
+2026-06-19 10:25:15 [INFO] scrapers.ducati_scraper:   → DesertX Rally                    | contact | 937.0cc | 110.0hp
+2026-06-19 10:25:17 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/icon
+2026-06-19 10:25:18 [INFO] scrapers.ducati_scraper:     [icon                          ] cc=803.0 hp=73.0 wt=176.0
+2026-06-19 10:25:18 [INFO] scrapers.ducati_scraper:   → Scrambler Icon                   | contact | 803.0cc | 73.0hp
+2026-06-19 10:25:20 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/nightshift
+2026-06-19 10:25:20 [INFO] scrapers.ducati_scraper:     [nightshift                    ] cc=803.0 hp=73.0 wt=182.0
+2026-06-19 10:25:20 [INFO] scrapers.ducati_scraper:   → Scrambler Nightshift             | contact | 803.0cc | 73.0hp
+2026-06-19 10:25:22 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/full-throttle
+2026-06-19 10:25:22 [INFO] scrapers.ducati_scraper:     [full-throttle                 ] cc=803.0 hp=73.0 wt=176.0
+2026-06-19 10:25:22 [INFO] scrapers.ducati_scraper:   → Scrambler Full Throttle          | contact | 803.0cc | 73.0hp
+2026-06-19 10:25:22 [INFO] scrapers.ducati_scraper: [ducati] Total: 19 models
+2026-06-19 10:25:22 [INFO] utils.exporter: [ducati3] +19 new rows → 19 total → data/raw\ducati3.csv
+2026-06-19 10:41:20 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/
+2026-06-19 10:41:21 [INFO] scrapers.ducati_scraper: [ducati] 17 unique URLs
+2026-06-19 10:41:23 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/diavel-v4
+2026-06-19 10:41:23 [INFO] scrapers.ducati_scraper:     [diavel-v4                     ] cc=1158.0 hp=168.0 wt=211.0 variants=1
+2026-06-19 10:41:23 [INFO] scrapers.ducati_scraper:   → Diavel V4                        | contact | 1158.0cc | 168.0hp
+2026-06-19 10:41:25 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-950-sp
+2026-06-19 10:41:26 [INFO] scrapers.ducati_scraper:     [hypermotard-950-sp            ] cc=— hp=— wt=— variants=0
+2026-06-19 10:41:28 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/hypermotard-950-tech-specs
+2026-06-19 10:41:28 [INFO] scrapers.ducati_scraper:     [hypermotard-950-tech-specs    ] cc=937.0 hp=114.0 wt=178.0 variants=3
+2026-06-19 10:41:28 [INFO] scrapers.ducati_scraper:   → Hypermotard 950                  |    460M | 937.0cc | 114.0hp
+2026-06-19 10:41:28 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 RVE              |    474M | 937.0cc | 114.0hp
+2026-06-19 10:41:28 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 SP               | contact | 937.0cc | 114.0hp
+2026-06-19 10:41:30 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-698-mono
+2026-06-19 10:41:30 [INFO] scrapers.ducati_scraper:     [hypermotard-698-mono          ] cc=659.0 hp=77.5 wt=— variants=2
+2026-06-19 10:41:30 [INFO] scrapers.ducati_scraper:   → Hypermotard 698 Mono             | contact | 659.0cc | 77.5hp
+2026-06-19 10:41:32 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/new-monster
+2026-06-19 10:41:33 [INFO] scrapers.ducati_scraper:     [new-monster                   ] cc=937.0 hp=111.0 wt=166.0 variants=2
+2026-06-19 10:41:33 [INFO] scrapers.ducati_scraper:   → Monster 937                      |    439M | 937.0cc | 111.0hp
+2026-06-19 10:41:35 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4
+2026-06-19 10:41:35 [INFO] scrapers.ducati_scraper:     [multistrada-v4                ] cc=1158.0 hp=170.0 wt=217.0 variants=3
+2026-06-19 10:41:35 [INFO] scrapers.ducati_scraper:   → Multistrada V4 S                 |    899M | 1158.0cc | 170.0hp
+2026-06-19 10:41:37 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v2v2-s
+2026-06-19 10:41:37 [INFO] scrapers.ducati_scraper:     [multistrada-v2v2-s            ] cc=937.0 hp=113.0 wt=202.0 variants=2
+2026-06-19 10:41:37 [INFO] scrapers.ducati_scraper:   → Multistrada V2 S                 | contact | 937.0cc | 113.0hp
+2026-06-19 10:41:39 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4-rs
+2026-06-19 10:41:39 [INFO] scrapers.ducati_scraper:     [multistrada-v4-rs             ] cc=1103.0 hp=180.0 wt=— variants=1
+2026-06-19 10:41:39 [INFO] scrapers.ducati_scraper:   → Multistrada V4 RS                | contact | 1103.0cc | 180.0hp
+2026-06-19 10:41:41 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v2-new
+2026-06-19 10:41:42 [INFO] scrapers.ducati_scraper:     [panigale-v2-new               ] cc=955.0 hp=155.0 wt=193.0 variants=1
+2026-06-19 10:41:42 [INFO] scrapers.ducati_scraper:   → Panigale New V2                  | contact | 955.0cc | 155.0hp
+2026-06-19 10:41:44 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v4s-new
+2026-06-19 10:41:44 [INFO] scrapers.ducati_scraper:     [panigale-v4s-new              ] cc=1103.0 hp=215.5 wt=189.0 variants=2
+2026-06-19 10:41:44 [INFO] scrapers.ducati_scraper:   → Panigale V4 S                    |    945M | 1103.0cc | 215.5hp
+2026-06-19 10:41:46 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/supersport-950
+2026-06-19 10:41:46 [INFO] scrapers.ducati_scraper:     [supersport-950                ] cc=937.0 hp=110.0 wt=184.0 variants=2
+2026-06-19 10:41:46 [INFO] scrapers.ducati_scraper:   → New SuperSport 950 S             |    538M | 937.0cc | 110.0hp
+2026-06-19 10:41:48 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v4
+2026-06-19 10:41:49 [INFO] scrapers.ducati_scraper:     [streetfighter-v4              ] cc=1103.0 hp=205.2 wt=180.0 variants=35
+2026-06-19 10:41:49 [INFO] scrapers.ducati_scraper:   → Streetfighter V4 S               |    790M | 1103.0cc | 208.0hp
+2026-06-19 10:41:51 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v2
+2026-06-19 10:41:51 [INFO] scrapers.ducati_scraper:     [streetfighter-v2              ] cc=955.0 hp=153.0 wt=178.0 variants=1
+2026-06-19 10:41:51 [INFO] scrapers.ducati_scraper:   → Streetfighter V2                 | contact | 955.0cc | 153.0hp
+2026-06-19 10:41:53 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx
+2026-06-19 10:41:53 [INFO] scrapers.ducati_scraper:     [desertx                       ] cc=937.0 hp=110.0 wt=202.0 variants=1
+2026-06-19 10:41:53 [INFO] scrapers.ducati_scraper:   → DesertX                          | contact | 937.0cc | 110.0hp
+2026-06-19 10:41:55 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx-rally
+2026-06-19 10:41:56 [INFO] scrapers.ducati_scraper:     [desertx-rally                 ] cc=937.0 hp=110.0 wt=— variants=1
+2026-06-19 10:41:56 [INFO] scrapers.ducati_scraper:   → DesertX Rally                    | contact | 937.0cc | 110.0hp
+2026-06-19 10:41:58 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/icon
+2026-06-19 10:41:58 [INFO] scrapers.ducati_scraper:     [icon                          ] cc=803.0 hp=73.0 wt=176.0 variants=0
+2026-06-19 10:41:58 [INFO] scrapers.ducati_scraper:   → Scrambler Icon                   | contact | 803.0cc | 73.0hp
+2026-06-19 10:42:00 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/nightshift
+2026-06-19 10:42:00 [INFO] scrapers.ducati_scraper:     [nightshift                    ] cc=803.0 hp=73.0 wt=182.0 variants=0
+2026-06-19 10:42:00 [INFO] scrapers.ducati_scraper:   → Scrambler Nightshift             | contact | 803.0cc | 73.0hp
+2026-06-19 10:42:02 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/full-throttle
+2026-06-19 10:42:02 [INFO] scrapers.ducati_scraper:     [full-throttle                 ] cc=803.0 hp=73.0 wt=176.0 variants=0
+2026-06-19 10:42:02 [INFO] scrapers.ducati_scraper:   → Scrambler Full Throttle          | contact | 803.0cc | 73.0hp
+2026-06-19 10:42:02 [INFO] scrapers.ducati_scraper: [ducati] Total: 19 models
+2026-06-19 10:42:02 [INFO] utils.exporter: [ducati3] Dropped 19 same-day duplicate row(s)
+2026-06-19 10:42:02 [INFO] utils.exporter: [ducati3] +19 new rows → 19 total → data/raw\ducati3.csv
+2026-06-19 10:46:00 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/
+2026-06-19 10:46:01 [INFO] scrapers.ducati_scraper: [ducati] 17 unique URLs
+2026-06-19 10:46:03 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/diavel-v4
+2026-06-19 10:46:03 [INFO] scrapers.ducati_scraper:     [diavel-v4                     ] cc=1158.0 hp=168.0 wt=211.0 variants=1
+2026-06-19 10:46:03 [INFO] scrapers.ducati_scraper:   → Diavel V4                        | contact | 1158.0cc | 168.0hp
+2026-06-19 10:46:05 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-950-sp
+2026-06-19 10:46:05 [INFO] scrapers.ducati_scraper:     [hypermotard-950-sp            ] cc=— hp=— wt=— variants=0
+2026-06-19 10:46:07 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/hypermotard-950-tech-specs
+2026-06-19 10:46:08 [INFO] scrapers.ducati_scraper:     [hypermotard-950-tech-specs    ] cc=937.0 hp=114.0 wt=178.0 variants=3
+2026-06-19 10:46:08 [INFO] scrapers.ducati_scraper:   → Hypermotard 950                  |    460M | 937.0cc | 114.0hp
+2026-06-19 10:46:08 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 RVE              |    474M | 937.0cc | 114.0hp
+2026-06-19 10:46:08 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 SP               | contact | 937.0cc | 114.0hp
+2026-06-19 10:46:10 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-698-mono
+2026-06-19 10:46:10 [INFO] scrapers.ducati_scraper:     [hypermotard-698-mono          ] cc=659.0 hp=77.5 wt=— variants=2
+2026-06-19 10:46:10 [INFO] scrapers.ducati_scraper:   → Hypermotard 698 Mono             | contact | 659.0cc | 77.5hp
+2026-06-19 10:46:12 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/new-monster
+2026-06-19 10:46:12 [INFO] scrapers.ducati_scraper:     [new-monster                   ] cc=937.0 hp=111.0 wt=166.0 variants=2
+2026-06-19 10:46:12 [INFO] scrapers.ducati_scraper:   → Monster 937                      |    439M | 937.0cc | 111.0hp
+2026-06-19 10:46:14 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4
+2026-06-19 10:46:15 [INFO] scrapers.ducati_scraper:     [multistrada-v4                ] cc=1158.0 hp=170.0 wt=217.0 variants=3
+2026-06-19 10:46:15 [INFO] scrapers.ducati_scraper:   → Multistrada V4 S                 |    899M | 1158.0cc | 170.0hp
+2026-06-19 10:46:17 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v2v2-s
+2026-06-19 10:46:17 [INFO] scrapers.ducati_scraper:     [multistrada-v2v2-s            ] cc=937.0 hp=113.0 wt=202.0 variants=2
+2026-06-19 10:46:17 [INFO] scrapers.ducati_scraper:   → Multistrada V2 S                 | contact | 937.0cc | 113.0hp
+2026-06-19 10:46:19 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4-rs
+2026-06-19 10:46:19 [INFO] scrapers.ducati_scraper:     [multistrada-v4-rs             ] cc=1103.0 hp=180.0 wt=— variants=1
+2026-06-19 10:46:19 [INFO] scrapers.ducati_scraper:   → Multistrada V4 RS                | contact | 1103.0cc | 180.0hp
+2026-06-19 10:46:21 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v2-new
+2026-06-19 10:46:21 [INFO] scrapers.ducati_scraper:     [panigale-v2-new               ] cc=955.0 hp=155.0 wt=193.0 variants=1
+2026-06-19 10:46:21 [INFO] scrapers.ducati_scraper:   → Panigale New V2                  | contact | 955.0cc | 155.0hp
+2026-06-19 10:46:23 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v4s-new
+2026-06-19 10:46:24 [INFO] scrapers.ducati_scraper:     [panigale-v4s-new              ] cc=1103.0 hp=215.5 wt=189.0 variants=2
+2026-06-19 10:46:24 [INFO] scrapers.ducati_scraper:   → Panigale V4 S                    |    945M | 1103.0cc | 215.5hp
+2026-06-19 10:46:26 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/supersport-950
+2026-06-19 10:46:26 [INFO] scrapers.ducati_scraper:     [supersport-950                ] cc=937.0 hp=110.0 wt=184.0 variants=2
+2026-06-19 10:46:26 [INFO] scrapers.ducati_scraper:   → New SuperSport 950 S             |    538M | 937.0cc | 110.0hp
+2026-06-19 10:46:28 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v4
+2026-06-19 10:46:28 [INFO] scrapers.ducati_scraper:     [streetfighter-v4              ] cc=1103.0 hp=205.2 wt=180.0 variants=35
+2026-06-19 10:46:28 [INFO] scrapers.ducati_scraper:   → Streetfighter V4 S               |    790M | 1103.0cc | 208.0hp
+2026-06-19 10:46:30 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v2
+2026-06-19 10:46:31 [INFO] scrapers.ducati_scraper:     [streetfighter-v2              ] cc=955.0 hp=153.0 wt=178.0 variants=1
+2026-06-19 10:46:31 [INFO] scrapers.ducati_scraper:   → Streetfighter V2                 | contact | 955.0cc | 153.0hp
+2026-06-19 10:46:33 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx
+2026-06-19 10:46:33 [INFO] scrapers.ducati_scraper:     [desertx                       ] cc=937.0 hp=110.0 wt=202.0 variants=1
+2026-06-19 10:46:33 [INFO] scrapers.ducati_scraper:   → DesertX                          | contact | 937.0cc | 110.0hp
+2026-06-19 10:46:35 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx-rally
+2026-06-19 10:46:35 [INFO] scrapers.ducati_scraper:     [desertx-rally                 ] cc=937.0 hp=110.0 wt=— variants=1
+2026-06-19 10:46:35 [INFO] scrapers.ducati_scraper:   → DesertX Rally                    | contact | 937.0cc | 110.0hp
+2026-06-19 10:46:37 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/icon
+2026-06-19 10:46:38 [INFO] scrapers.ducati_scraper:     [icon                          ] cc=803.0 hp=73.0 wt=176.0 variants=0
+2026-06-19 10:46:38 [INFO] scrapers.ducati_scraper:   → Scrambler Icon                   | contact | 803.0cc | 73.0hp
+2026-06-19 10:46:40 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/nightshift
+2026-06-19 10:46:40 [INFO] scrapers.ducati_scraper:     [nightshift                    ] cc=803.0 hp=73.0 wt=182.0 variants=0
+2026-06-19 10:46:40 [INFO] scrapers.ducati_scraper:   → Scrambler Nightshift             | contact | 803.0cc | 73.0hp
+2026-06-19 10:46:42 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/full-throttle
+2026-06-19 10:46:42 [INFO] scrapers.ducati_scraper:     [full-throttle                 ] cc=803.0 hp=73.0 wt=176.0 variants=0
+2026-06-19 10:46:42 [INFO] scrapers.ducati_scraper:   → Scrambler Full Throttle          | contact | 803.0cc | 73.0hp
+2026-06-19 10:46:42 [INFO] scrapers.ducati_scraper: [ducati] Total: 19 models
+2026-06-19 10:46:42 [INFO] utils.exporter: [ducati3] Dropped 19 same-day duplicate row(s)
+2026-06-19 10:46:42 [INFO] utils.exporter: [ducati3] +19 new rows → 19 total → data/raw\ducati3.csv
+2026-06-19 11:05:57 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/
+2026-06-19 11:05:57 [INFO] scrapers.ducati_scraper: [ducati] 17 unique URLs
+2026-06-19 11:05:59 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/diavel-v4
+2026-06-19 11:06:00 [INFO] scrapers.ducati_scraper:     [diavel-v4                     ] cc=1158.0 hp=168.0 wt=211.0 variants=1
+2026-06-19 11:06:00 [INFO] scrapers.ducati_scraper:   → Diavel V4                        | contact | 1158.0cc | 168.0hp
+2026-06-19 11:06:02 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-950-sp
+2026-06-19 11:06:02 [INFO] scrapers.ducati_scraper:     [hypermotard-950-sp            ] cc=— hp=— wt=— variants=0
+2026-06-19 11:06:04 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/hypermotard-950-tech-specs
+2026-06-19 11:06:04 [INFO] scrapers.ducati_scraper:     [hypermotard-950-tech-specs    ] cc=937.0 hp=114.0 wt=178.0 variants=3
+2026-06-19 11:06:04 [INFO] scrapers.ducati_scraper:   → Hypermotard 950                  |    460M | 937.0cc | 114.0hp
+2026-06-19 11:06:04 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 RVE              |    474M | 937.0cc | 114.0hp
+2026-06-19 11:06:04 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 SP               | contact | 937.0cc | 114.0hp
+2026-06-19 11:06:06 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-698-mono
+2026-06-19 11:06:07 [INFO] scrapers.ducati_scraper:     [hypermotard-698-mono          ] cc=659.0 hp=77.5 wt=— variants=2
+2026-06-19 11:06:07 [INFO] scrapers.ducati_scraper:   → Hypermotard 698 Mono             | contact | 659.0cc | 77.5hp
+2026-06-19 11:06:09 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/new-monster
+2026-06-19 11:06:09 [INFO] scrapers.ducati_scraper:     [new-monster                   ] cc=937.0 hp=111.0 wt=166.0 variants=2
+2026-06-19 11:06:09 [INFO] scrapers.ducati_scraper:   → Monster 937                      |    439M | 937.0cc | 111.0hp
+2026-06-19 11:06:11 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4
+2026-06-19 11:06:11 [INFO] scrapers.ducati_scraper:     [multistrada-v4                ] cc=1158.0 hp=170.0 wt=217.0 variants=3
+2026-06-19 11:06:11 [INFO] scrapers.ducati_scraper:   → Multistrada V4 S                 |    899M | 1158.0cc | 170.0hp
+2026-06-19 11:06:13 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v2v2-s
+2026-06-19 11:06:14 [INFO] scrapers.ducati_scraper:     [multistrada-v2v2-s            ] cc=937.0 hp=113.0 wt=202.0 variants=2
+2026-06-19 11:06:14 [INFO] scrapers.ducati_scraper:   → Multistrada V2 S                 | contact | 937.0cc | 113.0hp
+2026-06-19 11:06:16 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4-rs
+2026-06-19 11:06:16 [INFO] scrapers.ducati_scraper:     [multistrada-v4-rs             ] cc=1103.0 hp=180.0 wt=— variants=1
+2026-06-19 11:06:16 [INFO] scrapers.ducati_scraper:   → Multistrada V4 RS                | contact | 1103.0cc | 180.0hp
+2026-06-19 11:06:18 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v2-new
+2026-06-19 11:06:18 [INFO] scrapers.ducati_scraper:     [panigale-v2-new               ] cc=955.0 hp=155.0 wt=193.0 variants=1
+2026-06-19 11:06:18 [INFO] scrapers.ducati_scraper:   → Panigale New V2                  | contact | 955.0cc | 155.0hp
+2026-06-19 11:06:20 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v4s-new
+2026-06-19 11:06:20 [INFO] scrapers.ducati_scraper:     [panigale-v4s-new              ] cc=1103.0 hp=215.5 wt=189.0 variants=2
+2026-06-19 11:06:20 [INFO] scrapers.ducati_scraper:   → Panigale V4 S                    |    945M | 1103.0cc | 215.5hp
+2026-06-19 11:06:22 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/supersport-950
+2026-06-19 11:06:23 [INFO] scrapers.ducati_scraper:     [supersport-950                ] cc=937.0 hp=110.0 wt=184.0 variants=2
+2026-06-19 11:06:23 [INFO] scrapers.ducati_scraper:   → New SuperSport 950 S             |    538M | 937.0cc | 110.0hp
+2026-06-19 11:06:25 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v4
+2026-06-19 11:06:25 [INFO] scrapers.ducati_scraper:     [streetfighter-v4              ] cc=1103.0 hp=205.2 wt=180.0 variants=35
+2026-06-19 11:06:25 [INFO] scrapers.ducati_scraper:   → Streetfighter V4 S               |    790M | 1103.0cc | 208.0hp
+2026-06-19 11:06:27 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v2
+2026-06-19 11:06:27 [INFO] scrapers.ducati_scraper:     [streetfighter-v2              ] cc=955.0 hp=153.0 wt=178.0 variants=1
+2026-06-19 11:06:27 [INFO] scrapers.ducati_scraper:   → Streetfighter V2                 | contact | 955.0cc | 153.0hp
+2026-06-19 11:06:29 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx
+2026-06-19 11:06:30 [INFO] scrapers.ducati_scraper:     [desertx                       ] cc=937.0 hp=110.0 wt=202.0 variants=1
+2026-06-19 11:06:30 [INFO] scrapers.ducati_scraper:   → DesertX                          | contact | 937.0cc | 110.0hp
+2026-06-19 11:06:32 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx-rally
+2026-06-19 11:06:32 [INFO] scrapers.ducati_scraper:     [desertx-rally                 ] cc=937.0 hp=110.0 wt=— variants=1
+2026-06-19 11:06:32 [INFO] scrapers.ducati_scraper:   → DesertX Rally                    | contact | 937.0cc | 110.0hp
+2026-06-19 11:06:34 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/icon
+2026-06-19 11:06:34 [INFO] scrapers.ducati_scraper:     [icon                          ] cc=803.0 hp=73.0 wt=176.0 variants=0
+2026-06-19 11:06:34 [INFO] scrapers.ducati_scraper:   → Scrambler Icon                   | contact | 803.0cc | 73.0hp
+2026-06-19 11:06:36 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/nightshift
+2026-06-19 11:06:36 [INFO] scrapers.ducati_scraper:     [nightshift                    ] cc=803.0 hp=73.0 wt=182.0 variants=0
+2026-06-19 11:06:36 [INFO] scrapers.ducati_scraper:   → Scrambler Nightshift             | contact | 803.0cc | 73.0hp
+2026-06-19 11:06:38 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/full-throttle
+2026-06-19 11:06:39 [INFO] scrapers.ducati_scraper:     [full-throttle                 ] cc=803.0 hp=73.0 wt=176.0 variants=0
+2026-06-19 11:06:39 [INFO] scrapers.ducati_scraper:   → Scrambler Full Throttle          | contact | 803.0cc | 73.0hp
+2026-06-19 11:06:39 [INFO] scrapers.ducati_scraper: [ducati] Total: 19 models
+2026-06-19 11:06:39 [INFO] utils.exporter: [ducati3] Dropped 19 same-day duplicate row(s)
+2026-06-19 11:06:39 [INFO] utils.exporter: [ducati3] +19 new rows → 19 total → data/raw\ducati3.csv
+2026-06-19 11:31:10 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/
+2026-06-19 11:31:11 [INFO] scrapers.ducati_scraper: [ducati] 17 unique URLs
+2026-06-19 11:31:13 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/diavel-v4
+2026-06-19 11:31:13 [INFO] scrapers.ducati_scraper:     [diavel-v4                     ] cc=1158.0 hp=168.0 wt=211.0 variants=1
+2026-06-19 11:31:13 [INFO] scrapers.ducati_scraper:   → Diavel V4                        | contact | 1158.0cc | 168.0hp
+2026-06-19 11:31:15 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-950-sp
+2026-06-19 11:31:16 [INFO] scrapers.ducati_scraper:     [hypermotard-950-sp            ] cc=— hp=— wt=— variants=0
+2026-06-19 11:31:18 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/hypermotard-950-tech-specs
+2026-06-19 11:31:18 [INFO] scrapers.ducati_scraper:     [hypermotard-950-tech-specs    ] cc=937.0 hp=114.0 wt=178.0 variants=3
+2026-06-19 11:31:18 [INFO] scrapers.ducati_scraper:   → Hypermotard 950                  |    460M | 937.0cc | 114.0hp
+2026-06-19 11:31:18 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 RVE              |    474M | 937.0cc | 114.0hp
+2026-06-19 11:31:18 [INFO] scrapers.ducati_scraper:   → Hypermotard 950 SP               | contact | 937.0cc | 114.0hp
+2026-06-19 11:31:20 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/hypermotard-698-mono
+2026-06-19 11:31:20 [INFO] scrapers.ducati_scraper:     [hypermotard-698-mono          ] cc=659.0 hp=77.5 wt=— variants=2
+2026-06-19 11:31:20 [INFO] scrapers.ducati_scraper:   → Hypermotard 698 Mono             | contact | 659.0cc | 77.5hp
+2026-06-19 11:31:22 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/new-monster
+2026-06-19 11:31:22 [INFO] scrapers.ducati_scraper:     [new-monster                   ] cc=937.0 hp=111.0 wt=166.0 variants=2
+2026-06-19 11:31:22 [INFO] scrapers.ducati_scraper:   → Monster 937                      |    439M | 937.0cc | 111.0hp
+2026-06-19 11:31:24 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4
+2026-06-19 11:31:25 [INFO] scrapers.ducati_scraper:     [multistrada-v4                ] cc=1158.0 hp=170.0 wt=217.0 variants=3
+2026-06-19 11:31:25 [INFO] scrapers.ducati_scraper:   → Multistrada V4 S                 |    899M | 1158.0cc | 170.0hp
+2026-06-19 11:31:27 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v2v2-s
+2026-06-19 11:31:27 [INFO] scrapers.ducati_scraper:     [multistrada-v2v2-s            ] cc=937.0 hp=113.0 wt=202.0 variants=2
+2026-06-19 11:31:27 [INFO] scrapers.ducati_scraper:   → Multistrada V2 S                 | contact | 937.0cc | 113.0hp
+2026-06-19 11:31:29 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/multistrada-v4-rs
+2026-06-19 11:31:29 [INFO] scrapers.ducati_scraper:     [multistrada-v4-rs             ] cc=1103.0 hp=180.0 wt=— variants=1
+2026-06-19 11:31:29 [INFO] scrapers.ducati_scraper:   → Multistrada V4 RS                | contact | 1103.0cc | 180.0hp
+2026-06-19 11:31:31 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v2-new
+2026-06-19 11:31:32 [INFO] scrapers.ducati_scraper:     [panigale-v2-new               ] cc=955.0 hp=155.0 wt=193.0 variants=1
+2026-06-19 11:31:32 [INFO] scrapers.ducati_scraper:   → Panigale New V2                  | contact | 955.0cc | 155.0hp
+2026-06-19 11:31:34 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/panigale-v4s-new
+2026-06-19 11:31:34 [INFO] scrapers.ducati_scraper:     [panigale-v4s-new              ] cc=1103.0 hp=215.5 wt=189.0 variants=2
+2026-06-19 11:31:34 [INFO] scrapers.ducati_scraper:   → Panigale V4 S                    |    945M | 1103.0cc | 215.5hp
+2026-06-19 11:31:36 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/supersport-950
+2026-06-19 11:31:36 [INFO] scrapers.ducati_scraper:     [supersport-950                ] cc=937.0 hp=110.0 wt=184.0 variants=2
+2026-06-19 11:31:36 [INFO] scrapers.ducati_scraper:   → New SuperSport 950 S             |    538M | 937.0cc | 110.0hp
+2026-06-19 11:31:38 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v4
+2026-06-19 11:31:39 [INFO] scrapers.ducati_scraper:     [streetfighter-v4              ] cc=1103.0 hp=205.2 wt=180.0 variants=35
+2026-06-19 11:31:39 [INFO] scrapers.ducati_scraper:   → Streetfighter V4 S               |    790M | 1103.0cc | 208.0hp
+2026-06-19 11:31:41 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/streetfighter-v2
+2026-06-19 11:31:41 [INFO] scrapers.ducati_scraper:     [streetfighter-v2              ] cc=955.0 hp=153.0 wt=178.0 variants=1
+2026-06-19 11:31:41 [INFO] scrapers.ducati_scraper:   → Streetfighter V2                 | contact | 955.0cc | 153.0hp
+2026-06-19 11:31:43 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx
+2026-06-19 11:31:43 [INFO] scrapers.ducati_scraper:     [desertx                       ] cc=937.0 hp=110.0 wt=202.0 variants=1
+2026-06-19 11:31:43 [INFO] scrapers.ducati_scraper:   → DesertX                          | contact | 937.0cc | 110.0hp
+2026-06-19 11:31:45 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/models/desertx-rally
+2026-06-19 11:31:46 [INFO] scrapers.ducati_scraper:     [desertx-rally                 ] cc=937.0 hp=110.0 wt=— variants=1
+2026-06-19 11:31:46 [INFO] scrapers.ducati_scraper:   → DesertX Rally                    | contact | 937.0cc | 110.0hp
+2026-06-19 11:31:48 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/icon
+2026-06-19 11:31:48 [INFO] scrapers.ducati_scraper:     [icon                          ] cc=803.0 hp=73.0 wt=176.0 variants=0
+2026-06-19 11:31:48 [INFO] scrapers.ducati_scraper:   → Scrambler Icon                   | contact | 803.0cc | 73.0hp
+2026-06-19 11:31:50 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/nightshift
+2026-06-19 11:31:50 [INFO] scrapers.ducati_scraper:     [nightshift                    ] cc=803.0 hp=73.0 wt=182.0 variants=0
+2026-06-19 11:31:50 [INFO] scrapers.ducati_scraper:   → Scrambler Nightshift             | contact | 803.0cc | 73.0hp
+2026-06-19 11:31:52 [INFO] scrapers.base_scraper: [DUCATI] GET https://ducativietnam.com/scrambler/full-throttle
+2026-06-19 11:31:53 [INFO] scrapers.ducati_scraper:     [full-throttle                 ] cc=803.0 hp=73.0 wt=176.0 variants=0
+2026-06-19 11:31:53 [INFO] scrapers.ducati_scraper:   → Scrambler Full Throttle          | contact | 803.0cc | 73.0hp
+2026-06-19 11:31:53 [INFO] scrapers.ducati_scraper: [ducati] Total: 19 models
+2026-06-19 11:31:53 [INFO] utils.exporter: [ducati3] Dropped 19 same-day duplicate row(s)
+2026-06-19 11:31:53 [INFO] utils.exporter: [ducati3] +19 new rows → 19 total → data/raw\ducati3.csv
+2026-06-19 11:39:16 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/aprilia
+2026-06-19 11:39:22 [INFO] scrapers.aprilia_scraper: [aprilia] Found 15 cards total
+2026-06-19 11:39:24 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-rsv4-base/
+2026-06-19 11:39:24 [INFO] scrapers.aprilia_scraper:   → Aprilia RSV4 Base              | 765000000.0 | 1099cc | sport
+2026-06-19 11:39:26 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-sx-125/
+2026-06-19 11:39:26 [INFO] scrapers.aprilia_scraper:   → Aprilia SX 125                 | 92500000.0 | 124.2cc | supermoto
+2026-06-19 11:39:28 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-touno-v4/
+2026-06-19 11:39:28 [INFO] scrapers.aprilia_scraper:   → Aprilia Tuono V4               | 680000000.0 | 1100cc | naked
+2026-06-19 11:39:28 [INFO] scrapers.aprilia_scraper:   [skip] Aprilia SR GT 200 Replica
+2026-06-19 11:39:28 [INFO] scrapers.aprilia_scraper:   [skip] Aprilia SR GT 200
+2026-06-19 11:39:30 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-rx-125/
+2026-06-19 11:39:30 [INFO] scrapers.aprilia_scraper:   → Aprilia RX 125                 | 91500000.0 | 125cc | dual_sport
+2026-06-19 11:39:30 [INFO] scrapers.aprilia_scraper:   [skip] Aprilia SR GT 200 Sport
+2026-06-19 11:39:32 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-tuager-660/
+2026-06-19 11:39:32 [INFO] scrapers.aprilia_scraper:   → Aprilia Tuareg 660             | 498000000.0 | 660cc | adventure
+2026-06-19 11:39:34 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-touno-v4-factory/
+2026-06-19 11:39:34 [INFO] scrapers.aprilia_scraper:   → Aprilia Tuono V4 Factory       | 750000000.0 | 1100cc | naked
+2026-06-19 11:39:36 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-touno-660/
+2026-06-19 11:39:36 [INFO] scrapers.aprilia_scraper:   → Aprilia Tuono 660              | 475000000.0 | 660cc | naked
+2026-06-19 11:39:38 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-rs660/
+2026-06-19 11:39:38 [INFO] scrapers.aprilia_scraper:   → Aprilia RS660                  | 485000000.0 | 660cc | sport
+2026-06-19 11:39:38 [INFO] scrapers.aprilia_scraper:   [skip] Găng tay thể thao Aprilia
+2026-06-19 11:39:38 [INFO] scrapers.aprilia_scraper:   [skip] Kit nâng xe Aprilia
+2026-06-19 11:39:38 [INFO] scrapers.aprilia_scraper:   [skip] Tay côn Aprilia
+2026-06-19 11:39:40 [INFO] scrapers.base_scraper: [APRILIA] GET https://motoplexsaigon.com/product/aprilia-rsv4-factory/
+2026-06-19 11:39:41 [INFO] scrapers.aprilia_scraper:   → Aprilia RSV4 Factory           | 895000000.0 | 1100cc | sport
+2026-06-19 11:39:41 [INFO] scrapers.aprilia_scraper: [aprilia] Total: 9 models
+2026-06-19 11:39:41 [INFO] utils.exporter: Saved 9 rows → data/raw\aprilia2.csv
+2026-06-19 11:49:45 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/modeloverview.html#/filter-tat-ca
+2026-06-19 11:49:45 [INFO] scrapers.bmw_scraper: [bmw] Found 18 candidate model URLs
+2026-06-19 11:49:45 [INFO] scrapers.bmw_scraper: [bmw] Parsed 15 listing prices
+2026-06-19 11:49:47 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/m/m1000r.html
+2026-06-19 11:49:50 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/m/m1000r/technicaldata.html
+2026-06-19 11:49:50 [INFO] scrapers.bmw_scraper:     [tech spec] m/m1000r/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:49:50 [INFO] scrapers.bmw_scraper:   → M 1000 R                     | 1269000000.0 | 999cc | 16.5L | naked
+2026-06-19 11:49:52 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/f900xr.html
+2026-06-19 11:49:55 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/f900xr/technicaldata.html
+2026-06-19 11:49:55 [INFO] scrapers.bmw_scraper:     [tech spec] sport/f900xr/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:49:55 [INFO] scrapers.bmw_scraper:   → F 900 XR                     | 589000000.0 | 895cc | 15.5L | touring
+2026-06-19 11:49:57 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/s1000rr.html
+2026-06-19 11:50:00 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/s1000rr/technicaldata.html
+2026-06-19 11:50:00 [INFO] scrapers.bmw_scraper:     [tech spec] sport/s1000rr/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:50:00 [INFO] scrapers.bmw_scraper:   → S 1000 RR                    | 869000000.0 | 999cc | 16.5L | sport
+2026-06-19 11:50:02 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs-adventure.html
+2026-06-19 11:50:05 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs-adventure/technicaldata.html
+2026-06-19 11:50:05 [INFO] scrapers.bmw_scraper:     [tech spec] adventure/r1300gs-adventure/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:50:05 [INFO] scrapers.bmw_scraper:   → R 1300 GS Adventure          | 859000000.0 | 1300cc | 30L | adventure
+2026-06-19 11:50:07 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs.html
+2026-06-19 11:50:11 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs/technicaldata.html
+2026-06-19 11:50:11 [INFO] scrapers.bmw_scraper:     [tech spec] adventure/r1300gs/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:50:11 [INFO] scrapers.bmw_scraper:   → R 1300 GS                    | 789000000.0 | 1300cc | 19L | adventure
+2026-06-19 11:50:13 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/tour/r1250rt.html
+2026-06-19 11:50:15 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/tour/r1250rt/technicaldata.html
+2026-06-19 11:50:16 [INFO] scrapers.bmw_scraper:     [tech spec] tour/r1250rt/technicaldata.html | parsed=['cylinders', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg', 'displacement_cc']
+2026-06-19 11:50:16 [INFO] scrapers.bmw_scraper:   → R 1250 RT                    | 1099000000.0 | 1254cc | 25L | touring
+2026-06-19 11:50:18 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r2022.html
+2026-06-19 11:50:20 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r2022/technicaldata.html
+2026-06-19 11:50:21 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/s1000r2022/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:50:21 [INFO] scrapers.bmw_scraper:   → S 1000 R 2022                | 649000000.0 | 999cc | 16.5L | naked
+2026-06-19 11:50:23 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r.html
+2026-06-19 11:50:25 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r/technicaldata.html
+2026-06-19 11:50:25 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/s1000r/technicaldata.html | parsed=['horsepower_hp', 'displacement_cc', 'torque_nm', 'cylinders', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:50:25 [INFO] scrapers.bmw_scraper:   → S 1000 R 2025                | 779000000.0 | 999cc | 16.5L | naked
+2026-06-19 11:50:27 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/f900r.html
+2026-06-19 11:50:31 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/f900r/technicaldata.html
+2026-06-19 11:50:31 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/f900r/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:50:31 [INFO] scrapers.bmw_scraper:   → F 900 R                      | 459000000.0 | 895cc | 13L | naked
+2026-06-19 11:50:33 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18.html
+2026-06-19 11:50:36 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18/technicaldata.html
+2026-06-19 11:50:36 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:50:36 [INFO] scrapers.bmw_scraper:   → R 18                         | 829000000.0 | 1802cc | 16L | cruiser
+2026-06-19 11:50:38 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-classic.html
+2026-06-19 11:50:41 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-classic/technicaldata.html
+2026-06-19 11:50:41 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-classic/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:50:41 [INFO] scrapers.bmw_scraper:   → R 18 Classic                 | 959000000.0 | 1802cc | 16L | cruiser
+2026-06-19 11:50:43 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-b.html
+2026-06-19 11:50:45 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-b/technicaldata.html
+2026-06-19 11:50:46 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-b/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:50:46 [INFO] scrapers.bmw_scraper:   → R 18 B                       | 1139000000.0 | 1802cc | 24L | cruiser
+2026-06-19 11:50:48 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-transcontinental.html
+2026-06-19 11:50:50 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-transcontinental/technicaldata.html
+2026-06-19 11:50:51 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-transcontinental/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:50:51 [INFO] scrapers.bmw_scraper:   → R 18 Transcontinental        | 1339000000.0 | 1802cc | 24L | cruiser
+2026-06-19 11:50:53 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r12-ninet.html
+2026-06-19 11:50:55 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r12-ninet/technicaldata.html
+2026-06-19 11:50:55 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r12-ninet/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:50:55 [INFO] scrapers.bmw_scraper:   → R 12 nineT                   | None | 1170cc | 16L | classic
+2026-06-19 11:50:57 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninet.html
+2026-06-19 11:51:00 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninet/technicaldata.html
+2026-06-19 11:51:00 [WARNING] scrapers.bmw_scraper: [bmw] Cannot fetch technical page https://www.bmw-motorcycles.vn/vi/models/heritage/rninet/technicaldata.html: 404 Client Error: Not Found for url: https://www.bmw-motorcycles.vn/vi/models/heritage/rninet/technicaldata.html
+2026-06-19 11:51:00 [WARNING] scrapers.bmw_scraper: [bmw] Missing specs for R nineT: cylinders, tank_liter
+2026-06-19 11:51:00 [INFO] scrapers.bmw_scraper:   → R nineT                      | 689000000.0 | 1170cc | NoneL | scrambler
+2026-06-19 11:51:02 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninetscrambler.html
+2026-06-19 11:51:05 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninetscrambler/technicaldata.html
+2026-06-19 11:51:05 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/rninetscrambler/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 11:51:05 [INFO] scrapers.bmw_scraper:   → R nineT Scrambler            | 629000000.0 | 1170cc | 17L | scrambler
+2026-06-19 11:51:05 [INFO] scrapers.bmw_scraper:   [skip] https://www.bmw-motorcycles.vn/vi/models/urban_mobility/c400gt.html
+2026-06-19 11:51:05 [INFO] scrapers.bmw_scraper:   [skip] https://www.bmw-motorcycles.vn/vi/models/urban_mobility/ce04.html
+2026-06-19 11:51:05 [INFO] scrapers.bmw_scraper: [bmw] Total: 16 models
+2026-06-19 11:51:05 [INFO] utils.exporter: [bmw2] Dropped 16 same-day duplicate row(s)
+2026-06-19 11:51:05 [INFO] utils.exporter: [bmw2] +16 new rows → 16 total → data/raw\bmw2.csv
+2026-06-19 12:01:20 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/modeloverview.html#/filter-tat-ca
+2026-06-19 12:01:21 [INFO] scrapers.bmw_scraper: [bmw] Found 16 candidate model URLs
+2026-06-19 12:01:21 [INFO] scrapers.bmw_scraper: [bmw] Parsed 16 listing prices
+2026-06-19 12:01:23 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/m/m1000r.html
+2026-06-19 12:01:25 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/m/m1000r/technicaldata.html
+2026-06-19 12:01:25 [INFO] scrapers.bmw_scraper:     [tech spec] m/m1000r/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:01:25 [INFO] scrapers.bmw_scraper:   → M 1000 R                     | 1269000000.0 | 999cc | 16.5L | naked
+2026-06-19 12:01:27 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/s1000rr.html
+2026-06-19 12:01:30 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/s1000rr/technicaldata.html
+2026-06-19 12:01:30 [INFO] scrapers.bmw_scraper:     [tech spec] sport/s1000rr/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:01:30 [INFO] scrapers.bmw_scraper:   → S 1000 RR                    | 869000000.0 | 999cc | 16.5L | sport
+2026-06-19 12:01:32 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/f900xr.html
+2026-06-19 12:01:35 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/f900xr/technicaldata.html
+2026-06-19 12:01:35 [INFO] scrapers.bmw_scraper:     [tech spec] sport/f900xr/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:01:35 [INFO] scrapers.bmw_scraper:   → F 900 XR                     | 589000000.0 | 895cc | 15.5L | touring
+2026-06-19 12:01:37 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs-adventure.html
+2026-06-19 12:01:40 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs-adventure/technicaldata.html
+2026-06-19 12:01:40 [INFO] scrapers.bmw_scraper:     [tech spec] adventure/r1300gs-adventure/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:01:40 [INFO] scrapers.bmw_scraper:   → R 1300 GS Adventure          | 859000000.0 | 1300cc | 30L | adventure
+2026-06-19 12:01:42 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs.html
+2026-06-19 12:01:45 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs/technicaldata.html
+2026-06-19 12:01:45 [INFO] scrapers.bmw_scraper:     [tech spec] adventure/r1300gs/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:01:45 [INFO] scrapers.bmw_scraper:   → R 1300 GS                    | 789000000.0 | 1300cc | 19L | adventure
+2026-06-19 12:01:47 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/tour/r1250rt.html
+2026-06-19 12:01:50 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/tour/r1250rt/technicaldata.html
+2026-06-19 12:01:50 [INFO] scrapers.bmw_scraper:     [tech spec] tour/r1250rt/technicaldata.html | parsed=['cylinders', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg', 'displacement_cc']
+2026-06-19 12:01:50 [INFO] scrapers.bmw_scraper:   → R 1250 RT                    | 1099000000.0 | 1254cc | 25L | touring
+2026-06-19 12:01:52 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r.html
+2026-06-19 12:01:55 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r/technicaldata.html
+2026-06-19 12:01:55 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/s1000r/technicaldata.html | parsed=['horsepower_hp', 'displacement_cc', 'torque_nm', 'cylinders', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:01:55 [INFO] scrapers.bmw_scraper:   → S 1000 R 2025                | 779000000.0 | 999cc | 16.5L | naked
+2026-06-19 12:01:57 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r2022.html
+2026-06-19 12:01:59 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r2022/technicaldata.html
+2026-06-19 12:02:00 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/s1000r2022/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:02:00 [INFO] scrapers.bmw_scraper:   → S 1000 R 2022                | 649000000.0 | 999cc | 16.5L | naked
+2026-06-19 12:02:02 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/f900r.html
+2026-06-19 12:02:04 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/f900r/technicaldata.html
+2026-06-19 12:02:04 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/f900r/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:02:04 [INFO] scrapers.bmw_scraper:   → F 900 R                      | 459000000.0 | 895cc | 13L | naked
+2026-06-19 12:02:06 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-b.html
+2026-06-19 12:02:09 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-b/technicaldata.html
+2026-06-19 12:02:09 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-b/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:02:09 [INFO] scrapers.bmw_scraper:   → R 18 B                       | 1139000000.0 | 1802cc | 24L | cruiser
+2026-06-19 12:02:11 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-transcontinental.html
+2026-06-19 12:02:14 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-transcontinental/technicaldata.html
+2026-06-19 12:02:14 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-transcontinental/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:02:14 [INFO] scrapers.bmw_scraper:   → R 18 Transcontinental        | 1339000000.0 | 1802cc | 24L | cruiser
+2026-06-19 12:02:16 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18.html
+2026-06-19 12:02:18 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18/technicaldata.html
+2026-06-19 12:02:19 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:02:19 [INFO] scrapers.bmw_scraper:   → R 18                         | 829000000.0 | 1802cc | 16L | cruiser
+2026-06-19 12:02:21 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-classic.html
+2026-06-19 12:02:23 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-classic/technicaldata.html
+2026-06-19 12:02:23 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-classic/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:02:23 [INFO] scrapers.bmw_scraper:   → R 18 Classic                 | 959000000.0 | 1802cc | 16L | cruiser
+2026-06-19 12:02:25 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninetscrambler.html
+2026-06-19 12:02:28 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninetscrambler/technicaldata.html
+2026-06-19 12:02:28 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/rninetscrambler/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:02:28 [INFO] scrapers.bmw_scraper:   → R nineT Scrambler            | 629000000.0 | 1170cc | 17L | scrambler
+2026-06-19 12:02:30 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r12-ninet.html
+2026-06-19 12:02:32 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r12-ninet/technicaldata.html
+2026-06-19 12:02:33 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r12-ninet/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:02:33 [INFO] scrapers.bmw_scraper:   → R 12 nineT                   | contact | 1170cc | 16L | classic
+2026-06-19 12:02:33 [INFO] scrapers.bmw_scraper:   [skip] https://www.bmw-motorcycles.vn/vi/models/urban_mobility/c400gt.html
+2026-06-19 12:02:33 [INFO] scrapers.bmw_scraper: [bmw] Total: 15 models
+2026-06-19 12:02:33 [INFO] utils.exporter: [bmw2] Dropped 15 same-day duplicate row(s)
+2026-06-19 12:02:33 [INFO] utils.exporter: [bmw2] +15 new rows → 16 total → data/raw\bmw2.csv
+2026-06-19 12:09:25 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/modeloverview.html#/filter-tat-ca
+2026-06-19 12:09:26 [INFO] scrapers.bmw_scraper: [bmw] Found 16 candidate model URLs
+2026-06-19 12:09:26 [INFO] scrapers.bmw_scraper: [bmw] Parsed 16 listing prices
+2026-06-19 12:09:28 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/m/m1000r.html
+2026-06-19 12:09:31 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/m/m1000r/technicaldata.html
+2026-06-19 12:09:32 [INFO] scrapers.bmw_scraper:     [tech spec] m/m1000r/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:09:32 [INFO] scrapers.bmw_scraper:   → M 1000 R                     | 1269000000.0 | 999cc | 16.5L | naked
+2026-06-19 12:09:34 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/s1000rr.html
+2026-06-19 12:09:36 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/s1000rr/technicaldata.html
+2026-06-19 12:09:37 [INFO] scrapers.bmw_scraper:     [tech spec] sport/s1000rr/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:09:37 [INFO] scrapers.bmw_scraper:   → S 1000 RR                    | 869000000.0 | 999cc | 16.5L | sport
+2026-06-19 12:09:39 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/f900xr.html
+2026-06-19 12:09:41 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/f900xr/technicaldata.html
+2026-06-19 12:09:42 [INFO] scrapers.bmw_scraper:     [tech spec] sport/f900xr/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:09:42 [INFO] scrapers.bmw_scraper:   → F 900 XR                     | 589000000.0 | 895cc | 15.5L | touring
+2026-06-19 12:09:44 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs-adventure.html
+2026-06-19 12:09:47 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs-adventure/technicaldata.html
+2026-06-19 12:09:48 [INFO] scrapers.bmw_scraper:     [tech spec] adventure/r1300gs-adventure/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:09:48 [INFO] scrapers.bmw_scraper:   → R 1300 GS Adventure          | 859000000.0 | 1300cc | 30L | adventure
+2026-06-19 12:09:50 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs.html
+2026-06-19 12:09:52 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs/technicaldata.html
+2026-06-19 12:09:53 [INFO] scrapers.bmw_scraper:     [tech spec] adventure/r1300gs/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:09:53 [INFO] scrapers.bmw_scraper:   → R 1300 GS                    | 789000000.0 | 1300cc | 19L | adventure
+2026-06-19 12:09:55 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/tour/r1250rt.html
+2026-06-19 12:09:57 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/tour/r1250rt/technicaldata.html
+2026-06-19 12:09:58 [INFO] scrapers.bmw_scraper:     [tech spec] tour/r1250rt/technicaldata.html | parsed=['cylinders', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg', 'displacement_cc']
+2026-06-19 12:09:58 [INFO] scrapers.bmw_scraper:   → R 1250 RT                    | 1099000000.0 | 1254cc | 25L | touring
+2026-06-19 12:10:00 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r.html
+2026-06-19 12:10:03 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r/technicaldata.html
+2026-06-19 12:10:03 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/s1000r/technicaldata.html | parsed=['horsepower_hp', 'displacement_cc', 'torque_nm', 'cylinders', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:10:03 [INFO] scrapers.bmw_scraper:   → S 1000 R 2025                | 779000000.0 | 999cc | 16.5L | naked
+2026-06-19 12:10:05 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r2022.html
+2026-06-19 12:10:08 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r2022/technicaldata.html
+2026-06-19 12:10:09 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/s1000r2022/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:10:09 [INFO] scrapers.bmw_scraper:   → S 1000 R 2022                | 649000000.0 | 999cc | 16.5L | naked
+2026-06-19 12:10:11 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/f900r.html
+2026-06-19 12:10:14 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/f900r/technicaldata.html
+2026-06-19 12:10:14 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/f900r/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:10:14 [INFO] scrapers.bmw_scraper:   → F 900 R                      | 459000000.0 | 895cc | 13L | naked
+2026-06-19 12:10:16 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-b.html
+2026-06-19 12:10:19 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-b/technicaldata.html
+2026-06-19 12:10:19 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-b/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:10:19 [INFO] scrapers.bmw_scraper:   → R 18 B                       | 1139000000.0 | 1802cc | 24L | cruiser
+2026-06-19 12:10:21 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-transcontinental.html
+2026-06-19 12:10:24 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-transcontinental/technicaldata.html
+2026-06-19 12:10:25 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-transcontinental/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:10:25 [INFO] scrapers.bmw_scraper:   → R 18 Transcontinental        | 1339000000.0 | 1802cc | 24L | cruiser
+2026-06-19 12:10:27 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18.html
+2026-06-19 12:10:29 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18/technicaldata.html
+2026-06-19 12:10:30 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:10:30 [INFO] scrapers.bmw_scraper:   → R 18                         | 829000000.0 | 1802cc | 16L | cruiser
+2026-06-19 12:10:32 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-classic.html
+2026-06-19 12:10:35 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-classic/technicaldata.html
+2026-06-19 12:10:35 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-classic/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:10:35 [INFO] scrapers.bmw_scraper:   → R 18 Classic                 | 959000000.0 | 1802cc | 16L | cruiser
+2026-06-19 12:10:37 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninetscrambler.html
+2026-06-19 12:10:40 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninetscrambler/technicaldata.html
+2026-06-19 12:10:42 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/rninetscrambler/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:10:42 [INFO] scrapers.bmw_scraper:   → R nineT Scrambler            | 629000000.0 | 1170cc | 17L | scrambler
+2026-06-19 12:10:44 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r12-ninet.html
+2026-06-19 12:10:46 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r12-ninet/technicaldata.html
+2026-06-19 12:10:47 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r12-ninet/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:10:47 [INFO] scrapers.bmw_scraper:   → R 12 nineT                   | contact | 1170cc | 16L | classic
+2026-06-19 12:10:47 [INFO] scrapers.bmw_scraper:   [skip] https://www.bmw-motorcycles.vn/vi/models/urban_mobility/c400gt.html
+2026-06-19 12:10:47 [INFO] scrapers.bmw_scraper: [bmw] Total: 15 models
+2026-06-19 12:10:47 [INFO] utils.exporter: [bmw2] Dropped 15 same-day duplicate row(s)
+2026-06-19 12:10:47 [INFO] utils.exporter: [bmw2] +15 new rows → 16 total → data/raw\bmw2.csv
+2026-06-19 12:15:08 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/modeloverview.html#/filter-tat-ca
+2026-06-19 12:15:10 [INFO] scrapers.bmw_scraper: [bmw] Found 16 candidate model URLs
+2026-06-19 12:15:10 [INFO] scrapers.bmw_scraper: [bmw] Parsed 16 listing prices
+2026-06-19 12:15:12 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/m/m1000r.html
+2026-06-19 12:15:16 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/m/m1000r/technicaldata.html
+2026-06-19 12:15:17 [INFO] scrapers.bmw_scraper:     [tech spec] m/m1000r/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:15:17 [INFO] scrapers.bmw_scraper:   → M 1000 R                     | 1269000000.0 | 999cc | 16.5L | naked
+2026-06-19 12:15:19 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/s1000rr.html
+2026-06-19 12:15:22 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/s1000rr/technicaldata.html
+2026-06-19 12:15:22 [INFO] scrapers.bmw_scraper:     [tech spec] sport/s1000rr/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:15:22 [INFO] scrapers.bmw_scraper:   → S 1000 RR                    | 869000000.0 | 999cc | 16.5L | sport
+2026-06-19 12:15:24 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/f900xr.html
+2026-06-19 12:15:27 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/sport/f900xr/technicaldata.html
+2026-06-19 12:15:27 [INFO] scrapers.bmw_scraper:     [tech spec] sport/f900xr/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:15:27 [INFO] scrapers.bmw_scraper:   → F 900 XR                     | 589000000.0 | 895cc | 15.5L | touring
+2026-06-19 12:15:29 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs-adventure.html
+2026-06-19 12:15:32 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs-adventure/technicaldata.html
+2026-06-19 12:15:33 [INFO] scrapers.bmw_scraper:     [tech spec] adventure/r1300gs-adventure/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:15:33 [INFO] scrapers.bmw_scraper:   → R 1300 GS Adventure          | 859000000.0 | 1300cc | 30L | adventure
+2026-06-19 12:15:35 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs.html
+2026-06-19 12:15:38 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs/technicaldata.html
+2026-06-19 12:15:39 [INFO] scrapers.bmw_scraper:     [tech spec] adventure/r1300gs/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:15:39 [INFO] scrapers.bmw_scraper:   → R 1300 GS                    | 789000000.0 | 1300cc | 19L | adventure
+2026-06-19 12:15:41 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/tour/r1250rt.html
+2026-06-19 12:15:43 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/tour/r1250rt/technicaldata.html
+2026-06-19 12:15:44 [INFO] scrapers.bmw_scraper:     [tech spec] tour/r1250rt/technicaldata.html | parsed=['cylinders', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg', 'displacement_cc']
+2026-06-19 12:15:44 [INFO] scrapers.bmw_scraper:   → R 1250 RT                    | 1099000000.0 | 1254cc | 25L | touring
+2026-06-19 12:15:46 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r.html
+2026-06-19 12:15:48 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r/technicaldata.html
+2026-06-19 12:15:49 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/s1000r/technicaldata.html | parsed=['horsepower_hp', 'displacement_cc', 'torque_nm', 'cylinders', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:15:49 [INFO] scrapers.bmw_scraper:   → S 1000 R 2025                | 779000000.0 | 999cc | 16.5L | naked
+2026-06-19 12:15:51 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r2022.html
+2026-06-19 12:15:53 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/s1000r2022/technicaldata.html
+2026-06-19 12:15:54 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/s1000r2022/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:15:54 [INFO] scrapers.bmw_scraper:   → S 1000 R 2022                | 649000000.0 | 999cc | 16.5L | naked
+2026-06-19 12:15:56 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/f900r.html
+2026-06-19 12:15:58 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/roadster/f900r/technicaldata.html
+2026-06-19 12:15:59 [INFO] scrapers.bmw_scraper:     [tech spec] roadster/f900r/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:15:59 [INFO] scrapers.bmw_scraper:   → F 900 R                      | 459000000.0 | 895cc | 13L | naked
+2026-06-19 12:16:01 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-b.html
+2026-06-19 12:16:03 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-b/technicaldata.html
+2026-06-19 12:16:04 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-b/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:16:04 [INFO] scrapers.bmw_scraper:   → R 18 B                       | 1139000000.0 | 1802cc | 24L | cruiser
+2026-06-19 12:16:06 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-transcontinental.html
+2026-06-19 12:16:08 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-transcontinental/technicaldata.html
+2026-06-19 12:16:09 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-transcontinental/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:16:09 [INFO] scrapers.bmw_scraper:   → R 18 Transcontinental        | 1339000000.0 | 1802cc | 24L | cruiser
+2026-06-19 12:16:11 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18.html
+2026-06-19 12:16:14 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18/technicaldata.html
+2026-06-19 12:16:15 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:16:15 [INFO] scrapers.bmw_scraper:   → R 18                         | 829000000.0 | 1802cc | 16L | cruiser
+2026-06-19 12:16:17 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-classic.html
+2026-06-19 12:16:19 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r18-classic/technicaldata.html
+2026-06-19 12:16:19 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r18-classic/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:16:19 [INFO] scrapers.bmw_scraper:   → R 18 Classic                 | 959000000.0 | 1802cc | 16L | cruiser
+2026-06-19 12:16:21 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninetscrambler.html
+2026-06-19 12:16:24 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/rninetscrambler/technicaldata.html
+2026-06-19 12:16:24 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/rninetscrambler/technicaldata.html | parsed=['cylinders', 'displacement_cc', 'horsepower_hp', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:16:24 [INFO] scrapers.bmw_scraper:   → R nineT Scrambler            | 629000000.0 | 1170cc | 17L | scrambler
+2026-06-19 12:16:26 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r12-ninet.html
+2026-06-19 12:16:29 [INFO] scrapers.base_scraper: [BMW] GET https://www.bmw-motorcycles.vn/vi/models/heritage/r12-ninet/technicaldata.html
+2026-06-19 12:16:30 [INFO] scrapers.bmw_scraper:     [tech spec] heritage/r12-ninet/technicaldata.html | parsed=['horsepower_hp', 'cylinders', 'displacement_cc', 'torque_nm', 'seat_height_mm', 'tank_liter', 'weight_kg']
+2026-06-19 12:16:30 [INFO] scrapers.bmw_scraper:   → R 12 nineT                   | contact | 1170cc | 16L | classic
+2026-06-19 12:16:30 [INFO] scrapers.bmw_scraper:   [skip] https://www.bmw-motorcycles.vn/vi/models/urban_mobility/c400gt.html
+2026-06-19 12:16:30 [INFO] scrapers.bmw_scraper: [bmw] Total: 15 models
+2026-06-19 12:16:30 [INFO] utils.exporter: [bmw2] +15 new rows → 15 total → data/raw\bmw2.csv
+2026-06-19 12:28:41 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/cong-cu-mua-hang/so-sanh-xe/xe-mo-to
+2026-06-19 12:28:57 [INFO] scrapers.kawasaki_scraper: [kawasaki] Found 25 cards
+2026-06-19 12:28:59 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/sport/ninja-500/2026-ninja-500
+2026-06-19 12:29:10 [INFO] scrapers.kawasaki_scraper:     [spec] 46 rows | 2026-ninja-500
+2026-06-19 12:29:10 [INFO] scrapers.kawasaki_scraper:   → NINJA 500                           | 151000000.0 | sport
+2026-06-19 12:29:12 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/sport/ninja-650/2026-ninja-650
+2026-06-19 12:29:15 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2026-ninja-650
+2026-06-19 12:29:15 [INFO] scrapers.kawasaki_scraper:   → NINJA 650                           | 210000000.0 | sport
+2026-06-19 12:29:17 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/supersport/ninja-zx-4rr/2026-ninja-zx-4rr
+2026-06-19 12:29:22 [INFO] scrapers.kawasaki_scraper:     [spec] 48 rows | 2026-ninja-zx-4rr
+2026-06-19 12:29:22 [INFO] scrapers.kawasaki_scraper:   → NINJA ZX-4RR                        | 229000000.0 | sport
+2026-06-19 12:29:24 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/supersport/ninja-zx-6r/2026-ninja-zx-6r
+2026-06-19 12:29:38 [INFO] scrapers.kawasaki_scraper:     [spec] 48 rows | 2026-ninja-zx-6r
+2026-06-19 12:29:38 [INFO] scrapers.kawasaki_scraper:   → NINJA ZX-6R                         | 299000000.0 | sport
+2026-06-19 12:29:40 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/hypersport/ninja-h2/2022-ninja-h2-carbon
+2026-06-19 12:29:49 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2022-ninja-h2-carbon
+2026-06-19 12:29:49 [INFO] scrapers.kawasaki_scraper:   → NINJA H2 CARBON                     | 1372500000.0 | sport
+2026-06-19 12:29:51 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/ninja/hypersport/ninja-h2r/2022-ninja-h2r
+2026-06-19 12:29:58 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2022-ninja-h2r
+2026-06-19 12:29:58 [INFO] scrapers.kawasaki_scraper:   → NINJA H2R                           | 1875000000.0 | sport
+2026-06-19 12:30:00 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z500/2024-z500
+2026-06-19 12:30:12 [INFO] scrapers.kawasaki_scraper:     [spec] 42 rows | 2024-z500
+2026-06-19 12:30:12 [INFO] scrapers.kawasaki_scraper:   → Z500                                | 170600000.0 | naked
+2026-06-19 12:30:14 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z650/2026-z650-s
+2026-06-19 12:30:33 [INFO] scrapers.kawasaki_scraper:     [spec] 46 rows | 2026-z650-s
+2026-06-19 12:30:33 [INFO] scrapers.kawasaki_scraper:   → Z650                                | 199000000.0 | naked
+2026-06-19 12:30:35 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z900/2025-z900
+2026-06-19 12:30:42 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2025-z900
+2026-06-19 12:30:42 [INFO] scrapers.kawasaki_scraper:   → Z900                                | 299000000.0 | naked
+2026-06-19 12:30:44 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/supernaked/z1100/2026-z1100-se
+2026-06-19 12:30:50 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-z1100-se
+2026-06-19 12:30:50 [INFO] scrapers.kawasaki_scraper:   → Z1100 SE                            | 409000000.0 | naked
+2026-06-19 12:30:52 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/retro-sport/z650rs/2023-z650rs
+2026-06-19 12:30:56 [INFO] scrapers.kawasaki_scraper:     [spec] 42 rows | 2023-z650rs
+2026-06-19 12:30:56 [INFO] scrapers.kawasaki_scraper:   → Z650RS                              | 233000000.0 | retro
+2026-06-19 12:30:58 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/z/z-hypernaked/z-h2/2022-z-h2-se
+2026-06-19 12:31:04 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2022-z-h2-se
+2026-06-19 12:31:04 [INFO] scrapers.kawasaki_scraper:   → Z H2 SE                             | 789300000.0 | naked
+2026-06-19 12:31:06 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w175/2025-w175-se-black-style
+2026-06-19 12:31:11 [INFO] scrapers.kawasaki_scraper:     [spec] 42 rows | 2025-w175-se-black-style
+2026-06-19 12:31:13 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki.com/en-us/motorcycle/w/retro-classic/w175/2026-w175-ltd
+2026-06-19 12:31:16 [INFO] scrapers.kawasaki_scraper:   → W175                                | 78000000.0 | retro
+2026-06-19 12:31:18 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w230/2026-w230-abs
+2026-06-19 12:31:25 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-w230-abs
+2026-06-19 12:31:25 [INFO] scrapers.kawasaki_scraper:   → W230                                | 124900000.0 | retro
+2026-06-19 12:31:27 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/w/retro-classic/w800/2025-w800
+2026-06-19 12:31:42 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2025-w800
+2026-06-19 12:31:42 [INFO] scrapers.kawasaki_scraper:   → W800                                | 352400000.0 | retro
+2026-06-19 12:31:44 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/eliminator/street-cruiser/eliminator/2025-eliminator-500
+2026-06-19 12:31:55 [INFO] scrapers.kawasaki_scraper:     [spec] 46 rows | 2025-eliminator-500
+2026-06-19 12:31:55 [INFO] scrapers.kawasaki_scraper:   → ELIMINATOR 500                      | 182800000.0 | cruiser
+2026-06-19 12:31:57 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/versys/adventure-touring/versys-650/2023-versys-650
+2026-06-19 12:32:05 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-versys-650
+2026-06-19 12:32:05 [INFO] scrapers.kawasaki_scraper:   → VERSYS 650                          | 251200000.0 | touring
+2026-06-19 12:32:07 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/meguro/retro-classic/meguro-s1/2026-meguro-s1
+2026-06-19 12:32:18 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-meguro-s1
+2026-06-19 12:32:18 [INFO] scrapers.kawasaki_scraper:   → MEGURO S1                           | 134900000.0 | retro
+2026-06-19 12:32:20 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/vulcan/sport-cruiser/vulcan-s/2023-vulcan-s-
+2026-06-19 12:32:28 [INFO] scrapers.kawasaki_scraper:     [spec] 44 rows | 2023-vulcan-s-
+2026-06-19 12:32:28 [INFO] scrapers.kawasaki_scraper:   → VULCAN S                            | 241000000.0 | cruiser
+2026-06-19 12:32:30 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/vulcan/sport-cruiser/vulcan-s/2023-vulcan-s-abs
+2026-06-19 12:32:46 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-vulcan-s-abs
+2026-06-19 12:32:46 [INFO] scrapers.kawasaki_scraper:   → VULCAN S ABS                        | 251000000.0 | cruiser
+2026-06-19 12:32:48 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/kle/rally-adventure/kle500/2026-kle500
+2026-06-19 12:32:56 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-kle500
+2026-06-19 12:32:56 [INFO] scrapers.kawasaki_scraper:   → KLE500                              | 174900000.0 | adventure
+2026-06-19 12:32:58 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/kle/rally-adventure/kle500/2026-kle500-se
+2026-06-19 12:33:03 [INFO] scrapers.kawasaki_scraper:     [spec] 45 rows | 2026-kle500-se
+2026-06-19 12:33:03 [INFO] scrapers.kawasaki_scraper:   → KLE500 SE                           | 184900000.0 | adventure
+2026-06-19 12:33:05 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/dual-purpose/klx230/2023-klx230-s
+2026-06-19 12:33:16 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-klx230-s
+2026-06-19 12:33:16 [INFO] scrapers.kawasaki_scraper:   → KLX230S                             | 151000000.0 | adventure
+2026-06-19 12:33:18 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/supermoto/klx230sm/2023-klx230sm
+2026-06-19 12:33:32 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-klx230sm
+2026-06-19 12:33:32 [INFO] scrapers.kawasaki_scraper:   → KLX230SM                            | 151000000.0 | adventure
+2026-06-19 12:33:34 [INFO] scrapers.base_scraper: [KAWASAKI] GET https://www.kawasaki-motors.vn/vi-vn/xe-mo-to/klx/off-road/klx230r/2023-klx230r
+2026-06-19 12:33:42 [INFO] scrapers.kawasaki_scraper:     [spec] 43 rows | 2023-klx230r
+2026-06-19 12:33:42 [INFO] scrapers.kawasaki_scraper:   → KLX230R                             | 148700000.0 | adventure
+2026-06-19 12:33:42 [INFO] scrapers.kawasaki_scraper: [kawasaki] Total: 25 models
+2026-06-19 12:33:42 [INFO] utils.exporter: [kawasaki2] +25 new rows → 25 total → data/raw\kawasaki2.csv
+2026-06-19 14:16:04 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/index.html
+2026-06-19 14:16:04 [WARNING] scrapers.harley_scraper: [harley] Official HD fetch failed https://www.harley-davidson.com/vn/vi/motorcycles/index.html: base_scraper:403 Client Error: Forbidden for url: https://www.harley-davidson.com/vn/vi/motorcycles/index.html | curl_cffi:No module named 'curl_cffi' | requests:403
+2026-06-19 14:16:06 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2026/index.html
+2026-06-19 14:16:07 [WARNING] scrapers.harley_scraper: [harley] Official HD fetch failed https://www.harley-davidson.com/vn/vi/motorcycles/2026/index.html: base_scraper:403 Client Error: Forbidden for url: https://www.harley-davidson.com/vn/vi/motorcycles/2026/index.html | curl_cffi:No module named 'curl_cffi' | requests:403
+2026-06-19 14:16:09 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2025/index.html
+2026-06-19 14:16:10 [WARNING] scrapers.harley_scraper: [harley] Official HD fetch failed https://www.harley-davidson.com/vn/vi/motorcycles/2025/index.html: base_scraper:403 Client Error: Forbidden for url: https://www.harley-davidson.com/vn/vi/motorcycles/2025/index.html | curl_cffi:No module named 'curl_cffi' | requests:403
+2026-06-19 14:16:10 [INFO] scrapers.harley_scraper: [harley] Price index built from web: 0 entries | sources=0
+2026-06-19 14:16:10 [INFO] scrapers.harley_scraper: [harley] Official VN dealer models: 19
+2026-06-19 14:16:12 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55194/flhrxsroadkingspecial
+2026-06-19 14:16:14 [INFO] scrapers.harley_scraper:   → Road King Special              | None | 1868cc | touring
+2026-06-19 14:16:16 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55195/2025flhxstreetglide
+2026-06-19 14:16:18 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2025/street-glide.html?color=m07b
+2026-06-19 14:16:19 [WARNING] scrapers.harley_scraper: [harley] Official HD fetch failed https://www.harley-davidson.com/vn/vi/motorcycles/2025/street-glide.html?color=m07b: base_scraper:403 Client Error: Forbidden for url: https://www.harley-davidson.com/vn/vi/motorcycles/2025/street-glide.html?color=m07b | curl_cffi:No module named 'curl_cffi' | requests:403
+2026-06-19 14:16:19 [WARNING] scrapers.harley_scraper: [harley] Missing specs for Street Glide: horsepower_hp
+2026-06-19 14:16:19 [INFO] scrapers.harley_scraper:   → Street Glide                   | None | 1923cc | touring
+2026-06-19 14:16:21 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55196/2025fltrxroadglide
+2026-06-19 14:16:23 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2025/road-glide.html?color=m04b
+2026-06-19 14:16:24 [WARNING] scrapers.harley_scraper: [harley] Official HD fetch failed https://www.harley-davidson.com/vn/vi/motorcycles/2025/road-glide.html?color=m04b: base_scraper:403 Client Error: Forbidden for url: https://www.harley-davidson.com/vn/vi/motorcycles/2025/road-glide.html?color=m04b | curl_cffi:No module named 'curl_cffi' | requests:403
+2026-06-19 14:16:24 [WARNING] scrapers.harley_scraper: [harley] Missing specs for Road Glide: horsepower_hp
+2026-06-19 14:16:24 [INFO] scrapers.harley_scraper:   → Road Glide                     | None | 1923cc | touring
+2026-06-19 14:16:26 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55234/2025fltrxstsecvoroadglidest
+2026-06-19 14:16:29 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2025/cvo-road-glide-st.html?color=m34b
+2026-06-19 14:16:30 [WARNING] scrapers.harley_scraper: [harley] Official HD fetch failed https://www.harley-davidson.com/vn/vi/motorcycles/2025/cvo-road-glide-st.html?color=m34b: base_scraper:403 Client Error: Forbidden for url: https://www.harley-davidson.com/vn/vi/motorcycles/2025/cvo-road-glide-st.html?color=m34b | curl_cffi:No module named 'curl_cffi' | requests:403
+2026-06-19 14:16:30 [WARNING] scrapers.harley_scraper: [harley] Missing specs for CVO Road Glide ST: horsepower_hp
+2026-06-19 14:16:30 [INFO] scrapers.harley_scraper:   → CVO Road Glide ST              | None | 1977cc | touring
+2026-06-19 14:16:32 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55235/2025fltrxsecvoroadglide
+2026-06-19 14:16:32 [INFO] scrapers.harley_scraper:   → CVO Road Glide                 | None | 1977cc | touring
+2026-06-19 14:16:34 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55236/2024flhxsecvostreetglide
+2026-06-19 14:16:35 [INFO] scrapers.harley_scraper:   → CVO Street Glide               | None | 1977cc | touring
+2026-06-19 14:16:37 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55247/2025flhxstreetglideultra
+2026-06-19 14:16:37 [INFO] scrapers.harley_scraper:   → Street Glide Ultra             | None | 1923cc | touring
+2026-06-19 14:16:39 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55233/fxbrbreakout
+2026-06-19 14:16:40 [INFO] scrapers.harley_scraper:   → Breakout                       | None | 1923cc | cruiser
+2026-06-19 14:16:42 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55237/flfbfatboy
+2026-06-19 14:16:42 [INFO] scrapers.harley_scraper:   → Fat Boy                        | None | 1923cc | cruiser
+2026-06-19 14:16:44 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55238/flhcheritageclassic
+2026-06-19 14:16:45 [INFO] scrapers.harley_scraper:   → Heritage Classic               | None | 1923cc | cruiser
+2026-06-19 14:16:47 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55239/fxlrslowriders
+2026-06-19 14:16:47 [INFO] scrapers.harley_scraper:   → Low Rider S                    | None | 1923cc | cruiser
+2026-06-19 14:16:49 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55240/fxlrstlowriderst
+2026-06-19 14:16:50 [INFO] scrapers.harley_scraper:   → Low Rider ST                   | None | 1923cc | cruiser
+2026-06-19 14:16:52 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55246/fxbbsstreetbob
+2026-06-19 14:16:52 [INFO] scrapers.harley_scraper:   → Street Bob                     | None | 1923cc | cruiser
+2026-06-19 14:16:54 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/182880/flfbfatboygrayghost
+2026-06-19 14:16:54 [INFO] scrapers.harley_scraper:   → Fat Boy Gray Ghost             | None | 1923cc | cruiser
+2026-06-19 14:16:56 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1318/55244/ra1250spanamericast
+2026-06-19 14:16:57 [WARNING] scrapers.harley_scraper: [harley] Missing specs for Pan America 1250 ST: seat_height_mm
+2026-06-19 14:16:57 [INFO] scrapers.harley_scraper:   → Pan America 1250 ST            | None | 1252cc | adventure
+2026-06-19 14:16:59 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1318/55243/ra1250spanamericaspecial
+2026-06-19 14:16:59 [WARNING] scrapers.harley_scraper: [harley] Missing specs for Pan America 1250 Special: seat_height_mm
+2026-06-19 14:16:59 [INFO] scrapers.harley_scraper:   → Pan America 1250 Special       | None | 1252cc | adventure
+2026-06-19 14:17:01 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/2/55241/rh975snightsterspecial
+2026-06-19 14:17:02 [INFO] scrapers.harley_scraper:   → Nightster Special              | None | 975cc | sport
+2026-06-19 14:17:04 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/2/55242/rh975nightster
+2026-06-19 14:17:04 [INFO] scrapers.harley_scraper:   → Nightster                      | None | 975cc | sport
+2026-06-19 14:17:06 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/2/55245/rh1250ssportsters
+2026-06-19 14:17:07 [INFO] scrapers.harley_scraper:   → Sportster S                    | None | 1252cc | sport
+2026-06-19 14:17:07 [INFO] scrapers.harley_scraper: [harley] Total: 19 models
+2026-06-19 14:17:07 [INFO] utils.exporter: [harley2] +19 new rows → 19 total → data/raw\harley2.csv
+2026-06-19 14:47:49 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2026/index.html
+2026-06-19 14:47:59 [INFO] scrapers.harley_scraper: [harley] Price index built from web: 23 entries | sources=3
+2026-06-19 14:47:59 [INFO] scrapers.harley_scraper: [harley] Official VN dealer models: 19
+2026-06-19 14:48:01 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55194/flhrxsroadkingspecial
+2026-06-19 14:48:07 [INFO] scrapers.harley_scraper:   → Road King Special              | None | 1868cc | touring
+2026-06-19 14:48:09 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55195/2025flhxstreetglide
+2026-06-19 14:48:18 [INFO] scrapers.harley_scraper:   → Street Glide                   | 1339900000.0 | 1923cc | touring
+2026-06-19 14:48:20 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55196/2025fltrxroadglide
+2026-06-19 14:48:27 [INFO] scrapers.harley_scraper:   → Road Glide                     | 1389900000.0 | 1923cc | touring
+2026-06-19 14:48:29 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55234/2025fltrxstsecvoroadglidest
+2026-06-19 14:48:37 [INFO] scrapers.harley_scraper:   → CVO Road Glide ST              | 2209900000.0 | 1977cc | touring
+2026-06-19 14:48:39 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55235/2025fltrxsecvoroadglide
+2026-06-19 14:48:47 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/cvo-road-glide.html
+2026-06-19 14:48:58 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2026/cvo-road-glide.html
+2026-06-19 14:49:07 [INFO] scrapers.harley_scraper:   → CVO Road Glide                 | None | 1977cc | touring
+2026-06-19 14:49:09 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55236/2024flhxsecvostreetglide
+2026-06-19 14:49:10 [INFO] scrapers.harley_scraper:   → CVO Street Glide               | 2699900000.0 | 1977cc | touring
+2026-06-19 14:49:12 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55247/2025flhxstreetglideultra
+2026-06-19 14:49:27 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/street-glide-ultra.html
+2026-06-19 14:49:43 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2026/street-glide-ultra.html
+2026-06-19 14:49:53 [INFO] scrapers.harley_scraper:   → Street Glide Ultra             | None | 1923cc | touring
+2026-06-19 14:49:55 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55233/fxbrbreakout
+2026-06-19 14:49:55 [INFO] scrapers.harley_scraper:   → Breakout                       | 1019900000.0 | 1923cc | cruiser
+2026-06-19 14:49:57 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55237/flfbfatboy
+2026-06-19 14:49:57 [INFO] scrapers.harley_scraper:   → Fat Boy                        | 959900000.0 | 1923cc | cruiser
+2026-06-19 14:49:59 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55238/flhcheritageclassic
+2026-06-19 14:50:00 [INFO] scrapers.harley_scraper:   → Heritage Classic               | 949900000.0 | 1923cc | cruiser
+2026-06-19 14:50:02 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55239/fxlrslowriders
+2026-06-19 14:50:03 [INFO] scrapers.harley_scraper:   → Low Rider S                    | 859900000.0 | 1923cc | cruiser
+2026-06-19 14:50:05 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55240/fxlrstlowriderst
+2026-06-19 14:50:05 [INFO] scrapers.harley_scraper:   → Low Rider ST                   | 879900000.0 | 1923cc | cruiser
+2026-06-19 14:50:07 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55246/fxbbsstreetbob
+2026-06-19 14:50:08 [INFO] scrapers.harley_scraper:   → Street Bob                     | 749900000.0 | 1923cc | cruiser
+2026-06-19 14:50:10 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/182880/flfbfatboygrayghost
+2026-06-19 14:50:15 [INFO] scrapers.harley_scraper:   → Fat Boy Gray Ghost             | None | 1923cc | cruiser
+2026-06-19 14:50:17 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1318/55244/ra1250spanamericast
+2026-06-19 14:50:18 [WARNING] scrapers.harley_scraper: [harley] Missing specs for Pan America 1250 ST: seat_height_mm
+2026-06-19 14:50:18 [INFO] scrapers.harley_scraper:   → Pan America 1250 ST            | 729900000.0 | 1252cc | adventure
+2026-06-19 14:50:20 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1318/55243/ra1250spanamericaspecial
+2026-06-19 14:50:20 [WARNING] scrapers.harley_scraper: [harley] Missing specs for Pan America 1250 Special: seat_height_mm
+2026-06-19 14:50:20 [INFO] scrapers.harley_scraper:   → Pan America 1250 Special       | 849900000.0 | 1252cc | adventure
+2026-06-19 14:50:22 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/2/55241/rh975snightsterspecial
+2026-06-19 14:50:23 [INFO] scrapers.harley_scraper:   → Nightster Special              | 639900000.0 | 975cc | sport
+2026-06-19 14:50:25 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/2/55242/rh975nightster
+2026-06-19 14:50:25 [INFO] scrapers.harley_scraper:   → Nightster                      | 599900900.0 | 975cc | sport
+2026-06-19 14:50:27 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/2/55245/rh1250ssportsters
+2026-06-19 14:50:28 [INFO] scrapers.harley_scraper:   → Sportster S                    | 669900000.0 | 1252cc | sport
+2026-06-19 14:50:28 [INFO] scrapers.harley_scraper: [harley] Total: 19 models
+2026-06-19 14:50:28 [INFO] utils.exporter: [harley2] +19 new rows → 19 total → data/raw\harley2.csv
+2026-06-19 15:13:15 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2026/index.html
+2026-06-19 15:13:22 [INFO] scrapers.harley_scraper: [harley] Price index built from web: 23 entries | sources=3
+2026-06-19 15:13:22 [INFO] scrapers.harley_scraper: [harley] Official VN dealer models: 19
+2026-06-19 15:13:24 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55194/flhrxsroadkingspecial
+2026-06-19 15:13:39 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2026/road-king-special.html
+2026-06-19 15:13:52 [INFO] scrapers.harley_scraper:   → Road King Special              | 1339900000.0 | 1868cc | touring
+2026-06-19 15:13:54 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55195/2025flhxstreetglide
+2026-06-19 15:13:59 [INFO] scrapers.harley_scraper:   → Street Glide                   | 1339900000.0 | 1923cc | touring
+2026-06-19 15:14:01 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55196/2025fltrxroadglide
+2026-06-19 15:14:06 [INFO] scrapers.harley_scraper:   → Road Glide                     | 1389900000.0 | 1923cc | touring
+2026-06-19 15:14:08 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55234/2025fltrxstsecvoroadglidest
+2026-06-19 15:14:13 [INFO] scrapers.harley_scraper:   → CVO Road Glide ST              | 2209900000.0 | 1977cc | touring
+2026-06-19 15:14:15 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55235/2025fltrxsecvoroadglide
+2026-06-19 15:14:23 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/cvo-road-glide.html
+2026-06-19 15:14:34 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2026/cvo-road-glide.html
+2026-06-19 15:14:47 [INFO] scrapers.harley_scraper:   → CVO Road Glide                 | 1339900000.0 | 1977cc | touring
+2026-06-19 15:14:49 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55236/2024flhxsecvostreetglide
+2026-06-19 15:14:49 [INFO] scrapers.harley_scraper:   → CVO Street Glide               | 2699900000.0 | 1977cc | touring
+2026-06-19 15:14:51 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1365/55247/2025flhxstreetglideultra
+2026-06-19 15:15:00 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/street-glide-ultra.html
+2026-06-19 15:15:10 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2026/street-glide-ultra.html
+2026-06-19 15:15:26 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2024/street-glide-ultra.html
+2026-06-19 15:15:29 [INFO] scrapers.harley_scraper:   → Street Glide Ultra             | contact | 1923cc | touring
+2026-06-19 15:15:31 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55233/fxbrbreakout
+2026-06-19 15:15:31 [INFO] scrapers.harley_scraper:   → Breakout                       | 1019900000.0 | 1923cc | cruiser
+2026-06-19 15:15:33 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55237/flfbfatboy
+2026-06-19 15:15:34 [INFO] scrapers.harley_scraper:   → Fat Boy                        | 959900000.0 | 1923cc | cruiser
+2026-06-19 15:15:36 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55238/flhcheritageclassic
+2026-06-19 15:15:36 [INFO] scrapers.harley_scraper:   → Heritage Classic               | 949900000.0 | 1923cc | cruiser
+2026-06-19 15:15:38 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55239/fxlrslowriders
+2026-06-19 15:15:39 [INFO] scrapers.harley_scraper:   → Low Rider S                    | 859900000.0 | 1923cc | cruiser
+2026-06-19 15:15:41 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55240/fxlrstlowriderst
+2026-06-19 15:15:41 [INFO] scrapers.harley_scraper:   → Low Rider ST                   | 879900000.0 | 1923cc | cruiser
+2026-06-19 15:15:43 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/55246/fxbbsstreetbob
+2026-06-19 15:15:44 [INFO] scrapers.harley_scraper:   → Street Bob                     | 749900000.0 | 1923cc | cruiser
+2026-06-19 15:15:46 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1316/182880/flfbfatboygrayghost
+2026-06-19 15:15:59 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2026/fat-boy-gray-ghost.html
+2026-06-19 15:16:15 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://www.harley-davidson.com/vn/vi/motorcycles/2024/fat-boy-gray-ghost.html
+2026-06-19 15:16:19 [INFO] scrapers.harley_scraper:   → Fat Boy Gray Ghost             | contact | 1923cc | cruiser
+2026-06-19 15:16:21 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1318/55244/ra1250spanamericast
+2026-06-19 15:16:26 [INFO] scrapers.harley_scraper:   → Pan America 1250 ST            | 729900000.0 | 1252cc | adventure
+2026-06-19 15:16:28 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/1318/55243/ra1250spanamericaspecial
+2026-06-19 15:16:33 [INFO] scrapers.harley_scraper:   → Pan America 1250 Special       | 849900000.0 | 1252cc | adventure
+2026-06-19 15:16:35 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/2/55241/rh975snightsterspecial
+2026-06-19 15:16:36 [INFO] scrapers.harley_scraper:   → Nightster Special              | 639900000.0 | 975cc | sport
+2026-06-19 15:16:38 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/2/55242/rh975nightster
+2026-06-19 15:16:38 [INFO] scrapers.harley_scraper:   → Nightster                      | 599900900.0 | 975cc | sport
+2026-06-19 15:16:40 [INFO] scrapers.base_scraper: [HARLEY_DAVIDSON] GET https://harleyvietnam.vn/vi/showroom/4/harley-davidson/3/motorcycles/2/55245/rh1250ssportsters
+2026-06-19 15:16:41 [INFO] scrapers.harley_scraper:   → Sportster S                    | 669900000.0 | 1252cc | sport
+2026-06-19 15:16:41 [INFO] scrapers.harley_scraper: [harley] Total: 19 models
+2026-06-19 15:16:41 [INFO] utils.exporter: [harley2] Dropped 19 same-day duplicate row(s)
+2026-06-19 15:16:41 [INFO] utils.exporter: [harley2] +19 new rows → 19 total → data/raw\harley2.csv

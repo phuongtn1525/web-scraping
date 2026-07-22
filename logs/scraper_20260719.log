@@ -1,0 +1,115 @@
+2026-07-19 00:00:56 [INFO] scrapers.base_scraper: [VOGE] GET https://www.mforcevn.com/category/voge
+2026-07-19 00:00:57 [INFO] scrapers.voge_scraper: [voge] Found 1 product URLs
+2026-07-19 00:00:59 [INFO] scrapers.base_scraper: [VOGE] GET https://www.mforcevn.com/product-page/voge-ds900x
+2026-07-19 00:01:03 [INFO] scrapers.base_scraper: [VOGE] GET https://www.1000ps.com/en-us/model/13062/voge-ds900x
+2026-07-19 00:01:04 [INFO] scrapers.voge_scraper:   → Voge DS900X                    | 320000000.0 | 895cc | adventure
+2026-07-19 00:01:04 [INFO] scrapers.voge_scraper: [voge] Total: 1 models
+2026-07-19 00:01:04 [INFO] utils.exporter: [voge] +1 new rows → 12 total → data/raw\voge.csv
+2026-07-19 00:01:09 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/
+2026-07-19 00:01:10 [INFO] scrapers.yamaha_scraper: [yamaha] Found 56 cards total
+2026-07-19 00:01:12 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/mt-15/
+2026-07-19 00:01:15 [INFO] scrapers.yamaha_scraper:     [spec] 149 items | mt-15
+2026-07-19 00:01:15 [INFO] scrapers.yamaha_scraper:   → MT-15                          | 69000000.0 | naked
+2026-07-19 00:01:17 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/mt-03/
+2026-07-19 00:01:19 [INFO] scrapers.yamaha_scraper:     [spec] 149 items | mt-03
+2026-07-19 00:01:19 [INFO] scrapers.yamaha_scraper:   → MT-03                          | 129000000.0 | naked
+2026-07-19 00:01:21 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/mt-10/
+2026-07-19 00:01:24 [INFO] scrapers.yamaha_scraper:     [spec] 152 items | mt-10
+2026-07-19 00:01:24 [INFO] scrapers.yamaha_scraper:   → MT-10                          | 469000000.0 | naked
+2026-07-19 00:01:26 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/mt-10-new-model/
+2026-07-19 00:01:29 [INFO] scrapers.yamaha_scraper:     [spec] 153 items | mt-10-new-model
+2026-07-19 00:01:29 [INFO] scrapers.yamaha_scraper:   → MT-10 New Model                | 499000000.0 | naked
+2026-07-19 00:01:31 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/mt-10-sp-2/
+2026-07-19 00:01:33 [INFO] scrapers.yamaha_scraper:     [spec] 145 items | mt-10-sp-2
+2026-07-19 00:01:33 [INFO] scrapers.yamaha_scraper:   → MT-10 SP                       | 569000000.0 | naked
+2026-07-19 00:01:35 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/mt-07-2026-gia-xe-yamaha-mt-07-2026-chinh-hang-moi-nhat/
+2026-07-19 00:01:39 [INFO] scrapers.yamaha_scraper:     [spec] 147 items | mt-07-2026-gia-xe-yamaha-mt-07-2026-chinh-hang-moi-nhat
+2026-07-19 00:01:39 [INFO] scrapers.yamaha_scraper:   → MT-07 2026 Bản Tiêu Chuẩn      | 239000000.0 | naked
+2026-07-19 00:01:41 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/mt-09-2026-gia-xe-yamaha-mt-09-2026-chinh-hang-moi-nhat/
+2026-07-19 00:01:45 [INFO] scrapers.yamaha_scraper:     [spec] 147 items | mt-09-2026-gia-xe-yamaha-mt-09-2026-chinh-hang-moi-nhat
+2026-07-19 00:01:45 [INFO] scrapers.yamaha_scraper:   → MT-09 2026                     | 299000000.0 | naked
+2026-07-19 00:01:47 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/mt-09-sp-2026-gia-xe-yamaha-mt-09-sp-2026-chinh-hang-moi-nhat/
+2026-07-19 00:01:49 [INFO] scrapers.yamaha_scraper:     [spec] 148 items | mt-09-sp-2026-gia-xe-yamaha-mt-09-sp-2026-chinh-hang-moi-nhat
+2026-07-19 00:01:49 [INFO] scrapers.yamaha_scraper:   → MT-09 SP 2026                  | 319000000.0 | naked
+2026-07-19 00:01:51 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/r15-v4/
+2026-07-19 00:01:55 [INFO] scrapers.yamaha_scraper:     [spec] 148 items | r15-v4
+2026-07-19 00:01:55 [INFO] scrapers.yamaha_scraper:   → R15 V4                         | 78000000.0 | sport
+2026-07-19 00:01:57 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/r15m/
+2026-07-19 00:01:59 [INFO] scrapers.yamaha_scraper:     [spec] 144 items | r15m
+2026-07-19 00:01:59 [INFO] scrapers.yamaha_scraper:   → R15M                           | 86000000.0 | sport
+2026-07-19 00:02:01 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/r15m-monster-energy/
+2026-07-19 00:02:03 [INFO] scrapers.yamaha_scraper:     [spec] 144 items | r15m-monster-energy
+2026-07-19 00:02:03 [INFO] scrapers.yamaha_scraper:   → R15M Monster Energy            | 87000000.0 | sport
+2026-07-19 00:02:05 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/r3/
+2026-07-19 00:02:09 [INFO] scrapers.yamaha_scraper:     [spec] 149 items | r3
+2026-07-19 00:02:09 [INFO] scrapers.yamaha_scraper:   → R3                             | 132000000.0 | sport
+2026-07-19 00:02:11 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/r7-model-gia-xe-yamaha-r7-chinh-hang/
+2026-07-19 00:02:13 [INFO] scrapers.yamaha_scraper:     [spec] 153 items | r7-model-gia-xe-yamaha-r7-chinh-hang
+2026-07-19 00:02:13 [INFO] scrapers.yamaha_scraper:   → R7                             | 269000000.0 | sport
+2026-07-19 00:02:15 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/yzf-r9-gia-xe-yamaha-yzf-r9-chinh-hang/
+2026-07-19 00:02:17 [INFO] scrapers.yamaha_scraper:     [spec] 152 items | yzf-r9-gia-xe-yamaha-yzf-r9-chinh-hang
+2026-07-19 00:02:17 [INFO] scrapers.yamaha_scraper:   → YZF-R9                         | 339000000.0 | sport
+2026-07-19 00:02:19 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/wr155/
+2026-07-19 00:02:24 [INFO] scrapers.yamaha_scraper:     [spec] 143 items | wr155
+2026-07-19 00:02:24 [INFO] scrapers.yamaha_scraper:   → WR155R                         | 79000000.0 | adventure
+2026-07-19 00:02:26 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/tenere-700/
+2026-07-19 00:02:28 [INFO] scrapers.yamaha_scraper:     [spec] 153 items | tenere-700
+2026-07-19 00:02:28 [INFO] scrapers.yamaha_scraper:   → Ténére 700                     | 369000000.0 | adventure
+2026-07-19 00:02:30 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/tracer-9-gt/
+2026-07-19 00:02:32 [INFO] scrapers.yamaha_scraper:     [spec] 149 items | tracer-9-gt
+2026-07-19 00:02:32 [INFO] scrapers.yamaha_scraper:   → Tracer 9 GT                    | 419000000.0 | touring
+2026-07-19 00:02:34 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/tracer-9/
+2026-07-19 00:02:43 [INFO] scrapers.yamaha_scraper:     [spec] 149 items | tracer-9
+2026-07-19 00:02:43 [INFO] scrapers.yamaha_scraper:   → Tracer 9                       | 369000000.0 | touring
+2026-07-19 00:02:45 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/tracer-9-2026-gia-xe-yamaha-tracer-9-2026-chinh-hang/
+2026-07-19 00:02:49 [INFO] scrapers.yamaha_scraper:     [spec] 152 items | tracer-9-2026-gia-xe-yamaha-tracer-9-2026-chinh-hang
+2026-07-19 00:02:49 [INFO] scrapers.yamaha_scraper:   → TRACER 9 2026                  | 319000000.0 | touring
+2026-07-19 00:02:51 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/tracer-9-gt-2026-gia-xe-yamaha-tracer-9-gt-2026-chinh-hang/
+2026-07-19 00:02:54 [INFO] scrapers.yamaha_scraper:     [spec] 152 items | tracer-9-gt-2026-gia-xe-yamaha-tracer-9-gt-2026-chinh-hang
+2026-07-19 00:02:54 [INFO] scrapers.yamaha_scraper:   → TRACER 9 GT 2026               | 359000000.0 | touring
+2026-07-19 00:02:54 [INFO] scrapers.yamaha_scraper:   [skip] TMAX
+2026-07-19 00:02:54 [INFO] scrapers.yamaha_scraper:   [skip] XMAX 300
+2026-07-19 00:02:54 [INFO] scrapers.yamaha_scraper:   [skip] NMAX Tiêu Chuẩn
+2026-07-19 00:02:54 [INFO] scrapers.yamaha_scraper:   [skip] NMAX TECH MAX
+2026-07-19 00:02:56 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/xs155r/
+2026-07-19 00:02:58 [INFO] scrapers.yamaha_scraper:     [spec] 148 items | xs155r
+2026-07-19 00:02:58 [INFO] scrapers.yamaha_scraper:   → XS155R                         | 77000000.0 | scrambler
+2026-07-19 00:03:00 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/xsr900/
+2026-07-19 00:03:05 [INFO] scrapers.yamaha_scraper:     [spec] 149 items | xsr900
+2026-07-19 00:03:05 [INFO] scrapers.yamaha_scraper:   → XSR900                         | 359000000.0 | scrambler
+2026-07-19 00:03:07 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/xsr700/
+2026-07-19 00:03:12 [INFO] scrapers.yamaha_scraper:     [spec] 149 items | xsr700
+2026-07-19 00:03:12 [INFO] scrapers.yamaha_scraper:   → XSR700                         | 245000000.0 | scrambler
+2026-07-19 00:03:14 [INFO] scrapers.base_scraper: [YAMAHA] GET https://www.revzoneyamaha-motor.com.vn/bikes/model/xs155r-2025-gia-xe-yamaha-xs155r-2025-chinh-hang-moi-nhat/
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:     [spec] 152 items | xs155r-2025-gia-xe-yamaha-xs155r-2025-chinh-hang-moi-nhat
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   → XS155R 2025                    | 78000000.0 | scrambler
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] MT-15
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] MT-03
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] MT-07 2026 Bản Tiêu Chuẩn
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] MT-09 2026
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] MT-09 SP 2026
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] MT-10
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] MT-10 New Model
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] MT-10 SP
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] R15 V4
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] R15M
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] R15M Monster Energy
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] R3
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] R7
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] YZF-R9
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] WR155R
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] Ténére 700
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] TRACER 9 2026
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] TRACER 9 GT 2026
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] Tracer 9
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] Tracer 9 GT
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [skip] NMAX Tiêu Chuẩn
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [skip] NMAX TECH MAX
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [skip] XMAX 300
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [skip] TMAX
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] XS155R
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] XS155R 2025
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] XSR700
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper:   [duplicate] XSR900
+2026-07-19 00:03:16 [INFO] scrapers.yamaha_scraper: [yamaha] Total: 24 models
+2026-07-19 00:03:16 [INFO] utils.exporter: [yamaha] +24 new rows → 310 total → data/raw\yamaha.csv

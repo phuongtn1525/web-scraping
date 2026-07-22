@@ -1,3 +1,5 @@
+from wsgiref import headers
+
 import requests
 import time
 from abc import ABC, abstractmethod
@@ -8,7 +10,6 @@ from utils.logger import get_logger
 from datetime import date
 
 logger = get_logger(__name__)
-
 
 class BaseScraper(ABC):
     brand    : str = "unknown"
@@ -21,10 +22,15 @@ class BaseScraper(ABC):
         self.session.mount("https://", HTTPAdapter(max_retries=retry))
         self.session.mount("http://",  HTTPAdapter(max_retries=retry))
 
-    def get(self, url: str) -> requests.Response:
+    def get(self, url: str, headers: dict | None = None) -> requests.Response:
         time.sleep(REQUEST_DELAY)
         logger.info(f"[{self.brand.upper()}] GET {url}")
-        resp = self.session.get(url, timeout=15)
+
+        final_headers = dict(self.session.headers)
+        if headers:
+            final_headers.update(headers)
+
+        resp = self.session.get(url, headers=final_headers, timeout=15)
         resp.encoding = "utf-8"
         resp.raise_for_status()
         return resp
