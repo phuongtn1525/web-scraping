@@ -61,6 +61,24 @@ python normalize_schema.py [path-to-master-csv]   # defaults to master_models.cs
 # foreign-market spec flags, and flag_price/flag_torque/flag_range QA columns
 ```
 
+Run the unified PDF pipeline (all active brand PDF scrapers, one consistent master):
+```bash
+python allbrands_pdf.py                     # all brands in scrapers_pdf.ALL_SCRAPERS
+python allbrands_pdf.py --only honda yamaha
+```
+Writes `data/raw/pdf/<brand>.csv` per brand plus `data/raw/pdf/master_pdf.csv` (all active
+PDF brands together, overwritten fresh every run). Unlike the single-brand `hondapdf.py`-style
+debug scripts — each of which only writes its own one brand into `master_pdf.csv` and will
+clobber it if run after another — this is the multi-brand entry point, analogous to
+`allbrands.py` for the web scrapers.
+
+Reconcile the web-crawl master with the PDF master into one canonical schema with per-field
+provenance and a 3-state official-price audit:
+```bash
+python reconcile.py [crawl_csv] [pdf_csv]   # defaults: data/master_models.csv, data/raw/pdf/master_pdf.csv
+# joins on (brand, model_key, model_year), writes data/canonical_master.csv
+```
+
 Inspect a new brand's site to find CSS selectors before writing a scraper for it:
 ```bash
 python utils/selector_finder.py
@@ -133,6 +151,34 @@ foreign (non-VN) markets, and adds QA flags (`flag_price`, `flag_torque`, `flag_
 that look suspicious and warrant manual review. This schema is a superset/reshaping of
 `SCHEMA_FIELDS` — the two are not automatically kept in sync when fields change.
 
+### Canonical reconciliation layer (crawl + PDF)
+
+`utils/canonical.py` holds the logic shared by both canonicalization paths — `extract_year`,
+`model_key`, the original 2-state `norm_price` (kept only so `normalize_schema.py`'s output
+never changes), the new 3-state `classify_price_tristate`, `foreign_market_flags`, and the
+`flag_price`/`flag_torque`/`flag_range` QA helpers.
+
+`reconcile.py` joins the web-crawl master (`data/master_models.csv`) with the PDF master
+(`data/raw/pdf/master_pdf.csv`, produced by `allbrands_pdf.py`) on `(brand, model_key,
+model_year)` and writes `data/canonical_master.csv`. **This is a different output from
+`canonical_models.csv`** — don't confuse the two:
+- `canonical_models.csv` (`normalize_schema.py`) — crawl-only, 2-state price status.
+- `data/canonical_master.csv` (`reconcile.py`) — crawl+PDF reconciled, per-field provenance
+  (`<field>_source` companion columns: `crawl`/`pdf`/`foreign_fallback`/`estimated`), 3-state
+  price status (`official_listed`/`on_request`/`undetermined`), and `price_vnd_estimate` +
+  `price_estimate_basis` — an analogy/regression estimate from same-brand `displacement_cc`
+  against models that already have an `official_listed` price, computed only for rows that
+  don't (never overwrites a real price).
+
+The join is two-pass (see `build_matches()` in `reconcile.py`): most crawl scrapers never embed
+a model year in the name at all, while PDF `model_map` entries usually do, so a strict 3-column
+join would reject almost every real match. Pass 1 matches strictly on
+`brand+model_key+model_year` where both sides have a year; pass 2 falls back to
+`brand+model_key` alone, but only when exactly one candidate remains on each side — ambiguous
+groups (e.g. the pre-existing yamaha crawl duplicates like `"MT-09"` vs `"MT-09 2026"`, flagged
+separately by `normalize_schema.py`'s near-duplicate report) are deliberately left unmatched
+rather than guessed at.
+
 ### Data layout
 
 - `data/raw/<brand>.csv` — per-brand scrape output (history-appended or overwritten depending on
@@ -140,4 +186,7 @@ that look suspicious and warrant manual review. This schema is a superset/reshap
 - `data/processed/all_motorcycles.csv` — output of `main.py`'s `merge_all_brands()`.
 - `data/master_models.csv` — output of `allbrands.py`.
 - `canonical_models.csv` (repo root) — output of `normalize_schema.py`.
+- `data/raw/pdf/master_pdf.csv` — output of `allbrands_pdf.py` (all active PDF brands).
+- `data/canonical_master.csv` — output of `reconcile.py` (unified crawl+PDF canonical schema
+  with per-field provenance, 3-state price status, and price estimation).
 - `data/raw/`, `data/processed/`, and `.env` are gitignored; `logs/*.log` currently are not.

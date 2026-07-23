@@ -1,11 +1,9 @@
-
 import re
 import sys
 import pandas as pd
 import numpy as np
-
-YEAR_RE = re.compile(r"\b(201[5-9]|202[0-7])\b")         
-FOREIGN_HINT = re.compile(r"australia|india|_au|_in\b", re.I)
+        
+from utils.canonical import FOREIGN_HINT, extract_year, model_key, norm_price
 
 CANONICAL_COLS = [
     "brand", "model_name", "model_name_raw", "model_year", "model_key",
@@ -16,34 +14,6 @@ CANONICAL_COLS = [
     "price_source_url", "image_url", "source_url", "scraped_at",
     "flag_price", "flag_torque", "flag_range",
 ]
-
-
-def extract_year(name: str):
-    """Trả về (year|None, name_đã_bỏ_năm)."""
-    m = YEAR_RE.search(str(name))
-    if not m:
-        return None, str(name).strip()
-    year = int(m.group(1))
-    cleaned = YEAR_RE.sub("", str(name))
-    cleaned = re.sub(r"\s*-\s*$", "", cleaned)      
-    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip(" -")
-    return year, cleaned
-
-
-def model_key(name: str) -> str:
-    """Khóa dedup: bỏ dấu cách/ký tự đặc biệt, lowercase."""
-    return re.sub(r"[^a-z0-9]", "", str(name).lower())
-
-
-def norm_price(row):
-    raw = row["price_vnd"]
-    num = pd.to_numeric(raw, errors="coerce")
-    existing = str(row.get("price_status", "")).lower()
-    if pd.notna(num):
-        return num, "official_listed"
-    if str(raw).strip().lower() in ("contact", "lien he", "liên hệ") or existing == "not_listed":
-        return np.nan, "on_request"
-    return np.nan, np.nan          
 
 
 def main(path):
