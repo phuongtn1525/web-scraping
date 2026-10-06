@@ -1,0 +1,21 @@
+﻿file,model_name,field,row_scraped_at,old_value,new_value,donor_scraped_at,basis
+data/raw/bmw.csv,F 900 XR,cylinders,2026-08-28,,2.0,2026-07-23,"same model+url, earlier crawl"
+data/raw/bmw.csv,F 900 XR,weight_kg,2026-08-28,,211.0,,user-verified on BMW VN page 2026-10-06
+data/raw/bmw.csv,F 900 XR,tank_liter,2026-08-28,,15.5,,user-verified on BMW VN page 2026-10-06
+data/raw/cfmoto.csv,CFMOTO 450SR,seat_height_mm,2026-10-06,,785.0,2026-07-21,"same model+url, earlier crawl"
+data/raw/kawasaki.csv,Z900RS SE,weight_kg,2026-10-06,,216.0,2026-07-21,"same model+url, earlier crawl"
+data/raw/royalenfield.csv,Classic 350,displacement_cc,2026-10-06,,349.0,2026-07-20,"web-linked RE spec PDF (user-approved: web PDF ok, local PDF not)"
+data/raw/royalenfield.csv,Classic 350,cylinders,2026-10-06,,1.0,2026-07-20,"web-linked RE spec PDF (user-approved: web PDF ok, local PDF not)"
+data/raw/royalenfield.csv,Classic 350,horsepower_hp,2026-10-06,,20.2,2026-07-20,"web-linked RE spec PDF (user-approved: web PDF ok, local PDF not)"
+data/raw/royalenfield.csv,Classic 350,torque_nm,2026-10-06,,27.0,2026-07-20,"web-linked RE spec PDF (user-approved: web PDF ok, local PDF not)"
+data/raw/royalenfield.csv,Classic 350,weight_kg,2026-10-06,,195.0,2026-07-20,"web-linked RE spec PDF (user-approved: web PDF ok, local PDF not)"
+data/raw/royalenfield.csv,Classic 350,seat_height_mm,2026-10-06,,805.0,2026-07-20,"web-linked RE spec PDF (user-approved: web PDF ok, local PDF not)"
+data/raw/royalenfield.csv,Classic 350,tank_liter,2026-10-06,,13.0,2026-07-20,"web-linked RE spec PDF (user-approved: web PDF ok, local PDF not)"
+data/raw/bmw.csv,R 1300 GS,tank_liter,2026-10-06,,19.0,2026-09-08,"same model name, earlier crawl (donor url https://www.bmw-motorcycles.vn/vi/models/adventure/r1300gs.html)"
+data/raw/ducati.csv,Multistrada V2 S,price_vnd,2026-10-06,,559000000.0,,Ducati VN official Facebook post (was 'contact'); promo=official per user
+data/raw/ducati.csv,Diavel V4,price_vnd,2026-10-06,,939000000.0,,Ducati VN official Facebook post (was 'contact'); promo=official per user
+data/raw/ducati.csv,Panigale V2 S,model_name,,,Panigale V2 S,,renamed from 'Panigale New V2' on 21 rows (user)
+data/raw/ducati.csv,Panigale V2 S,price_vnd,2026-10-06,,599000000,,Ducati VN official FB as 'Panigale V2 S' (was 'contact'); promo=official per user
+data/raw/ducati.csv,Hypermotard 950 SP,price_vnd,2026-10-06,,619000000,,Ducati VN official FB as 'Hypermotard V2 SP' (was 'contact'); promo=official per user
+data/raw/bmw.csv,F 450 GS,cylinders,2026-10-06,,2.0,,user-verified (inline twin)
+data/raw/bmw.csv,R 12 G/S,cylinders,2026-10-06,,2.0,,user-verified (boxer twin)

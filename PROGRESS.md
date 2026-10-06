@@ -30,3 +30,29 @@ weight_kg, seat_height_mm, tank_liter, source_url, scraped_at
 - Added `reconcile.py` — joins crawl + PDF masters into `data/canonical_master.csv` with
   per-field provenance, 3-state price status (`official_listed`/`on_request`/`undetermined`),
   and displacement-based price estimation for unpriced rows.
+## Roadmap — PDF cut-over to crawl-only (2026-10-06)
+
+### Pre-task-0 data clean-up (data/raw only)
+- Filled 21 null/contact cells in latest snapshot rows of `data/raw/*.csv`; every change is in
+  `reports/raw_fills_20261006.csv`. Originals backed up to `data/raw_backup_20261006/`.
+- Added `model_year` column to every raw CSV (year from name; `<name>` without year whose
+  `<name> 2026` exists → 2023).
+- User rules: Royal Enfield spec PDFs linked from the RE website count as crawl (only local PDF
+  files are excluded); Ducati promo price on the official Ducati VN page/FB = official price;
+  BMW rows with the same model name share data across URL changes; Ducati "Panigale New V2"
+  renamed to "Panigale V2 S" in raw.
+- Scrapers don't produce these yet → next `allbrands.py` run will reintroduce the nulls / old
+  name until task 2–3 move the rules into code.
+
+### Task 0 — snapshot baseline ✅ (2026-10-06)
+- `data/archive/canonical_master_pre_pdfcut_20261006.csv` (194 rows),
+  `data/archive/master_models_pre_pdfcut_20261006.csv` (181 rows). git tag `pre-pdf-cut`.
+- `master_pdf.csv` deliberately NOT archived: user decision to drop all local-PDF data. (It
+  lives at `data/raw-pdf/pdf/master_pdf.csv`, not `data/raw/pdf/` as the code expects.)
+- `scripts/source_coverage.py` → `reports/coverage_before.csv` (brand × field).
+- Baseline: 194 rows, 184 ≥200cc; torque_nm non-null 184, from crawl 171, crawl + VN-market 168.
+  13 rows fully from PDF (ducati 7, yamaha 5, royal_enfield 1); 28 rows price `estimated`
+  (ducati 19, yamaha 5, harley 2, bmw 1, royal_enfield 1); 3 royal_enfield rows are crawl but
+  foreign-market spec (Classic 350 AU, Super Meteor 650 AU, New Himalayan 450 IN).
+- Known gaps the coverage file cannot see: kawasaki `FALLBACK_STATIC_SPECS` (W175 tank) is
+  labelled `crawl`; canonical has 11 duplicate (brand, model_key).

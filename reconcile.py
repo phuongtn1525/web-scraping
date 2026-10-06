@@ -346,5 +346,7 @@ def main(crawl_path=CRAWL_MASTER, pdf_path=PDF_MASTER):
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     args = sys.argv[1:]
     main(*(args if args else ()))

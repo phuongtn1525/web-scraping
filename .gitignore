@@ -5,3 +5,5 @@ data/processed/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+data/raw_backup_*/
+.claude/worktrees/

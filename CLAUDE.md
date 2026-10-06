@@ -7,11 +7,52 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 A scraper for the Vietnamese motorcycle market ("MotoVN"). Per-brand scrapers pull model
 listings + specs + prices from manufacturer/dealer sites (Honda, Yamaha, Kawasaki, Ducati,
 Harley, BMW, etc.), normalize them into a common row schema, and merge everything into a
-master CSV for downstream analysis (see `notebooks/explore.ipynb`).
+master CSV for downstream analysis (see `notebooks/explore.ipynb`), then upload to Supabase.
+
+**Current direction (Oct 2026): crawl-only canonical dataset.** PDFs are being cut out of the
+canonical data to protect data integrity. Every value in the canonical dataset must come from a
+web crawl of a Vietnamese-market page. The PDF pipeline is kept in **quarantine**: it may still
+run, but its output is used only to cross-check crawl values and is never joined or merged into
+the canonical dataset. See "Roadmap" at the bottom for the migration plan.
 
 `PROGRESS.md` tracks which brands are done/in-progress/not-started and any brand-specific
 gotchas discovered so far (e.g. JS-rendered prices requiring Selenium/Playwright) — check and
-update it when you finish work on a brand's scraper.
+update it when you finish work on a brand's scraper or a roadmap task.
+
+## Data integrity rules (non-negotiable)
+
+These override convenience. If code violates one, flag it before changing anything else.
+
+- **Null over fabrication.** Never estimate, impute, or infer a value. Missing is better than
+  wrong, especially for price. No regression/analogy price estimates in the canonical data.
+- **VN-market crawl only.** Canonical values come from Vietnamese-market web pages only. No
+  PDF values, no foreign-site fallbacks (e.g. Kawasaki US site), no hardcoded static specs.
+- **Pricing standard:** `price_vnd` = giá niêm yết, đã VAT, chưa phí lăn bánh, trước khuyến mãi.
+- `on_request` is a valid official price status, not missing data.
+- Kawasaki: `kawasaki-motors.vn` for specs only; **MaxMoto** for price (the OEM site mixes in
+  promotional prices).
+- Odd prices (not rounded to thousands) are kept and flagged `price_is_odd`, never nulled.
+- `weight_type` and `weight_kg` always come from the same source page; wet weight overwrites dry
+  weight when both are present on that page.
+- `needs_review` means "auto-flagged, a human should check" — it does NOT exclude the row from
+  analysis.
+- Analysis scope is ≥200cc via `is_big_displacement`; small-displacement bikes stay in the DB
+  but are excluded from `v_models_analysis`.
+- Segment taxonomy: `segment_detail` (11 values, kept for RAG) + `segment_main` (5 groups, for
+  statistics).
+
+## Scraper patterns
+
+- Vietnamese numbers: `.` = thousands separator, `,` = decimal separator (`utils/parser.py`
+  `extract_numbers()`).
+- Honda publishes power in kW → convert to HP (×1.341), only when the value is ≤200.
+- Iterate over model **containers** and read price/specs inside each container. Never pair
+  prices to models by list index — it causes cross-model price misalignment.
+- Emit a warning when two models of clearly different displacement in the same brand share an
+  identical price.
+- Per-brand workflow: inspect HTML → implement/adjust scraper → run test → upload CSV for
+  review → fix → re-check → next brand. Don't finalize a selector fix without the actual HTML
+  fragment.
 
 ## Setup
 
@@ -24,7 +65,7 @@ pip install -r requirements.txt
 `requirements.txt` was generated from a partial `pip freeze` and is missing packages the code
 actually imports — notably `python-dotenv` (used by `config/settings.py`) and `playwright`
 (used by `scrapers/harley_scraper.py` as a fallback for JS-rendered content). Install those
-manually if setting up a fresh environment:
+manually if setting up a fresh environment (Roadmap task 4 fixes this):
 
 ```bash
 pip install python-dotenv playwright
@@ -35,16 +76,17 @@ Optional overrides go in `config/.env` (gitignored): `USER_AGENT`, `REQUEST_DELA
 
 ## Commands
 
-Run everything (all registered scrapers, overwrite-style):
-```bash
-python main.py
-```
-
-Run the alternate full pipeline (append-history style, subset of brands, supports filtering):
+Full crawl pipeline (append-history, the one to use for the canonical dataset):
 ```bash
 python allbrands.py                       # all brands in allbrands.py's SCRAPERS dict
 python allbrands.py --only honda yamaha    # just these brands
 python allbrands.py --skip harley          # everything except these
+```
+
+Legacy overwrite-style pipeline (do not use for canonical data; scheduled for removal in
+Roadmap task 4):
+```bash
+python main.py
 ```
 
 Run/debug a single brand (ad-hoc, prints results to stdout):
@@ -61,23 +103,21 @@ python normalize_schema.py [path-to-master-csv]   # defaults to master_models.cs
 # foreign-market spec flags, and flag_price/flag_torque/flag_range QA columns
 ```
 
-Run the unified PDF pipeline (all active brand PDF scrapers, one consistent master):
+**Quarantined — PDF pipeline (cross-check only, never feeds canonical data):**
 ```bash
 python allbrands_pdf.py                     # all brands in scrapers_pdf.ALL_SCRAPERS
 python allbrands_pdf.py --only honda yamaha
 ```
-Writes `data/raw/pdf/<brand>.csv` per brand plus `data/raw/pdf/master_pdf.csv` (all active
-PDF brands together, overwritten fresh every run). Unlike the single-brand `hondapdf.py`-style
-debug scripts — each of which only writes its own one brand into `master_pdf.csv` and will
-clobber it if run after another — this is the multi-brand entry point, analogous to
-`allbrands.py` for the web scrapers.
+Writes `data/raw/pdf/<brand>.csv` per brand plus `data/raw/pdf/master_pdf.csv`. Single-brand
+debug scripts like `hondapdf.py` each write only their own brand into `master_pdf.csv` and will
+clobber it if run after another.
 
-Reconcile the web-crawl master with the PDF master into one canonical schema with per-field
-provenance and a 3-state official-price audit:
+**Being replaced — crawl+PDF reconcile** (Roadmap tasks 2–3):
 ```bash
 python reconcile.py [crawl_csv] [pdf_csv]   # defaults: data/master_models.csv, data/raw/pdf/master_pdf.csv
-# joins on (brand, model_key, model_year), writes data/canonical_master.csv
 ```
+Do not extend `reconcile.py`. Its PDF merge and `price_vnd_estimate` logic violate the integrity
+rules above.
 
 Inspect a new brand's site to find CSS selectors before writing a scraper for it:
 ```bash
@@ -86,7 +126,7 @@ python utils/selector_finder.py
 # prints candidate elements/classes, optionally dumps raw HTML to logs/<brand>_raw.html
 ```
 
-There is no test suite or linter configured in this repo.
+There is no test suite or linter configured in this repo (Roadmap task 5 adds a QA gate).
 
 ## Architecture
 
@@ -100,9 +140,9 @@ There is no test suite or linter configured in this repo.
   same-day rows, so history across days is preserved rather than overwritten), takes the
   `latest_snapshot()` of each, and concatenates into `data/master_models.csv`.
 
-When adding a new brand scraper, register it in **both** `scrapers/__init__.py`
-(`ALL_SCRAPERS`) and `allbrands.py`'s `SCRAPERS` dict if it should run in the full pipelines —
-these lists are maintained by hand and can drift.
+Until Roadmap task 4 is done: when adding a new brand scraper, register it in **both**
+`scrapers/__init__.py` (`ALL_SCRAPERS`) and `allbrands.py`'s `SCRAPERS` dict — these lists are
+maintained by hand and can drift.
 
 ### Scraper layer
 
@@ -116,11 +156,12 @@ these lists are maintained by hand and can drift.
 - `scrapers/<brand>_scraper.py` — one class per brand. Each typically defines `SPEC_KEYWORDS`
   (Vietnamese label → schema field mapping) and `CATEGORY_KEYWORDS` (URL/name substrings →
   category), then implements `scrape()` to list models and `_scrape_specs()`/similar to pull
-  per-model detail-page data. Selectors are brand-specific and brittle since each site has a
-  different markup structure — expect to update them when a manufacturer redesigns their site.
-- Sites that render price/specs via JS need special handling — see `harley_scraper.py`
-  (Playwright fallback) and `kawasaki_scraper.py` (`FALLBACK_SPEC_URLS`/`FALLBACK_STATIC_SPECS`,
-  which pull missing specs from Kawasaki's US site and convert units, e.g. gallons → liters).
+  per-model detail-page data. Selectors are brand-specific and brittle — expect to update them
+  when a manufacturer redesigns their site.
+- JS-rendered sites: `harley_scraper.py` uses a Playwright fallback (allowed — still a VN page).
+- `kawasaki_scraper.py` has `FALLBACK_SPEC_URLS`/`FALLBACK_STATIC_SPECS` that pull missing specs
+  from Kawasaki's **US** site and convert units. This violates the VN-crawl-only rule and is
+  removed in Roadmap task 2.
 - `scrapers/hyosung_scraper.py` is a stub (`scrape()` returns `[]`) and is commented out of
   `ALL_SCRAPERS` — `BRAND_URLS` has no `"hyosung"` entry, so instantiating it will `KeyError`.
 
@@ -134,59 +175,75 @@ these lists are maintained by hand and can drift.
 ### Utils
 
 - `utils/parser.py` — BeautifulSoup helpers: `safe_text`/`safe_attr`, `parse_spec_table` (handles
-  table/dl/label-class spec layouts), and `extract_numbers()` which handles Vietnamese numeric
-  formatting (`.` as thousands separator, `,` as decimal).
-- `utils/exporter.py` — `save_to_csv()` (overwrite, used by `main.py` and single-brand debug
-  scripts), `append_history()` (append + drop same-day duplicates on
-  `brand`+`model_name`+`scraped_at`, used by `allbrands.py`), `latest_snapshot()` (most recent
-  row per brand+model from a history CSV), `merge_all_brands()` (concat all `data/raw/*.csv`).
+  table/dl/label-class spec layouts), and `extract_numbers()` (Vietnamese number format).
+- `utils/exporter.py` — `save_to_csv()` (overwrite), `append_history()` (append + drop same-day
+  duplicates on `brand`+`model_name`+`scraped_at`), `latest_snapshot()` (most recent row per
+  brand+model from a history CSV), `merge_all_brands()` (concat all `data/raw/*.csv`).
 - `utils/logger.py` — `get_logger(name)` writes to both console and `logs/scraper_<YYYYMMDD>.log`.
+- `utils/canonical.py` — shared canonicalization helpers: `extract_year`, `model_key`, 2-state
+  `norm_price` (kept only so `normalize_schema.py` output never changes), 3-state
+  `classify_price_tristate`, `foreign_market_flags`, and `flag_price`/`flag_torque`/`flag_range`.
 
 ### Post-processing schema
 
-`normalize_schema.py` reads a merged CSV and produces `canonical_models.csv` with a richer
-schema (`CANONICAL_COLS` in that file) — splits model year out of the name, normalizes price
-into `price_vnd`/`price_status` (`official_listed` vs `on_request`), flags specs sourced from
-foreign (non-VN) markets, and adds QA flags (`flag_price`, `flag_torque`, `flag_range`) for rows
-that look suspicious and warrant manual review. This schema is a superset/reshaping of
-`SCHEMA_FIELDS` — the two are not automatically kept in sync when fields change.
+`normalize_schema.py` reads a merged CSV and produces `canonical_models.csv` (`CANONICAL_COLS`)
+— splits model year out of the name, normalizes price into `price_vnd`/`price_status`
+(`official_listed` vs `on_request`), flags foreign-market specs, and adds QA flags. This schema
+is a superset/reshaping of `SCHEMA_FIELDS` — the two are not automatically kept in sync.
 
-### Canonical reconciliation layer (crawl + PDF)
+### Canonical layer — current vs target
 
-`utils/canonical.py` holds the logic shared by both canonicalization paths — `extract_year`,
-`model_key`, the original 2-state `norm_price` (kept only so `normalize_schema.py`'s output
-never changes), the new 3-state `classify_price_tristate`, `foreign_market_flags`, and the
-`flag_price`/`flag_torque`/`flag_range` QA helpers.
+Current (`reconcile.py`, being replaced): joins crawl master with PDF master on
+`(brand, model_key, model_year)` with a two-pass match (strict with year, then
+`brand+model_key` only when exactly one candidate on each side; ambiguous groups like yamaha
+`"MT-09"` vs `"MT-09 2026"` are left unmatched). Writes `data/canonical_master.csv` with
+`<field>_source` columns (`crawl`/`pdf`/`foreign_fallback`/`estimated`), 3-state price status,
+and `price_vnd_estimate` + `price_estimate_basis`.
 
-`reconcile.py` joins the web-crawl master (`data/master_models.csv`) with the PDF master
-(`data/raw/pdf/master_pdf.csv`, produced by `allbrands_pdf.py`) on `(brand, model_key,
-model_year)` and writes `data/canonical_master.csv`. **This is a different output from
-`canonical_models.csv`** — don't confuse the two:
-- `canonical_models.csv` (`normalize_schema.py`) — crawl-only, 2-state price status.
-- `data/canonical_master.csv` (`reconcile.py`) — crawl+PDF reconciled, per-field provenance
-  (`<field>_source` companion columns: `crawl`/`pdf`/`foreign_fallback`/`estimated`), 3-state
-  price status (`official_listed`/`on_request`/`undetermined`), and `price_vnd_estimate` +
-  `price_estimate_basis` — an analogy/regression estimate from same-brand `displacement_cc`
-  against models that already have an `official_listed` price, computed only for rows that
-  don't (never overwrites a real price).
-
-The join is two-pass (see `build_matches()` in `reconcile.py`): most crawl scrapers never embed
-a model year in the name at all, while PDF `model_map` entries usually do, so a strict 3-column
-join would reject almost every real match. Pass 1 matches strictly on
-`brand+model_key+model_year` where both sides have a year; pass 2 falls back to
-`brand+model_key` alone, but only when exactly one candidate remains on each side — ambiguous
-groups (e.g. the pre-existing yamaha crawl duplicates like `"MT-09"` vs `"MT-09 2026"`, flagged
-separately by `normalize_schema.py`'s near-duplicate report) are deliberately left unmatched
-rather than guessed at.
+Target (after Roadmap task 3, `build_canonical.py`): crawl-only. `<field>_source` holds the
+source **page type** (e.g. `oem_vn`, `dealer_vn`) plus `<field>_url`, never `pdf`,
+`foreign_fallback`, or `estimated`. 3-state price status stays. No estimate columns. The
+two-pass matching logic moves to `crosscheck_pdf.py`, where it only produces a diff report.
 
 ### Data layout
 
-- `data/raw/<brand>.csv` — per-brand scrape output (history-appended or overwritten depending on
-  which pipeline produced it).
-- `data/processed/all_motorcycles.csv` — output of `main.py`'s `merge_all_brands()`.
+- `data/raw/<brand>.csv` — per-brand scrape output.
+- `data/processed/all_motorcycles.csv` — output of `main.py` (legacy).
 - `data/master_models.csv` — output of `allbrands.py`.
 - `canonical_models.csv` (repo root) — output of `normalize_schema.py`.
-- `data/raw/pdf/master_pdf.csv` — output of `allbrands_pdf.py` (all active PDF brands).
-- `data/canonical_master.csv` — output of `reconcile.py` (unified crawl+PDF canonical schema
-  with per-field provenance, 3-state price status, and price estimation).
+- `data/raw/pdf/master_pdf.csv` — output of `allbrands_pdf.py` (quarantined, cross-check only).
+- `data/canonical_master.csv` — canonical dataset (currently from `reconcile.py`; from
+  `build_canonical.py` after Roadmap task 3).
+- `data/archive/` — frozen pre-migration snapshots (Roadmap task 0). Never modify.
+- `reports/` — coverage, cross-check, and QA reports produced by the roadmap scripts.
 - `data/raw/`, `data/processed/`, and `.env` are gitignored; `logs/*.log` currently are not.
+
+## Roadmap — PDF cut-over to crawl-only (Oct 2026)
+
+Do tasks in order; each depends on the previous one's output. Mark progress in `PROGRESS.md`.
+Stop and report back after each task with the numbers it produced — do not chain tasks
+without review.
+
+### 0. snapshot baseline before pdf cut
+Tạo `data/archive/` và copy nguyên `data/canonical_master.csv`, `data/master_models.csv`, `data/raw/pdf/master_pdf.csv` sang `data/archive/` với hậu tố `_pre_pdfcut_20261006`; commit git và tag `pre-pdf-cut`. Viết `scripts/source_coverage.py` đọc file archive, tính theo từng brand và từng field (`price_vnd`, `displacement_cc`, `cylinders`, `horsepower_hp`, `torque_nm`, `weight_kg`, `weight_type`, `seat_height_mm`, `tank_liter`): tổng số dòng, % non-null, % theo từng giá trị `<field>_source` (`crawl`/`pdf`/`foreign_fallback`/`estimated`), xuất `reports/coverage_before.csv`; in riêng số dòng ≥200cc và số dòng có `torque_nm` non-null từ crawl vì đây là predictor chính (r=0.83). Không sửa logic nào ở task này.
+
+### 1. measure crawl gap per brand
+Từ `reports/coverage_before.csv`, lập `reports/crawl_gap.csv`: mỗi dòng là (brand, field) có giá trị đến từ `pdf`/`foreign_fallback`/`estimated`, kèm số model bị ảnh hưởng và cột `vn_page_has_field` (yes/no/unknown). Với từng brand có gap, mở trang VN chi tiết của 2 model mẫu bằng `utils/selector_finder.py`, dump HTML vào `logs/<brand>_raw.html` và ghi kết luận vào cột đó. Brand nào trang VN thật sự không công bố field thì chấp nhận null; brand nào có nhưng scraper bỏ sót thì đưa vào task 2.
+
+### 2. purge non-crawl values from scrapers
+Xóa `FALLBACK_SPEC_URLS` và `FALLBACK_STATIC_SPECS` khỏi `kawasaki_scraper.py`; kiểm tra Kawasaki lấy giá từ MaxMoto, spec từ kawasaki-motors.vn. Grep toàn repo tìm mọi hardcoded spec, URL nước ngoài, hoặc giá trị gán cứng trong scraper và xóa. Với các brand `vn_page_has_field = yes` ở `reports/crawl_gap.csv`, bổ sung `SPEC_KEYWORDS`/selector theo workflow từng brand (inspect HTML → sửa → chạy `python <brand>.py` → gửi CSV review). Đảm bảo duyệt theo container, có warning giá trùng khác phân khối, Honda kW→HP ×1.341 khi ≤200. Chạy lại `python allbrands.py` để ra `data/master_models.csv` mới.
+
+### 3. build crawl-only canonical and quarantine pdf
+Viết `build_canonical.py` thay `reconcile.py`: chỉ đọc `data/master_models.csv`, giữ 3-state price (`official_listed`/`on_request`/`undetermined`), cờ `price_is_odd`, `needs_review`, `is_big_displacement`, `segment_detail`/`segment_main`, cặp `weight_type`/`weight_kg` cùng nguồn; `<field>_source` chỉ nhận loại trang VN (`oem_vn`/`dealer_vn`) kèm `<field>_url`; bỏ hẳn `price_vnd_estimate`, `price_estimate_basis` và mọi giá trị `pdf`/`foreign_fallback`/`estimated`. Ghi đè `data/canonical_master.csv`. Viết `crosscheck_pdf.py` dùng lại logic two-pass match để so `data/canonical_master.csv` với `data/raw/pdf/master_pdf.csv`, chỉ xuất `reports/pdf_crosscheck.csv` (brand, model, field, crawl_value, pdf_value, abs_diff, pct_diff), sai lệch >10% thì gắn `suspect`; script này tuyệt đối không ghi vào file canonical. Chuyển `reconcile.py` vào `legacy/`.
+
+### 4. consolidate pipeline entry points
+Tạo một registry duy nhất trong `scrapers/__init__.py` (gồm cả `cfmoto`, `kove`), để `allbrands.py` import từ đó thay cho dict riêng; chuyển `main.py` và `data/processed/` sang `legacy/`. Bổ sung `python-dotenv`, `playwright` vào `requirements.txt` và pin version theo `.venv` hiện tại. Thêm `logs/*.log` vào `.gitignore`.
+
+### 5. add qa gate before export
+Viết `validate.py` đọc `data/canonical_master.csv` và fail (exit code ≠ 0) nếu: có `<field>_source` ngoài tập cho phép; có cột `price_vnd_estimate`; `weight_kg` non-null mà `weight_type` null hoặc khác nguồn; dòng ≥200cc thiếu `displacement_cc`; trùng (brand, model_key). Chỉ cảnh báo (không fail) cho: giá trùng khác phân khối trong cùng brand, `price_is_odd`, `suspect` từ `reports/pdf_crosscheck.csv`. Xuất `reports/qa_report.csv`. Từ đây pipeline chuẩn là `allbrands.py` → `build_canonical.py` → `validate.py` → `crosscheck_pdf.py`.
+
+### 6. compare coverage and document lineage
+Chạy lại `scripts/source_coverage.py` trên dữ liệu mới, xuất `reports/coverage_after.csv` và `reports/coverage_diff.csv` (before/after theo brand × field), in riêng số dòng ≥200cc có `torque_nm` để biết n còn lại cho price–torque correlation và K-Means. Viết `docs/data_lineage.md` (tiếng Anh, dùng cho báo cáo): lý do cắt PDF, nguồn được phép, vai trò quarantine của PDF, bảng coverage before/after, lý do time series chỉ có Jun–Jul 2026.
+
+### 7. export to supabase
+Chỉ làm sau khi `validate.py` pass. Viết `export_supabase.py` đẩy `data/canonical_master.csv` lên Supabase theo schema khớp ERD (bảng models, prices theo snapshot, source/lineage), tạo lại view `v_models_analysis` lọc `is_big_displacement`. Không upload bảng PDF. Sau khi upload, xác nhận số dòng trên Supabase khớp với CSV.

@@ -20,6 +20,7 @@ from scrapers.voge_scraper import VOGEScraper
 from scrapers.qjmotor_scraper import QJMotorScraper
 from scrapers.triumph_scraper import TriumphScraper
 from scrapers.royalenfield_scraper import RoyalEnfieldScraper
+from scrapers.cfmoto_scraper import CFMotoScraper
 
 SCRAPERS = {
     "yamaha":   YamahaScraper,
@@ -36,6 +37,7 @@ SCRAPERS = {
     "qjmotor":      QJMotorScraper,
     "triumph":      TriumphScraper,
     "royal_enfield":RoyalEnfieldScraper,
+    "cfmoto":       CFMotoScraper,
 }
 
 MASTER_CSV = "data/master_models.csv"
