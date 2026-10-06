@@ -56,3 +56,17 @@ weight_kg, seat_height_mm, tank_liter, source_url, scraped_at
   foreign-market spec (Classic 350 AU, Super Meteor 650 AU, New Himalayan 450 IN).
 - Known gaps the coverage file cannot see: kawasaki `FALLBACK_STATIC_SPECS` (W175 tank) is
   labelled `crawl`; canonical has 11 duplicate (brand, model_key).
+
+### Task 1 — crawl gap per brand ✅ (2026-10-06)
+- `reports/crawl_gap.csv` (15 rows). Evidence HTML in `logs/<brand>_<model>_raw.html`
+  (fetched by `scripts/fetch_samples.py`; not committed).
+- Local-PDF rows (13: ducati 7, yamaha 5, RE 1) are all duplicates/old variants of models already
+  crawled → just drop, no scraper work.
+- Estimated prices (15 on crawl rows) are on_request on the VN page → drop estimates, keep
+  on_request. Exception: BMW R 12 nineT shows a pre-order price (689 tr) the scraper misses.
+- Scraper gaps for task 2 (`vn_page_has_field = yes`): BMW cylinders written as words
+  ("hai xi-lanh", "2 xy-lanh"); BMW weight takes dry instead of wet (F 450 GS, R 12 G/S —
+  check all BMW); Kawasaki Z900RS SE weight label "Trọng lượng*"; RE Classic 350 spec-PDF link
+  is set by JS; BMW R 12 nineT pre-order price. Unknown: CFMOTO 450SR seat (Wix, JS-rendered).
+- Accepted nulls/carry-overs: BMW R 1300 GS 2026 page has no tank row; F 900 XR delisted (404).
+- Labelling only: Kawasaki W175 static tank, RE foreign-market specs.
