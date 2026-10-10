@@ -39,12 +39,18 @@ These override convenience. If code violates one, flag it before changing anythi
 - Ducati: the "giá ưu đãi" published by Ducati Vietnam (site or official Facebook) is the
   official price for this brand.
 - **Pricing standard:** `price_vnd` = giá niêm yết, đã VAT, chưa phí lăn bánh, trước khuyến mãi.
+  A published pre-order / launch price ("giá nhận đặt sớm từ …", e.g. BMW R 12 nineT) counts as
+  the official price.
 - `on_request` is a valid official price status, not missing data.
-- Kawasaki: `kawasaki-motors.vn` for specs only; **MaxMoto** for price (the OEM site mixes in
-  promotional prices).
+- Kawasaki: `kawasaki-motors.vn` for specs **and** price (decided 2026-10-10: MaxMoto lists only
+  ~12 Kawasaki models and its regular prices matched the OEM ones). MaxMoto is a cross-check
+  only — the scraper warns on mismatch and never overwrites the OEM price.
 - Odd prices (not rounded to thousands) are kept and flagged `price_is_odd`, never nulled.
 - `weight_type` and `weight_kg` always come from the same source page; wet weight overwrites dry
-  weight when both are present on that page.
+  weight when both are present on that page. When the page gives a plain weight with no wet/dry
+  label, `weight_type` = `unspecified`.
+- Third-party spec sites (e.g. 1000ps.com) are not allowed, even as fallback — use the brand's
+  own foreign official page (`oem_foreign`) or leave null.
 - `needs_review` means "auto-flagged, a human should check" — it does NOT exclude the row from
   analysis.
 - Analysis scope is ≥200cc via `is_big_displacement`; small-displacement bikes stay in the DB

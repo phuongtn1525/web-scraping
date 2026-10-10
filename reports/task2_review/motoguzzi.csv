@@ -1,0 +1,6 @@
+﻿brand,model_name,category,price_vnd,availability,displacement_cc,cylinders,horsepower_hp,torque_nm,weight_kg,weight_type,seat_height_mm,tank_liter,source_url,scraped_at,colors,spec_source_type,spec_source_url
+moto_guzzi,Moto Guzzi V9 Bobber,cruiser,415000000.0,available,850,2,65,73,210,,808,15,https://motoplexsaigon.com/product/moto-guzzi-v9-bober/,2026-10-06,Black; Green,html,https://motoplexsaigon.com/product/moto-guzzi-v9-bober/
+moto_guzzi,Moto Guzzi V100,sport_touring,535000000.0,available,1100,2,115,105,233,,815,17,https://motoplexsaigon.com/product/moto-guzzi-v100/,2026-10-06,Green; Grey,html,https://motoplexsaigon.com/product/moto-guzzi-v100/
+moto_guzzi,Moto Guzzi V85 TT,adventure,465000000.0,available,850,2,80,80,229,,830,23,https://motoplexsaigon.com/product/moto-guzzi-v85-tt/,2026-10-06,Black,html,https://motoplexsaigon.com/product/moto-guzzi-v85-tt/
+moto_guzzi,Moto Guzzi V7 Stone,classic,385000000.0,available,850,2,65,73,223,,780,21,https://motoplexsaigon.com/product/moto-guzzi-v7-stone/,2026-10-06,Black; Orange; Silver; Yellow,html,https://motoplexsaigon.com/product/moto-guzzi-v7-stone/
+moto_guzzi,Moto Guzzi V7 Special,classic,405000000.0,available,850,2,65,73,223,,780,21,https://motoplexsaigon.com/product/moto-guzzi-v7-special/,2026-10-06,Blue; Black; Red; Grey,html,https://motoplexsaigon.com/product/moto-guzzi-v7-special/

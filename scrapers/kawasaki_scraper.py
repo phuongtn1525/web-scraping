@@ -82,8 +82,51 @@ class KawasakiScraper(BaseScraper):
             )
             data.append(record)
 
+        self._crosscheck_maxmoto(data)
         logger.info(f"[kawasaki] Total: {len(data)} models")
         return data
+
+    # Price comes from kawasaki-motors.vn (covers every model). MaxMoto (dealer) lists only a
+    # subset, so it is a cross-check only: warn when its regular price differs, never overwrite.
+    MAXMOTO_URL = "https://maxmoto.vn/product-category/kawasaki/"
+
+    @staticmethod
+    def _price_key(name: str) -> str:
+        name = re.sub(r"\bkawasaki\b|\b20\d\d\b", "", name.lower())
+        return re.sub(r"[^a-z0-9]", "", name)
+
+    def _crosscheck_maxmoto(self, data: list[dict]) -> None:
+        dealer, url = {}, self.MAXMOTO_URL
+        try:
+            while url:
+                soup = make_soup(self.get(url).text)
+                for card in soup.select("div.product-item-wrap"):
+                    name_el = card.select_one(".product-info h3")
+                    # Regular price: the struck-through one when on sale, else the only one.
+                    price_el = card.select_one(".price del bdi") or card.select_one(".price bdi")
+                    if not (name_el and price_el):
+                        continue
+                    # "151.000.000 ₫" — integer VND, so keep digits only
+                    digits = re.sub(r"\D", "", price_el.get_text())
+                    if digits:
+                        dealer[self._price_key(name_el.get_text())] = float(digits)
+                nxt = soup.select_one("a.next.page-numbers")
+                url = nxt.get("href") if nxt else None
+        except Exception as e:
+            logger.warning(f"[kawasaki] MaxMoto cross-check skipped: {e}")
+            return
+
+        matched = 0
+        for r in data:
+            mm = dealer.get(self._price_key(r["model_name"]))
+            if mm is None or not isinstance(r.get("price_vnd"), (int, float)):
+                continue
+            matched += 1
+            if abs(mm - r["price_vnd"]) >= 1000:
+                logger.warning(
+                    f"[kawasaki] price mismatch {r['model_name']}: OEM {r['price_vnd']:,.0f} vs MaxMoto {mm:,.0f}"
+                )
+        logger.info(f"[kawasaki] MaxMoto cross-check: {matched} models compared")
 
     def _scrape_specs(self, url: str) -> dict:
         specs = {}
@@ -118,6 +161,13 @@ class KawasakiScraper(BaseScraper):
                 label = cells[0].get_text(strip=True).lower()
                 value = cells[1].get_text(strip=True)
 
+                # The page lists up to three weights ("Trọng lượng*" = kerb incl. fuel,
+                # "Ước Tính Trọng Lượng Khô**", "Trọng lượng không kể nhiên liệu") and the
+                # last one is often "Đang cập nhật" — pick by type, never let a blank win.
+                if "trọng lượng" in label:
+                    self._apply_weight(specs, label, value)
+                    continue
+
                 for field, keywords in self.SPEC_KEYWORDS.items():
                     if any(kw in label for kw in keywords):
                         self._apply_spec_value(specs, field, value)
@@ -151,6 +201,24 @@ class KawasakiScraper(BaseScraper):
 
         specs[field] = extract_numbers(value)
 
+    # wet (kerb, with fuel) > wet without fuel > dry — wet overrides dry (CLAUDE.md)
+    WEIGHT_PRIORITY = {"wet": 3, "wet_no_fuel": 2, "dry": 1}
+
+    def _apply_weight(self, specs: dict, label: str, value: str):
+        kg = extract_numbers(value)
+        if not kg:
+            return
+        if "khô" in label:
+            wtype = "dry"
+        elif "không kể nhiên liệu" in label:
+            wtype = "wet_no_fuel"
+        else:
+            wtype = "wet"
+        old = self.WEIGHT_PRIORITY.get(specs.get("weight_type"), 0)
+        if self.WEIGHT_PRIORITY[wtype] > old:
+            specs["weight_kg"] = kg
+            specs["weight_type"] = wtype
+
     def _apply_fallback_specs(self, source_url: str, specs: dict):
         model_key = self._fallback_model_key(source_url)
         if not model_key:
@@ -159,13 +227,17 @@ class KawasakiScraper(BaseScraper):
         if specs.get("tank_liter") not in (None, "", 0):
             return
 
+        fallback_url = self.FALLBACK_SPEC_URLS.get(model_key)
         fallback_specs = self._scrape_us_fallback_specs(model_key)
+        source_type = "oem_foreign"
         if not fallback_specs:
             fallback_specs = self.FALLBACK_STATIC_SPECS.get(model_key, {})
+            source_type = "static_fallback"
 
         for key, value in fallback_specs.items():
             if specs.get(key) in (None, "", 0) and value not in (None, "", 0):
                 specs[key] = value
+                self.mark_field_source(specs, key, source_type, fallback_url)
 
     def _fallback_model_key(self, source_url: str):
         target = (source_url or "").lower()

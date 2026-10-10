@@ -1,0 +1,20 @@
+﻿brand,model_name,category,price_vnd,availability,displacement_cc,cylinders,horsepower_hp,torque_nm,weight_kg,weight_type,seat_height_mm,tank_liter,source_url,scraped_at
+ducati,Diavel V4,cruiser,contact,available,1158.0,4,168.0,126.0,236.0,kerb,790.0,20.0,https://ducativietnam.com/models/diavel-v4,2026-10-06
+ducati,Hypermotard 950,naked,460000000,available,937.0,2,114.0,96.0,200.0,kerb,870.0,14.5,https://ducativietnam.com/models/hypermotard-950-sp,2026-10-06
+ducati,Hypermotard 950 RVE,naked,474000000,available,937.0,2,114.0,96.0,200.0,kerb,870.0,14.5,https://ducativietnam.com/models/hypermotard-950-sp,2026-10-06
+ducati,Hypermotard 950 SP,naked,contact,available,937.0,2,114.0,96.0,198.0,kerb,890.0,14.5,https://ducativietnam.com/models/hypermotard-950-sp,2026-10-06
+ducati,Hypermotard 698 Mono,naked,contact,available,659.0,1,77.5,63.0,151.0,wet_no_fuel,904.0,12.0,https://ducativietnam.com/models/hypermotard-698-mono,2026-10-06
+ducati,Monster 937,naked,439000000,available,937.0,2,111.0,93.0,188.0,wet,820.0,14.0,https://ducativietnam.com/models/new-monster,2026-10-06
+ducati,Multistrada V4 S,adventure,899000000,available,1158.0,4,170.0,125.0,243.0,kerb,840.0,22.0,https://ducativietnam.com/models/multistrada-v4,2026-10-06
+ducati,Multistrada V2 S,adventure,contact,available,937.0,2,113.0,96.0,202.0,dry,830.0,20.0,https://ducativietnam.com/models/multistrada-v2v2-s,2026-10-06
+ducati,Multistrada V4 RS,adventure,contact,available,1103.0,4,180.0,118.0,225.0,wet_no_fuel,840.0,22.0,https://ducativietnam.com/models/multistrada-v4-rs,2026-10-06
+ducati,Panigale V2 S,sport,contact,available,955.0,2,155.0,104.0,193.0,dry,840.0,17.0,https://ducativietnam.com/models/panigale-v2-new,2026-10-06
+ducati,Panigale V4 S,sport,945000000,available,1103.0,4,215.5,123.6,189.0,wet_no_fuel,850.0,17.0,https://ducativietnam.com/models/panigale-v4s-new,2026-10-06
+ducati,New SuperSport 950 S,sport,538000000,available,937.0,2,110.0,93.0,210.0,wet,810.0,16.0,https://ducativietnam.com/models/supersport-950,2026-10-06
+ducati,Streetfighter V4 S,naked,790000000,available,1103.0,4,208.0,123.0,178.0,dry,845.0,16.0,https://ducativietnam.com/models/streetfighter-v4,2026-10-06
+ducati,Streetfighter V2,naked,contact,available,955.0,2,153.0,101.4,200.0,unknown,845.0,17.0,https://ducativietnam.com/models/streetfighter-v2,2026-10-06
+ducati,DesertX,adventure,contact,available,937.0,2,110.0,92.0,223.0,wet,875.0,21.0,https://ducativietnam.com/models/desertx,2026-10-06
+ducati,DesertX Rally,adventure,contact,available,937.0,2,110.0,92.0,211.0,wet_no_fuel,910.0,21.0,https://ducativietnam.com/models/desertx-rally,2026-10-06
+ducati,Scrambler Icon,scrambler,contact,available,803.0,2,73.0,65.2,176.0,dry,795.0,14.5,https://ducativietnam.com/scrambler/icon,2026-10-06
+ducati,Scrambler Nightshift,scrambler,contact,available,803.0,2,73.0,65.2,182.0,dry,795.0,14.5,https://ducativietnam.com/scrambler/nightshift,2026-10-06
+ducati,Scrambler Full Throttle,scrambler,contact,available,803.0,2,73.0,65.2,176.0,dry,795.0,14.5,https://ducativietnam.com/scrambler/full-throttle,2026-10-06

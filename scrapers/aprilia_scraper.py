@@ -37,17 +37,6 @@ class ApriliaScraper(BaseScraper):
     ]
     EXCLUDED_CATEGORIES = {"scooter"}
 
-    # Last-resort official-spec patches for pages whose HTML/text parser misses one field.
-    # Kept tiny on purpose: this is a seatbelt, not a substitute for parsing.
-    STATIC_SPEC_PATCHES = {
-        "rs660": {
-            "torque_nm": 67.0,
-        },
-        "rs 660": {
-            "torque_nm": 67.0,
-        },
-    }
-
     MANDATORY_PRODUCT_URLS = [
         "https://motoplexsaigon.com/product/aprilia-rsv4-factory/",
     ]
@@ -359,19 +348,6 @@ class ApriliaScraper(BaseScraper):
         for key, value in specs.items():
             if value is not None and data.get(key) in (None, "", 0):
                 data[key] = value
-
-        # Some pages hide/omit engine type even though the model family makes it clear.
-        # This only fills cylinder count, not performance specs.
-        if not data.get("cylinders"):
-            inferred_cylinders = self._infer_cylinders_from_model(
-                data.get("model_name") or self._model_name_from_url(url),
-                url,
-            )
-            if inferred_cylinders:
-                data["cylinders"] = inferred_cylinders
-
-        # Last-resort fill for known official specs when Motoplex text/HTML format is awkward.
-        self._apply_static_spec_patch(data, url)
 
         if specs:
             data["spec_source_type"] = "html"
@@ -821,48 +797,7 @@ class ApriliaScraper(BaseScraper):
 
         return False
 
-    def _apply_static_spec_patch(self, data: dict, url: str = ""):
-        """Fill only missing fields from tiny known-good official patches."""
-        target = self._strip_accents(
-            f"{data.get('model_name') or ''} {url or ''}".lower()
-        )
-        target = re.sub(r"[-_]+", " ", target)
 
-        for key, patch in self.STATIC_SPEC_PATCHES.items():
-            key_norm = self._strip_accents(key.lower())
-            if key_norm in target or key_norm.replace(" ", "") in target.replace(" ", ""):
-                for field, value in patch.items():
-                    if data.get(field) in (None, "", 0):
-                        data[field] = value
-                return
-
-    def _infer_cylinders_from_model(self, model_name: str, url: str = ""):
-        target = self._strip_accents(f"{model_name or ''} {url or ''}".lower())
-
-        if "rsv4" in target or "tuono v4" in target or "touno v4" in target:
-            return 4
-
-        if (
-            "rs660" in target
-            or "rs 660" in target
-            or "tuono 660" in target
-            or "touno 660" in target
-            or "tuareg 660" in target
-            or "tuager 660" in target
-        ):
-            return 2
-
-        if (
-            "rx 125" in target
-            or "rx-125" in target
-            or "rx125" in target
-            or "sx 125" in target
-            or "sx-125" in target
-            or "sx125" in target
-        ):
-            return 1
-
-        return None
 
     def _normalize_model_name(self, name: str):
         name = clean_text(name or "")

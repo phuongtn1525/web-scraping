@@ -344,7 +344,9 @@ class BMWScraper(BaseScraper):
             elif "binh" in desc or "nhien lieu" in desc or "xang" in desc:
                 specs.setdefault("tank_liter", value)
             elif "trong luong" in desc or "khoi luong" in desc or desc.startswith("kg"):
-                specs.setdefault("weight_kg", value)
+                if "weight_kg" not in specs:
+                    specs["weight_kg"] = value
+                    specs["weight_type"] = self._weight_type_from_label(desc) or "unknown"
             elif "mo-men" in desc or "mo men" in desc or "xoan" in desc or desc.startswith("nm"):
                 specs.setdefault("torque_nm", value)
             elif "chieu cao yen" in desc or "yen" in desc:
@@ -417,6 +419,7 @@ class BMWScraper(BaseScraper):
             weight = self._parse_weight_kg(weight_value or "")
             if weight:
                 specs["weight_kg"] = weight
+                specs["weight_type"] = "wet"
 
         if not specs.get("cylinders"):
             engine_value = self._regex_value(
@@ -494,18 +497,35 @@ class BMWScraper(BaseScraper):
                 specs["seat_height_mm"] = seat
             return
 
-        if self._matches(label_norm, "dry_weight_kg"):
-            if not specs.get("weight_kg"):
-                weight = self._parse_weight_kg(value_clean)
-                if weight:
-                    specs["weight_kg"] = weight
+        if "trong luong" in label_norm or "khoi luong" in label_norm or self._matches(label_norm, "weight_kg"):
+            self._apply_weight(specs, label_norm, value_clean)
             return
 
-        if self._matches(label_norm, "weight_kg"):
-            weight = self._parse_weight_kg(value_clean)
-            if weight:
-                specs["weight_kg"] = weight
+    # wet (ready to ride, fuelled) overrides dry when the page lists both (CLAUDE.md)
+    WEIGHT_PRIORITY = {"wet": 3, "dry": 1}
+
+    def _weight_type_from_label(self, label_norm: str):
+        if any(t in label_norm for t in ["tong trong luong", "cho phep", "tai trong", "permitted", "payload"]):
+            return None  # gross / permitted / payload, not the bike's weight
+        if "kho" in label_norm.split() or "dry" in label_norm:
+            return "dry"
+        if any(t in label_norm for t in [
+            "san sang van hanh", "nhien lieu", "uot", "khong tai", "ban than",
+            "unladen", "wet", "kerb", "curb", "ready to ride",
+        ]):
+            return "wet"
+        return None
+
+    def _apply_weight(self, specs: dict, label_norm: str, value: str):
+        wtype = self._weight_type_from_label(label_norm)
+        if not wtype:
             return
+        weight = self._parse_weight_kg(value)
+        if not weight:
+            return
+        if self.WEIGHT_PRIORITY[wtype] > self.WEIGHT_PRIORITY.get(specs.get("weight_type"), 0):
+            specs["weight_kg"] = weight
+            specs["weight_type"] = wtype
 
     def _scrape_detail_name(self, soup, url: str):
         slug = self._slug_from_url(url)
@@ -544,7 +564,18 @@ class BMWScraper(BaseScraper):
             if price:
                 prices.append(price)
 
-        return min(prices) if prices else None
+        if prices:
+            return min(prices)
+
+        # Pre-order / launch price, e.g. "GIÁ NHẬN ĐẶT SỚM TỪ 689 TRIỆU ĐỒNG" — counts as the
+        # official price (user decision 2026-10-06). Only "giá ... từ N triệu" to avoid promo text.
+        m = re.search(r"giá[^.\d]{0,40}?từ\s*(\d{2,4}(?:[.,]\d{1,3})?)\s*triệu", text, flags=re.I)
+        if m:
+            price = float(m.group(1).replace(",", ".")) * 1_000_000
+            if 50_000_000 <= price <= 5_000_000_000:
+                return price
+
+        return None
 
     def _scrape_image_url(self, soup):
         img = (
@@ -589,14 +620,15 @@ class BMWScraper(BaseScraper):
         return price if 50_000_000 <= price <= 5_000_000_000 else None
 
     def _parse_displacement_cc(self, value: str):
-        cc_match = re.search(rf"({NUM})\s*c\.?c\.?\b", value.lower())
+        cc_match = re.search(rf"({NUM})\s*c\.?c\.?m?\b", value.lower())
         if cc_match:
             return self._to_number(cc_match.group(1))
 
         return None
 
     def _parse_power_hp(self, value: str):
-        value_lower = value.lower()
+        # accent-strip so "48 mã lực" matches "ma luc" — the published HP wins over kW conversion
+        value_lower = self._strip_accents(value.lower())
 
         hp_match = re.search(rf"({NUM})\s*(?:hp|ps|bhp|ma luc)\b", value_lower)
         if hp_match:
@@ -645,7 +677,9 @@ class BMWScraper(BaseScraper):
         return None
 
     def _parse_cylinders(self, value: str):
-        value_norm = self._strip_accents(value.lower())
+        # "hai xi-lanh", "2 xy-lanh", "4 xilanh" -> "hai xi lanh", "2 xi lanh", "4 xi lanh"
+        value_norm = self._strip_accents(value.lower()).replace("-", " ")
+        value_norm = re.sub(r"\bx[iy]\s*lanh\b", "xi lanh", value_norm)
 
         if any(token in value_norm for token in ["mot xi lanh", "1 xi lanh", "single cylinder", "single-cylinder"]):
             return 1

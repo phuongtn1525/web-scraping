@@ -21,9 +21,10 @@ class VOGEScraper(BaseScraper):
         "https://www.mforcevn.com/product-page/voge-ds900x",
     ]
 
-    # Voge global pages may miss seat height, so use 1000PS as a model-level fallback.
+    # MForce (VN dealer) pages may miss seat height, so fall back to Voge's official global
+    # page (oem_foreign). Third-party spec sites are not allowed (CLAUDE.md integrity rules).
     FALLBACK_SPEC_URLS = {
-        "Voge DS900X": "https://www.1000ps.com/en-us/model/13062/voge-ds900x",
+        "Voge DS900X": "https://www.vogeglobal.com/ds900x",
     }
 
     SPEC_FIELDS = (
@@ -72,11 +73,9 @@ class VOGEScraper(BaseScraper):
             record["model_name"] = self._normalize_model_name(record["model_name"])
             record["category"] = self._detect_category(record["model_name"], url)
 
-            # Patch missing specs from fallback pages. For DS900X this mainly fixes seat_height_mm.
+            # Patch missing specs from the official global page. For DS900X this fixes seat_height_mm.
             fallback_data = self._scrape_fallback_specs(record["model_name"])
-            for key, value in fallback_data.items():
-                if value is not None and record.get(key) in (None, "", 0):
-                    record[key] = value
+            self.fill_missing(record, fallback_data, "oem_foreign", fallback_data.get("spec_fallback_url"))
 
             if not record.get("price_vnd"):
                 record["price_vnd"] = "contact"
@@ -564,7 +563,7 @@ class VOGEScraper(BaseScraper):
             return data
 
         text = soup.get_text("\n", strip=True)
-        parsed = self._parse_1000ps_specs(text, html_text)
+        parsed = self._parse_global_specs(text, html_text)
 
         for key, value in parsed.items():
             if value is not None:
@@ -572,11 +571,11 @@ class VOGEScraper(BaseScraper):
 
         if data:
             data["spec_fallback_url"] = url
-            data["spec_fallback_source_type"] = "1000ps_html"
+            data["spec_fallback_source_type"] = "oem_foreign"
 
         return data
 
-    def _parse_1000ps_specs(self, visible_text: str, html_text: str = "") -> dict:
+    def _parse_global_specs(self, visible_text: str, html_text: str = "") -> dict:
         specs = {}
 
         text = "\n".join([visible_text or "", html.unescape(html_text or "")])
@@ -584,7 +583,6 @@ class VOGEScraper(BaseScraper):
         text = re.sub(r"<[^>]+>", " ", text)
         text_norm = self._normalize_spec_text(text)
 
-        # 1000PS is used here mainly because seat height may be missing from official/global Voge pages.
         seat_patterns = [
             r"(?:seat height|saddle height|seat)\s*[:：]?\s*({num})\s*mm\b",
             r"({num})\s*mm\s*(?:seat height|saddle height)\b",
@@ -597,9 +595,9 @@ class VOGEScraper(BaseScraper):
                     specs["seat_height_mm"] = seat
                     break
 
-        # Optional extras, in case 1000PS exposes them and MForce misses them.
+        # Optional extras, in case the global page exposes them and MForce misses them.
         if not specs.get("weight_kg"):
-            match = re.search(r"(?:weight|curb weight|kerb weight|wet weight)\s*[:：]?\s*({num})\s*kg\b".format(num=NUM), text_norm, flags=re.I | re.S)
+            match = re.search(r"(?:net weight|weight|curb weight|kerb weight|wet weight)\s*[:：]?\s*({num})\s*kg\b".format(num=NUM), text_norm, flags=re.I | re.S)
             if match:
                 specs["weight_kg"] = self._parse_weight_kg(match.group(1) + " kg")
 

@@ -32,11 +32,11 @@ SCRAPERS = {
     "brixton":  BrixtonScraper,
     "benda":    BendaScraper,
     "aprilia":      ApriliaScraper,
-    "moto_guzzi":   MotoGuzziScraper,
+    "motoguzzi":    MotoGuzziScraper,   # same history file as motoguzzi.py
     "voge":         VOGEScraper,
     "qjmotor":      QJMotorScraper,
     "triumph":      TriumphScraper,
-    "royal_enfield":RoyalEnfieldScraper,
+    "royalenfield": RoyalEnfieldScraper, # same history file as royalenfield.py
     "cfmoto":       CFMotoScraper,
 }
 
@@ -58,6 +58,8 @@ def crawl_one(brand: str, scraper_cls) -> pd.DataFrame:
     scraper = scraper_cls()
     data = scraper.scrape()
     print(f"  [{brand}] crawled: {len(data)} models")
+    scraper.default_weight_type(data)
+    scraper.warn_same_price(data, brand)
 
     path = append_history(data, brand)         
     snap = _to_dataframe(latest_snapshot(path)) 

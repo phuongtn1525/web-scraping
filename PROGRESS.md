@@ -70,3 +70,42 @@ weight_kg, seat_height_mm, tank_liter, source_url, scraped_at
   is set by JS; BMW R 12 nineT pre-order price. Unknown: CFMOTO 450SR seat (Wix, JS-rendered).
 - Accepted nulls/carry-overs: BMW R 1300 GS 2026 page has no tank row; F 900 XR delisted (404).
 - Labelling only: Kawasaki W175 static tank, RE foreign-market specs.
+
+### Task 2 — purge non-crawl values ✅ (2026-10-10)
+Code changes (dry-run CSVs in `reports/task2_review/`, via `scripts/dry_run.py`):
+- base: `mark_field_source` / `fill_missing` write `<field>_source` + `<field>_url`;
+  `warn_same_price` (called in allbrands); `weight_type` added to SCHEMA_FIELDS.
+- kawasaki: weight by label type (wet > wet_no_fuel > dry), W175 tank labelled.
+- bmw: cylinders "hai xi-lanh"/"xy-lanh", "ccm", wet weight + weight_type, "mã lực" HP,
+  pre-order price ("giá nhận đặt sớm từ N triệu").
+- royalenfield: Classic 350 specs via IN page fallback (labelled), removed hardcoded Hunter price.
+- ducati: variant specs matched by tab label (no index pairing), malformed-row skip, retry,
+  removed static patches, "Panigale New V2" → "Panigale V2 S".
+- aprilia/motoguzzi: removed static patch + cylinder inference.
+- benda: global fallback reads only the model's own JS spec block (fixed cross-model torque/seat).
+- harley/benda/voge fallbacks labelled; allbrands keys → motoguzzi / royalenfield history files.
+User decisions (2026-10-10):
+- weight_type: no per-scraper wet/dry parsing for the other 12; `default_weight_type()` (called in
+  allbrands/dry_run) sets `unspecified` wherever weight_kg exists without a type.
+- Voge: 1000ps.com dropped; DS900X seat height now from vogeglobal.com/ds900x (`oem_foreign`)
+  = 825 mm (1000ps had 850). `foreign_web` removed from SOURCE_TYPES.
+- Kawasaki price stays on kawasaki-motors.vn; MaxMoto added as warn-only cross-check (5 models
+  matched; ELIMINATOR 500 OEM 184.3 tr vs MaxMoto 182.8 tr — OEM was 182.8 on 10-06).
+- Note: OEM Kawasaki listing dropped from 27 to 21 cards on 2026-10-10 (Z H2 SE, Vulcan S, KLE500,
+  KLX230 S/SM/R no longer listed).
+- Known util bug (not fixed): `extract_numbers("151.000.000")` → 151000 (only one thousands
+  separator is removed). Current callers aren't hit (Honda strips dots first).
+Full crawl 2026-10-10 (`python allbrands.py`, 15 brands, all OK) → `data/master_models.csv`:
+- 190 rows (was 181): honda 15→21, bmw 15→18; others unchanged. 174 rows scraped today, 16 are
+  carry-over snapshots of models no longer on the listing pages (yamaha MT-07/MT-09/MT-09 SP,
+  honda 3, kawasaki 6, bmw 4).
+- Non-null before→after: price 166→176, cylinders 180→188, weight 179→190, seat 180→189,
+  tank 180→189; displacement/HP/torque 190/190. ≥200cc rows: 180, all with torque_nm.
+- weight_type: unspecified 120, wet 38, dry 6, kerb 5, wet_no_fuel 4, unknown 1 (Ducati
+  Streetfighter V2), null 16 = exactly the 16 carry-over rows (scraped before weight_type existed)
+  → task 3 must decide: null their weight or label them.
+- Labelled non-VN-page fields: oem_foreign (Kawasaki US, RE IN/AU, Voge global, Benda global),
+  oem_web_pdf (RE spec PDFs); Harley price_vnd_source = oem_vn (price from VN page, not listing).
+- Same-price warnings (all look like genuine list prices, not misalignment): yamaha Ténéré 700 /
+  Tracer 9 369 tr; kawasaki ZX-6R / Z900 299 tr; harley Road King Special / Street Glide / CVO
+  Road Glide 1,339.9 tr; triumph Speed Twin 900 / Tiger Sport 800 399.9 tr.

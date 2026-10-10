@@ -344,11 +344,6 @@ class MotoGuzziScraper(BaseScraper):
             if value is not None and data.get(key) in (None, "", 0):
                 data[key] = value
 
-        if not data.get("cylinders"):
-            inferred = self._infer_cylinders_from_model(data.get("model_name") or self._model_name_from_url(url), url)
-            if inferred:
-                data["cylinders"] = inferred
-
         if specs:
             data["spec_source_type"] = "html"
             data["spec_source_url"] = url
@@ -710,14 +705,6 @@ class MotoGuzziScraper(BaseScraper):
 
         return None
 
-    def _infer_cylinders_from_model(self, model_name: str, url: str = ""):
-        target = self._strip_accents(f"{model_name or ''} {url or ''}".lower())
-
-        # Current Moto Guzzi range on Motoplex uses transverse V-twin engines.
-        if any(token in target for token in ["moto guzzi", "v7", "v9", "v85", "v100"]):
-            return 2
-
-        return None
 
     def _parse_price_vnd(self, raw: str):
         if not raw:

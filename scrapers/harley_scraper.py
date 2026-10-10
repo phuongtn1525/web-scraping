@@ -137,10 +137,9 @@ class HarleyScraper(BaseScraper):
             record["model_name"] = item["model_name"]
             record["category"] = item["category"]
 
+            # harley-davidson.com/vn/vi is H-D's official VN page; the record's page is the dealer.
             fallback_data = self._scrape_hd_detail_fallback(record["model_name"])
-            for key, value in fallback_data.items():
-                if value is not None and record.get(key) in (None, "", 0):
-                    record[key] = value
+            self.fill_missing(record, fallback_data, "oem_vn", fallback_data.get("spec_fallback_url"))
 
             price_info = self._find_price_for_model(
                 model_name=record["model_name"],
@@ -153,11 +152,13 @@ class HarleyScraper(BaseScraper):
                 record["price_source_url"] = price_info["price_source_url"]
                 record["price_source_year"] = price_info["price_source_year"]
                 record["price_status"] = "listed"
+                self.mark_field_source(record, "price_vnd", "oem_vn", price_info["price_source_url"])
             else:
                 model_page_data = self._scrape_hd_model_page_by_slug(item["hd_slug"])
-                for key, value in model_page_data.items():
-                    if value is not None and record.get(key) in (None, "", 0):
-                        record[key] = value
+                self.fill_missing(
+                    record, model_page_data, "oem_vn",
+                    model_page_data.get("price_source_url") or model_page_data.get("spec_fallback_url"),
+                )
 
                 if record.get("price_vnd"):
                     record["price_status"] = "listed"

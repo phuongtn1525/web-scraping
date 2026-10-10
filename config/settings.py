@@ -45,6 +45,6 @@ BRAND_URLS = {
 SCHEMA_FIELDS = [
     "brand", "model_name", "category", "price_vnd", "availability",
     "displacement_cc", "cylinders", "horsepower_hp", "torque_nm",
-    "weight_kg", "seat_height_mm", "tank_liter",
+    "weight_kg", "weight_type", "seat_height_mm", "tank_liter",
     "source_url", "scraped_at",
 ]

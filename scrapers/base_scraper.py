@@ -42,6 +42,67 @@ class BaseScraper(ABC):
         record["scraped_at"] = str(date.today())
         return record
 
+    # Page types allowed in <field>_source (see CLAUDE.md integrity rules). Fields without a
+    # <field>_source column came from the record's own source_url page.
+    SOURCE_TYPES = {"oem_vn", "dealer_vn", "oem_web_pdf", "oem_foreign", "static_fallback"}
+    LABELLED_FIELDS = (
+        "price_vnd", "displacement_cc", "cylinders", "horsepower_hp", "torque_nm",
+        "weight_kg", "seat_height_mm", "tank_liter",
+    )
+
+    @classmethod
+    def mark_field_source(cls, record: dict, fields, source_type: str, url: str) -> None:
+        """Label where a field's value came from when it is not the record's own page,
+        e.g. a fallback crawl of a foreign official page."""
+        if source_type not in cls.SOURCE_TYPES:
+            raise ValueError(f"unknown source_type {source_type!r}")
+        for field in [fields] if isinstance(fields, str) else fields:
+            record[f"{field}_source"] = source_type
+            record[f"{field}_url"] = url
+
+    @classmethod
+    def fill_missing(cls, record: dict, data: dict, source_type: str, url: str) -> list[str]:
+        """Copy values from a secondary page into fields the record still lacks, and label
+        the spec/price ones with that page. weight_type follows weight_kg's label."""
+        filled = []
+        for key, value in data.items():
+            if value is not None and record.get(key) in (None, "", 0):
+                record[key] = value
+                filled.append(key)
+        labelled = [k for k in filled if k in cls.LABELLED_FIELDS]
+        if labelled:
+            cls.mark_field_source(record, labelled, source_type, url)
+        return filled
+
+    @staticmethod
+    def default_weight_type(records: list[dict]) -> int:
+        """Scrapers that don't read wet/dry from the label leave weight_type empty; mark those
+        weights "unspecified" (the page's generic weight) so weight_kg never lacks a type."""
+        n = 0
+        for r in records:
+            if r.get("weight_kg") not in (None, "") and not r.get("weight_type"):
+                r["weight_type"] = "unspecified"
+                n += 1
+        return n
+
+    @staticmethod
+    def warn_same_price(records: list[dict], brand: str, min_cc_gap: float = 50) -> list[tuple]:
+        """Warn when models of clearly different displacement share an identical price —
+        the usual symptom of prices paired to the wrong model (CLAUDE.md)."""
+        by_price = {}
+        for r in records:
+            price, cc = r.get("price_vnd"), r.get("displacement_cc")
+            if isinstance(price, (int, float)) and isinstance(cc, (int, float)):
+                by_price.setdefault(price, []).append(r)
+        hits = []
+        for price, group in by_price.items():
+            ccs = [r["displacement_cc"] for r in group]
+            if len(group) > 1 and max(ccs) - min(ccs) > min_cc_gap:
+                names = ", ".join(f"{r.get('model_name')} ({r['displacement_cc']}cc)" for r in group)
+                logger.warning(f"[{brand}] same price {price:,.0f} for different displacement: {names}")
+                hits.append((price, names))
+        return hits
+
     @abstractmethod
     def scrape(self) -> list[dict]:
         pass

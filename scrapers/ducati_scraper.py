@@ -1,4 +1,5 @@
-﻿from scrapers.base_scraper import BaseScraper
+﻿import time
+from scrapers.base_scraper import BaseScraper
 from utils.parser import make_soup, clean_text
 from utils.logger import get_logger
 from config.settings import BRAND_URLS
@@ -18,44 +19,13 @@ class DucatiScraper(BaseScraper):
         "supersport",
     }
 
+    # Site name -> canonical name (user decision 2026-10-06). History in data/raw uses the right side.
+    MODEL_NAME_OVERRIDES = {
+        "panigale new v2": "Panigale V2 S",
+    }
+
     TECH_SPECS_FALLBACK = {
         "hypermotard-950-sp": "/hypermotard-950-tech-specs",
-    }
-
-    # Một số trang tech-spec của Ducati VN render variant theo thứ tự khác nav card.
-    # Hypermotard tech-spec page: RVE / SP / 950, còn nav thường là 950 / RVE / SP.
-    VARIANT_ORDER_OVERRIDES = {
-        "hypermotard-950-sp": [
-            "hypermotard 950 rve",
-            "hypermotard 950 sp",
-            "hypermotard 950",
-        ],
-    }
-
-    # Patch cuối cùng cho các trang Ducati VN render table quá dị.
-    # Dùng đúng thông số trên /hypermotard-950-tech-specs và chỉ áp cho exact model.
-    STATIC_SPEC_PATCHES = {
-        "hypermotard 950": {
-            "cylinders": 2,
-            "weight_kg": 178.0,
-            "weight_type": "dry",
-            "seat_height_mm": 870.0,
-            "tank_liter": 14.5,
-        },
-        "hypermotard 950 rve": {
-            "cylinders": 2,
-            "weight_kg": 178.0,
-            "weight_type": "dry",
-            "seat_height_mm": 870.0,
-            "tank_liter": 14.5,
-        },
-        "hypermotard 950 sp": {
-            "cylinders": 2,
-            "weight_kg": 176.0,
-            "weight_type": "dry",
-            "seat_height_mm": 890.0,
-            "tank_liter": 14.5,
-        },
     }
 
     CATEGORY_MAP = [
@@ -109,44 +79,21 @@ class DucatiScraper(BaseScraper):
             if detail_bundle is None:
                 continue
 
-            default_detail = detail_bundle.get("default", {})
-            variant_details = detail_bundle.get("variants", [])
-
-            # Trang tech-specs riêng: merge vào field còn thiếu, không ghi đè data đã có.
-            # Điểm quan trọng: nếu page chính không có variants nhưng fallback có, vẫn phải dùng fallback.
+            # Trang tech-specs riêng (VN site): chỉ merge vào field còn thiếu.
+            fallback_bundle = None
             fallback_path = self.TECH_SPECS_FALLBACK.get(slug)
             if fallback_path and self._bundle_has_missing_core(detail_bundle):
                 fallback_bundle = self._scrape_detail(BASE + fallback_path)
+
+            # Each nav card (name + price + hp/Nm) is one container; its specs column is found
+            # by the page's own tab label, never by list position (CLAUDE.md).
+            for name, nav_price, nav_hp, nav_nm in variants:
+                detail = self._detail_for_variant(name, detail_bundle)
                 if fallback_bundle:
-                    self._merge_missing(default_detail, fallback_bundle.get("default", {}))
-
-                    fallback_variants = fallback_bundle.get("variants", [])
-                    if fallback_variants:
-                        # Đảm bảo mỗi nav variant có một dict riêng để merge fallback vào.
-                        while len(variant_details) < len(variants):
-                            variant_details.append({})
-
-                        # Ưu tiên map bằng tên model vì Ducati VN hay đảo thứ tự cột specs.
-                        named_fallback = self._map_fallback_variants_by_name(slug, fallback_variants)
-                        if named_fallback:
-                            for idx, (variant_name, *_rest) in enumerate(variants):
-                                fallback_detail = named_fallback.get(self._normalize_model_name(variant_name))
-                                if fallback_detail:
-                                    self._merge_missing(variant_details[idx], fallback_detail)
-                        else:
-                            for idx, variant_detail in enumerate(variant_details):
-                                fallback_detail = (
-                                    fallback_variants[idx]
-                                    if idx < len(fallback_variants)
-                                    else fallback_bundle.get("default", {})
-                                )
-                                self._merge_missing(variant_detail, fallback_detail)
-
-            for idx, (name, nav_price, nav_hp, nav_nm) in enumerate(variants):
-                detail = self._select_variant_detail(idx, default_detail, variant_details)
+                    self._merge_missing(detail, self._detail_for_variant(name, fallback_bundle))
 
                 record = self.empty_record()
-                record["model_name"] = name
+                record["model_name"] = self.MODEL_NAME_OVERRIDES.get(self._normalize_model_name(name), name)
                 record["source_url"] = url
                 record["availability"] = "available"
                 record["category"] = self._detect_category(name)
@@ -165,10 +112,6 @@ class DucatiScraper(BaseScraper):
                 # Nếu không muốn đổi schema, có thể xóa dòng này.
                 if detail.get("weight_type") is not None:
                     record["weight_type"] = detail.get("weight_type")
-
-                # Patch cuối cho những model Ducati VN render specs quá khó chịu.
-                # Patch này có chủ đích overwrite vài field known-wrong như Hypermotard SP seat/weight.
-                self._apply_static_patch(record)
 
                 has_data = any(record.get(f) for f in [
                     "displacement_cc", "horsepower_hp", "torque_nm",
@@ -296,11 +239,16 @@ class DucatiScraper(BaseScraper):
     # ─── DETAIL PAGE ─────────────────────────────────────────────
 
     def _scrape_detail(self, url: str) -> dict | None:
-        try:
-            resp = self.get(url)
-            soup = make_soup(resp.text)
-        except Exception as e:
-            logger.debug(f"[ducati] Fetch failed {url}: {e}")
+        # ducativietnam.com regularly drops connections; one extra attempt after a pause.
+        soup = None
+        for attempt in (1, 2):
+            try:
+                soup = make_soup(self.get(url).text)
+                break
+            except Exception as e:
+                logger.warning(f"[ducati] Fetch failed (attempt {attempt}) {url}: {e}")
+                time.sleep(10)
+        if soup is None:
             return None
 
         default_specs = {}
@@ -320,6 +268,11 @@ class DucatiScraper(BaseScraper):
                 )
 
         # ds-tables: parse tất cả table và tất cả div.def để bắt đúng từng variant.
+        # Column count = number of variant tabs. Some pages have a broken row whose
+        # div.def list swallows the following rows (35 "columns" on streetfighter-v4);
+        # rows that don't have exactly one value per tab are skipped.
+        n_tabs = len(self._tab_labels(soup))
+
         for table in soup.select("section.ds-tables div.table"):
             for row in table.select("dl.row"):
                 dt_el = row.select_one("dt.term")
@@ -336,6 +289,10 @@ class DucatiScraper(BaseScraper):
                         continue
                     value = dd_el.get_text(" ", strip=True)
                     self._apply(label, value, default_specs)
+                    continue
+
+                if n_tabs and len(def_els) != n_tabs:
+                    logger.info(f"    [ducati] skip malformed row '{label}': {len(def_els)} values for {n_tabs} tabs")
                     continue
 
                 for idx, def_el in enumerate(def_els):
@@ -377,7 +334,21 @@ class DucatiScraper(BaseScraper):
         return {
             "default": default_specs,
             "variants": variant_specs,
+            "variant_names": self._variant_tab_names(soup, len(variant_specs)),
         }
+
+    def _variant_tab_names(self, soup, n_columns: int) -> list[str]:
+        """Column labels of the ds-tables spec table: the <ul class="tabs"> whose
+        data-js-tabswitch-trigger items switch the table's columns. [] if they don't line up."""
+        names = self._tab_labels(soup)
+        return names if n_columns and len(names) == n_columns else []
+
+    def _tab_labels(self, soup) -> list[str]:
+        section = soup.select_one("section.ds-tables")
+        tabs = section.find_previous("ul", class_="tabs") if section else None
+        if not tabs:
+            return []
+        return [clean_text(a.get_text(" ", strip=True)) for a in tabs.select("li.tab a.d-tab")]
 
     def _apply(self, label: str, value: str, specs: dict):
         vl = value.lower()
@@ -518,34 +489,46 @@ class DucatiScraper(BaseScraper):
     def _normalize_model_name(self, name: str) -> str:
         return re.sub(r"\s+", " ", clean_text(name or "").lower()).strip()
 
-    def _map_fallback_variants_by_name(self, slug: str, fallback_variants: list[dict]) -> dict:
-        order = self.VARIANT_ORDER_OVERRIDES.get(slug)
-        if not order:
-            return {}
+    def _detail_for_variant(self, nav_name: str, bundle: dict) -> dict:
+        """Specs for one nav variant from a page bundle, matched by tab label."""
+        default = bundle.get("default", {})
+        columns = bundle.get("variants", [])
+        names = bundle.get("variant_names", [])
 
-        mapped = {}
-        for idx, model_key in enumerate(order):
-            if idx < len(fallback_variants):
-                mapped[model_key] = fallback_variants[idx]
-        return mapped
+        if len(columns) == 1:
+            detail = columns[0].copy()
+        elif columns:
+            matched = self._match_variant_column(nav_name, names, columns)
+            # No label match: keep only values every column agrees on, never borrow a sibling's.
+            detail = matched.copy() if matched is not None else self._common_values(columns)
+        else:
+            detail = {}
 
-    def _apply_static_patch(self, record: dict):
-        model_key = self._normalize_model_name(record.get("model_name"))
-        patch = self.STATIC_SPEC_PATCHES.get(model_key)
-        if not patch:
-            return
+        self._merge_missing(detail, default)
+        return detail
 
-        for key, value in patch.items():
-            # Với Hypermotard, các field này từ trang chính có thể là nav-card/dry-weight
-            # hoặc missing. Patch bằng exact model để tránh null và tránh SP bị lẫn bản thường.
-            record[key] = value
+    def _match_variant_column(self, nav_name: str, names: list[str], columns: list[dict]):
+        nav = self._normalize_model_name(nav_name)
+        labels = [self._normalize_model_name(n) for n in names]
+        for label, column in zip(labels, columns):
+            if label == nav:
+                return column
+        # Tabs often drop the family name: tab "V4 s" for nav "Multistrada V4 S".
+        best = None
+        for label, column in zip(labels, columns):
+            if label and nav.endswith(" " + label) and (best is None or len(label) > len(best[0])):
+                best = (label, column)
+        return best[1] if best else None
 
-    def _select_variant_detail(self, idx: int, default_detail: dict, variant_details: list[dict]) -> dict:
-        if idx < len(variant_details):
-            detail = variant_details[idx].copy()
-            self._merge_missing(detail, default_detail)
-            return detail
-        return default_detail.copy()
+    def _common_values(self, columns: list[dict]) -> dict:
+        common = {}
+        for key in set().union(*columns):
+            values = {c.get(key) for c in columns}
+            if len(values) == 1 and None not in values:
+                common[key] = values.pop()
+        if "weight_kg" not in common:
+            common.pop("weight_type", None)  # weight_type travels with weight_kg
+        return common
 
     def _bundle_has_missing_core(self, detail_bundle: dict) -> bool:
         default_detail = detail_bundle.get("default", {})

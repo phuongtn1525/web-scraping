@@ -43,13 +43,6 @@ class RoyalEnfieldScraper(BaseScraper):
         ".variants__onRoadPrice",                  # broader fallback
     ]
 
-    # Last-resort static fallback for cases where RE hides price through frontend state.
-    # Keep this small and manually verifiable. The website is a maze, because apparently
-    # CSS classes were not enough suffering.
-    MANUAL_PRICE_FALLBACK_VND = {
-        "hunter-350": 112_000_000,
-    }
-
     SPEC_ROW_SELECTOR = ".ts-detail__container__ts-content__each__cont__row__col__each"
     SPEC_TITLE_SELECTOR = ".ts-detail__container__ts-content__each__cont__row__col__each__title"
     SPEC_VALUE_SELECTOR = ".ts-detail__container__ts-content__each__cont__row__col__each__dic"
@@ -99,6 +92,10 @@ class RoyalEnfieldScraper(BaseScraper):
     FOREIGN_SPEC_FALLBACKS = {
         "new-himalayan": [
             ("IN", "https://www.royalenfield.com/in/en/motorcycles/new-himalayan/"),
+        ],
+        # VN page's "TẢI VỀ BẢNG THÔNG SỐ KỸ THUẬT" button has href="#" since 2026-08.
+        "classic-350": [
+            ("IN", "https://www.royalenfield.com/in/en/motorcycles/classic-350/"),
         ],
     }
 
@@ -171,11 +168,6 @@ class RoyalEnfieldScraper(BaseScraper):
         slug = self._slug_from_url(url)
 
         price = self._scrape_vnd_price(soup)
-        if not price:
-            price = self.MANUAL_PRICE_FALLBACK_VND.get(slug)
-            if price:
-                logger.info(f"[royal_enfield] Manual price fallback used for {slug}: {price}")
-
         if price:
             data["price_vnd"] = price
 
@@ -545,6 +537,12 @@ class RoyalEnfieldScraper(BaseScraper):
 
         if not added:
             return added
+
+        # Per-field provenance. VN HTML is the record's own page and needs no label.
+        if source_type == "official_foreign_fallback":
+            self.mark_field_source(data, added, "oem_foreign", source_url)
+        elif source_type == "pdf":
+            self.mark_field_source(data, added, "oem_web_pdf", source_url)
 
         self._append_source_value(data, "spec_source_market", market)
         self._append_source_value(data, "spec_source_type", source_type)

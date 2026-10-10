@@ -39,10 +39,12 @@ class BendaScraper(BaseScraper):
         "https://www.mforcevn.com/product-page/benda-napoleon-250",
     ]
 
+    # (page, spec-block code). Every bendamoto.com product page embeds the spec arrays of ALL
+    # models as `{ type: '<code>', data: [...] }`; only the block for this model may be read.
     GLOBAL_SPEC_FALLBACKS = {
-        "benda chinchilla 500": "https://bendamoto.com/product/chinchilla-500/",
-        "benda napoleon 500": "https://bendamoto.com/product/napoleon-500/",
-        "benda napoleon 250": "https://bendamoto.com/product/napoleonbob-250/",
+        "benda chinchilla 500": ("https://bendamoto.com/product/chinchilla-500/", "ccl500"),
+        "benda napoleon 500": ("https://bendamoto.com/product/napoleon-500/", "npl500"),
+        "benda napoleon 250": ("https://bendamoto.com/product/napoleonbob-250/", "npl250"),
     }
 
     USE_PDF_MANUAL_FALLBACK = False
@@ -141,54 +143,57 @@ class BendaScraper(BaseScraper):
             record["spec_source_url"] = url
 
         if self._missing_spec_fields(record):
+            # bendamoto.com is Benda's official global site
             fallback_data = self._scrape_global_fallback(record.get("model_name"))
             for key, value in fallback_data.items():
                 if key.startswith("spec_fallback_"):
                     record[key] = value
-                elif value is not None and record.get(key) in (None, "", 0):
-                    record[key] = value
+            self.fill_missing(
+                record,
+                {k: v for k, v in fallback_data.items() if not k.startswith("spec_fallback_")},
+                "oem_foreign",
+                fallback_data.get("spec_fallback_url"),
+            )
 
         related_urls = self._extract_benda_product_urls(soup)
         return record, related_urls
 
     def _scrape_global_fallback(self, model_name: str) -> dict:
         key = self._model_key(model_name)
-        url = self.GLOBAL_SPEC_FALLBACKS.get(key)
-        if not url:
+        entry = self.GLOBAL_SPEC_FALLBACKS.get(key)
+        if not entry:
             return {}
+        url, code = entry
 
         try:
-            resp = self.get(url)
-            html_text = resp.text or ""
-            soup = make_soup(html_text)
+            html_text = self.get(url).text or ""
         except Exception as e:
             logger.warning(f"[benda] Cannot fetch global fallback {url}: {e}")
             return {}
 
+        # Page-wide parsers (text/FAQ/all params) mix in other models' specs, so read only
+        # this model's block. No block -> no fallback values.
         data = {}
-        page_text = soup.get_text("\n", strip=True)
-        raw_dom_specs = self._parse_params_group_specs_from_html(html_text)
-        dom_specs = self._parse_params_group_specs(soup)
-        text_specs = self._parse_specs_from_text(page_text)
-        faq_specs = self._parse_global_faq_specs(page_text)
+        for label, value in self._spec_block_pairs(html_text, code):
+            self._parse_spec_pair(label, value, data)
 
-        for source in (raw_dom_specs, dom_specs, text_specs, faq_specs):
-            for field, value in source.items():
-                if value is not None and data.get(field) in (None, "", 0):
-                    data[field] = value
+        if not data:
+            logger.warning(f"[benda] No '{code}' spec block on {url}")
+            return {}
 
-        if self.USE_PDF_MANUAL_FALLBACK and self._missing_fields_from_specs(data):
-            manual_specs = self._scrape_manual_pdf_specs(soup, url)
-            for field, value in manual_specs.items():
-                if value is not None and data.get(field) in (None, "", 0):
-                    data[field] = value
-
-        if data:
-            data["spec_fallback_url"] = url
-            data["spec_fallback_market"] = "global"
-            data["spec_fallback_source_type"] = "html"
-
+        data["spec_fallback_url"] = url
+        data["spec_fallback_market"] = "global"
+        data["spec_fallback_source_type"] = "html"
         return data
+
+    def _spec_block_pairs(self, html_text: str, code: str) -> list[tuple[str, str]]:
+        for m in re.finditer(r"type:\s*'%s',\s*data:\s*\[" % re.escape(code), html_text):
+            nxt = re.search(r"\n\s*\{\s*\n?\s*type:\s*'", html_text[m.end():])
+            block = html_text[m.end(): m.end() + (nxt.start() if nxt else 6000)]
+            pairs = re.findall(r"label:\s*'([^']+)',\s*value:\s*'([^']*)'", block)
+            if pairs:
+                return pairs
+        return []
 
     def _parse_params_group_specs(self, soup) -> dict:
         specs = {}
