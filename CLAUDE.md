@@ -120,12 +120,13 @@ python normalize_schema.py [path-to-master-csv]   # defaults to master_models.cs
 # foreign-market spec flags, and flag_price/flag_torque/flag_range QA columns
 ```
 
-**Being replaced — crawl+PDF reconcile** (Roadmap task 3):
+Build the crawl-only canonical dataset (run after `allbrands.py`):
 ```bash
-python reconcile.py [crawl_csv] [pdf_csv]   # defaults: data/master_models.csv, data/raw/pdf/master_pdf.csv
+python build_canonical.py [master_csv] [out_csv]   # defaults: data/master_models.csv → data/canonical_master.csv
 ```
-Do not extend `reconcile.py`. Its PDF merge and `price_vnd_estimate` logic violate the integrity
-rules above. Its default PDF path no longer exists (the PDF pipeline was deleted).
+Refuses to write (exit 1) if any value has a source outside the allowed page types, a value
+lacks its `<field>_url`, weight/type are unpaired, or (brand, model_key) is duplicated.
+`legacy/reconcile.py` is the old crawl+PDF reconcile — do not run or extend it.
 
 Source coverage of a canonical CSV (brand × field, by `<field>_source`):
 ```bash
@@ -205,20 +206,21 @@ maintained by hand and can drift.
 (`official_listed` vs `on_request`), flags foreign-market specs, and adds QA flags. This schema
 is a superset/reshaping of `SCHEMA_FIELDS` — the two are not automatically kept in sync.
 
-### Canonical layer — current vs target
+### Canonical layer (`build_canonical.py`)
 
-Current (`reconcile.py`, being replaced): joins crawl master with PDF master on
-`(brand, model_key, model_year)` with a two-pass match (strict with year, then
-`brand+model_key` only when exactly one candidate on each side; ambiguous groups like yamaha
-`"MT-09"` vs `"MT-09 2026"` are left unmatched). Writes `data/canonical_master.csv` with
-`<field>_source` columns (`crawl`/`pdf`/`foreign_fallback`/`estimated`), 3-state price status,
-and `price_vnd_estimate` + `price_estimate_basis`.
-
-Target (after Roadmap task 3, `build_canonical.py`): crawl-only. `<field>_source` holds the
-source **page type** — one of `oem_vn`, `dealer_vn`, `oem_web_pdf`, `oem_foreign`,
-`static_fallback` — plus `<field>_url`, never `pdf` (local file) or `estimated`. 3-state price
-status stays. No estimate columns. No PDF cross-check either — the two-pass PDF matching is
-dropped with `reconcile.py`.
+Crawl-only: reads `data/master_models.csv`, writes `data/canonical_master.csv`. `<field>_source`
+holds the source **page type** — one of `oem_vn`, `dealer_vn`, `oem_web_pdf`, `oem_foreign`,
+`static_fallback` — plus `<field>_url`. Scraper-set labels win; unlabelled values take the page
+type of the row's own `source_url` via `HOST_PAGE_TYPES` (add a host there when adding a brand,
+or the build fails). 3-state price status, no estimate columns, no PDF data.
+- `model_family_key` = name without year; `model_key` = family key + `_<model_year>` when the
+  year is known (unique per brand). Name without year with a `<name> 2026` twin → year 2023.
+- `segment_detail` = scraper category (+ `SEGMENT_OVERRIDES` for `other`); `segment_main` via
+  `SEGMENT_MAIN` (naked / sport / adventure_offroad / cruiser_touring / retro_classic).
+- `weight_kg` is one universal weight field; `weight_type` is informational (`unspecified` when
+  the page gives a plain weight).
+- `needs_review` + `review_reasons`: flag_price/flag_torque/flag_range, price undetermined,
+  weight_type unknown, carry-over row (not in the brand's latest crawl), no segment.
 
 ### Data layout
 
@@ -228,8 +230,7 @@ dropped with `reconcile.py`.
 - `canonical_models.csv` (repo root) — output of `normalize_schema.py`.
 - `data/raw-pdf/` — downloaded PDFs + old `pdf/master_pdf.csv` from the deleted PDF pipeline.
   Never read into canonical data.
-- `data/canonical_master.csv` — canonical dataset (currently from `reconcile.py`; from
-  `build_canonical.py` after Roadmap task 3).
+- `data/canonical_master.csv` — canonical dataset, output of `build_canonical.py`.
 - `data/archive/` — frozen pre-migration snapshots (Roadmap task 0). Never modify.
 - `reports/` — coverage, cross-check, and QA reports produced by the roadmap scripts.
 - `data/raw/`, `data/processed/`, and `.env` are gitignored; `logs/*.log` currently are not.

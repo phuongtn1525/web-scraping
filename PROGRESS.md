@@ -111,7 +111,7 @@ Full crawl 2026-10-10 (`python allbrands.py`, 15 brands, all OK) → `data/maste
   Tracer 9 369 tr; kawasaki ZX-6R / Z900 299 tr; harley Road King Special / Street Glide / CVO
   Road Glide 1,339.9 tr; triumph Speed Twin 900 / Tiger Sport 800 399.9 tr.
 
-### Task 3 — build crawl-only canonical (READY, decisions taken 2026-10-10)
+### Task 3 — build crawl-only canonical ✅ (2026-10-10)
 - Weight: weight_kg is treated as one universal "weight" field (brands publish wet/dry/kerb
   differently). Keep weight_kg on all rows; the 16 carry-over rows without a type get
   `weight_type = unspecified`. weight_type stays as an informational column.
@@ -124,3 +124,14 @@ Full crawl 2026-10-10 (`python allbrands.py`, 15 brands, all OK) → `data/maste
   weight_type `unknown`, or carry-over row (scraped_at older than the brand's latest crawl).
   NOT set for the user-confirmed same-price groups.
 - `is_big_displacement` = displacement_cc ≥ 200.
+Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.py` → `legacy/`):
+- 190 rows / 15 brands (old reconcile canonical: 194 incl. 13 local-PDF-only rows). No
+  price_vnd_estimate / pdf / estimated values. Built-in integrity check passes.
+- ≥200cc: 180, all with torque_nm. Price: official_listed 176, on_request 14, undetermined 0.
+- Sources (price): oem_vn 152, dealer_vn 24. Specs: mostly oem_vn (~143) / dealer_vn (~42);
+  oem_foreign on 7 rows (RE Classic 350 + New Himalayan 450, Kawasaki W175 tank via US page —
+  the live crawl succeeded so static_fallback was not needed, Benda ×3, Voge seat); oem_web_pdf 2.
+- model_year rule applied (7 rows → 2023); model_key now unique (family key + year).
+- segment_main: cruiser_touring 46, naked 42, adventure_offroad 38, retro_classic 33, sport 31.
+- needs_review 19: carry_over 16, weight_type_unknown 1 (Ducati Streetfighter V2), flag_price 1
+  (Harley Nightster 599,900,900 — user-confirmed real), flag_range 1 (CFMOTO 450SR, seat null).
