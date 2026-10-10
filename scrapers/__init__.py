@@ -14,7 +14,6 @@ from scrapers.voge_scraper         import VOGEScraper
 from scrapers.benda_scraper        import BendaScraper
 from scrapers.qjmotor_scraper       import QJMotorScraper
 from scrapers.brixton_scraper      import BrixtonScraper
-from scrapers.kove_scraper         import KoveScraper
 
 # Single scraper registry. Key = brand key used by allbrands.py and the history file name
 # (data/raw/<key>.csv). Add every new brand scraper here and nowhere else.
@@ -34,7 +33,6 @@ SCRAPERS = {
     "triumph":      TriumphScraper,
     "royalenfield": RoyalEnfieldScraper,
     "cfmoto":       CFMotoScraper,
-    "kove":         KoveScraper,
     # "hyosung":    HyosungScraper,   # stub, no BRAND_URLS entry
 }
 

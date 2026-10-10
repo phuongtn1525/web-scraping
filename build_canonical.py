@@ -41,7 +41,6 @@ HOST_PAGE_TYPES = {
     ("www.mforcevn.com", ""): "dealer_vn",                   # MForce: Benda/Brixton/CFMOTO/QJ/Voge
     ("motoplexsaigon.com", ""): "dealer_vn",                 # Motoplex: Aprilia/Moto Guzzi
     ("maxmoto.vn", ""): "dealer_vn",
-    ("hypmoto.com", ""): "dealer_vn",                        # HYP Moto: Kove private importer
 }
 
 # segment_detail = scraper category, except rows the scraper could only call "other".

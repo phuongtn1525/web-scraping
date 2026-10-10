@@ -49,6 +49,9 @@ These override convenience. If code violates one, flag it before changing anythi
 - `weight_type` and `weight_kg` always come from the same source page; wet weight overwrites dry
   weight when both are present on that page. When the page gives a plain weight with no wet/dry
   label, `weight_type` = `unspecified`.
+- Only brands officially launched in Vietnam (sold by the brand or its official distributor /
+  dealers). Kove was removed on 2026-10-10: its only VN source was a private importer
+  (hypmoto.com).
 - Third-party spec sites (e.g. 1000ps.com) are not allowed, even as fallback — use the brand's
   own foreign official page (`oem_foreign`) or leave null.
 - `needs_review` means "auto-flagged, a human should check" — it does NOT exclude the row from

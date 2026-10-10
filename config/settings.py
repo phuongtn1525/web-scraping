@@ -39,7 +39,6 @@ BRAND_URLS = {
     "brixton"      : "https://www.mforcevn.com/category/brixton",
     "qjmotor"      : "https://www.mforcevn.com/category/qj-motor",
     "voge"         : "https://www.mforcevn.com/category/voge",
-    "kove"         : "https://hypmoto.com/kove-450-rally/",
 }
 
 SCHEMA_FIELDS = [

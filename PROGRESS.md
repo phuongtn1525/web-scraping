@@ -140,7 +140,8 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
 - Single registry `scrapers.SCRAPERS` (16 brands incl. cfmoto + kove); `allbrands.py` and
   `scripts/dry_run.py` import it. `ALL_SCRAPERS` derived from it for legacy only.
 - Kove (hypmoto.com, private importer → `dealer_vn` in build_canonical HOST_PAGE_TYPES) dry-run:
-  1 model (Kove 450 Rally, price contact). Not in master yet — joins on the next full crawl.
+  1 model (Kove 450 Rally, price contact). → REMOVED same day (user: Kove not officially
+  launched in VN; private importer only): scraper, registry entry, BRAND_URLS, host map deleted.
 - `main.py` → `legacy/main.py`, `data/processed/` (empty) → `legacy/data/processed/`;
   `merge_all_brands()` default output moved there.
 - `requirements.txt` rewritten as UTF-8 (was UTF-16), pinned to `.venv`, + python-dotenv 1.2.2,
