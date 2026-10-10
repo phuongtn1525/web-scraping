@@ -135,3 +135,17 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
 - segment_main: cruiser_touring 46, naked 42, adventure_offroad 38, retro_classic 33, sport 31.
 - needs_review 19: carry_over 16, weight_type_unknown 1 (Ducati Streetfighter V2), flag_price 1
   (Harley Nightster 599,900,900 — user-confirmed real), flag_range 1 (CFMOTO 450SR, seat null).
+
+### Task 4 — consolidate pipeline entry points ✅ (2026-10-10)
+- Single registry `scrapers.SCRAPERS` (16 brands incl. cfmoto + kove); `allbrands.py` and
+  `scripts/dry_run.py` import it. `ALL_SCRAPERS` derived from it for legacy only.
+- Kove (hypmoto.com, private importer → `dealer_vn` in build_canonical HOST_PAGE_TYPES) dry-run:
+  1 model (Kove 450 Rally, price contact). Not in master yet — joins on the next full crawl.
+- `main.py` → `legacy/main.py`, `data/processed/` (empty) → `legacy/data/processed/`;
+  `merge_all_brands()` default output moved there.
+- `requirements.txt` rewritten as UTF-8 (was UTF-16), pinned to `.venv`, + python-dotenv 1.2.2,
+  playwright 1.60.0 (greenlet, pyee).
+- `logs/*.log` in .gitignore and untracked (files kept on disk).
+- build_canonical: a year in the model name now always defines model_year (stored value only
+  fills names without a year); no row changed on current data.
+- Gotcha documented: `allbrands.py --only/--skip` rewrites master_models.csv with only those brands.

@@ -11,7 +11,7 @@ import sys
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from allbrands import SCRAPERS  # noqa: E402
+from scrapers import SCRAPERS  # noqa: E402
 
 OUT = "reports/task2_review"
 SHOW = ["model_name", "price_vnd", "displacement_cc", "cylinders", "horsepower_hp", "torque_nm",

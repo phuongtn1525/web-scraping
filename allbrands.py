@@ -6,39 +6,7 @@ import pandas as pd
 
 from utils.exporter import append_history, latest_snapshot
 
-from scrapers.yamaha_scraper import YamahaScraper
-from scrapers.honda_scraper import HondaScraper
-from scrapers.kawasaki_scraper import KawasakiScraper
-from scrapers.bmw_scraper import BMWScraper
-from scrapers.ducati_scraper import DucatiScraper
-from scrapers.harley_scraper import HarleyScraper
-from scrapers.brixton_scraper import BrixtonScraper
-from scrapers.benda_scraper import BendaScraper
-from scrapers.aprilia_scraper import ApriliaScraper
-from scrapers.motoguzzi_scraper import MotoGuzziScraper
-from scrapers.voge_scraper import VOGEScraper
-from scrapers.qjmotor_scraper import QJMotorScraper
-from scrapers.triumph_scraper import TriumphScraper
-from scrapers.royalenfield_scraper import RoyalEnfieldScraper
-from scrapers.cfmoto_scraper import CFMotoScraper
-
-SCRAPERS = {
-    "yamaha":   YamahaScraper,
-    "honda":    HondaScraper,
-    "kawasaki": KawasakiScraper,
-    "bmw":      BMWScraper,
-    "ducati":   DucatiScraper,
-    "harley":   HarleyScraper,
-    "brixton":  BrixtonScraper,
-    "benda":    BendaScraper,
-    "aprilia":      ApriliaScraper,
-    "motoguzzi":    MotoGuzziScraper,   # same history file as motoguzzi.py
-    "voge":         VOGEScraper,
-    "qjmotor":      QJMotorScraper,
-    "triumph":      TriumphScraper,
-    "royalenfield": RoyalEnfieldScraper, # same history file as royalenfield.py
-    "cfmoto":       CFMotoScraper,
-}
+from scrapers import SCRAPERS
 
 MASTER_CSV = "data/master_models.csv"
 

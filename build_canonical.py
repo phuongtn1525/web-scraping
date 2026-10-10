@@ -41,6 +41,7 @@ HOST_PAGE_TYPES = {
     ("www.mforcevn.com", ""): "dealer_vn",                   # MForce: Benda/Brixton/CFMOTO/QJ/Voge
     ("motoplexsaigon.com", ""): "dealer_vn",                 # Motoplex: Aprilia/Moto Guzzi
     ("maxmoto.vn", ""): "dealer_vn",
+    ("hypmoto.com", ""): "dealer_vn",                        # HYP Moto: Kove private importer
 }
 
 # segment_detail = scraper category, except rows the scraper could only call "other".
@@ -109,7 +110,8 @@ def build(master: pd.DataFrame) -> pd.DataFrame:
     yr = df["model_name"].apply(extract_year)
     df["model_name"] = [n for _, n in yr]
     name_year = pd.Series([y for y, _ in yr], index=df.index, dtype="float")
-    df["model_year"] = pd.to_numeric(df.get("model_year"), errors="coerce").fillna(name_year)
+    # A year in the model name defines the model year; a stored model_year only fills the rest.
+    df["model_year"] = name_year.fillna(pd.to_numeric(df.get("model_year"), errors="coerce"))
     # A name without a year whose "<name> 2026" exists in the same brand is the old generation
     # -> 2023 (user rule). Names without a year and without a 2026 twin stay null.
     df["model_family_key"] = df["model_name"].apply(model_key)

@@ -73,8 +73,9 @@ def latest_snapshot(source) -> pd.DataFrame:
     return latest
 
 
-def merge_all_brands(folder: str = "data/raw", output: str = "data/processed/all_motorcycles.csv") -> str:
-    os.makedirs("data/processed", exist_ok=True)
+def merge_all_brands(folder: str = "data/raw", output: str = "legacy/data/processed/all_motorcycles.csv") -> str:
+    """Legacy (used only by legacy/main.py)."""
+    os.makedirs(os.path.dirname(output), exist_ok=True)
 
     files = [
         f for f in os.listdir(folder)

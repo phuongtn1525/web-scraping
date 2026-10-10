@@ -16,22 +16,27 @@ from scrapers.qjmotor_scraper       import QJMotorScraper
 from scrapers.brixton_scraper      import BrixtonScraper
 from scrapers.kove_scraper         import KoveScraper
 
-ALL_SCRAPERS = [
-    HondaScraper,
-    YamahaScraper,
-    KawasakiScraper,
-    TriumphScraper,
-    DucatiScraper,
-    ApriliaScraper,
-    HarleyScraper,
-    RoyalEnfieldScraper,
-    CFMotoScraper,
-    MotoGuzziScraper,
-    BMWScraper,
-    # HyosungScraper,
-    BendaScraper,
-    KoveScraper,
-    QJMotorScraper,
-    BrixtonScraper,
-    VOGEScraper,
-]
+# Single scraper registry. Key = brand key used by allbrands.py and the history file name
+# (data/raw/<key>.csv). Add every new brand scraper here and nowhere else.
+SCRAPERS = {
+    "yamaha":       YamahaScraper,
+    "honda":        HondaScraper,
+    "kawasaki":     KawasakiScraper,
+    "bmw":          BMWScraper,
+    "ducati":       DucatiScraper,
+    "harley":       HarleyScraper,
+    "brixton":      BrixtonScraper,
+    "benda":        BendaScraper,
+    "aprilia":      ApriliaScraper,
+    "motoguzzi":    MotoGuzziScraper,
+    "voge":         VOGEScraper,
+    "qjmotor":      QJMotorScraper,
+    "triumph":      TriumphScraper,
+    "royalenfield": RoyalEnfieldScraper,
+    "cfmoto":       CFMotoScraper,
+    "kove":         KoveScraper,
+    # "hyosung":    HyosungScraper,   # stub, no BRAND_URLS entry
+}
+
+# Kept for legacy/main.py only.
+ALL_SCRAPERS = list(SCRAPERS.values())

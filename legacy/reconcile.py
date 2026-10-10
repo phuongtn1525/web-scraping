@@ -1,3 +1,6 @@
+"""LEGACY crawl+local-PDF reconcile — violates the crawl-only integrity rules; replaced by
+build_canonical.py. Kept for reference only; do not run or extend.
+"""
 
 import sys
 

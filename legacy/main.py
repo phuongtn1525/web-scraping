@@ -1,3 +1,6 @@
+"""LEGACY overwrite-style pipeline — do not use for canonical data (use allbrands.py).
+Run from repo root: python -m legacy.main
+"""
 from scrapers import ALL_SCRAPERS
 from utils.exporter import save_to_csv, merge_all_brands
 from utils.logger import get_logger

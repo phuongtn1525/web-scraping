@@ -79,13 +79,11 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-`requirements.txt` was generated from a partial `pip freeze` and is missing packages the code
-actually imports — notably `python-dotenv` (used by `config/settings.py`) and `playwright`
-(used by `scrapers/harley_scraper.py` as a fallback for JS-rendered content). Install those
-manually if setting up a fresh environment (Roadmap task 4 fixes this):
+`requirements.txt` is pinned to the versions in `.venv` (UTF-8; includes `python-dotenv` for
+`config/settings.py` and `playwright` for the Harley JS fallback). Playwright also needs its
+browser once:
 
 ```bash
-pip install python-dotenv playwright
 playwright install chromium
 ```
 
@@ -95,16 +93,15 @@ Optional overrides go in `config/.env` (gitignored): `USER_AGENT`, `REQUEST_DELA
 
 Full crawl pipeline (append-history, the one to use for the canonical dataset):
 ```bash
-python allbrands.py                       # all brands in allbrands.py's SCRAPERS dict
+python allbrands.py                       # all brands in scrapers.SCRAPERS
 python allbrands.py --only honda yamaha    # just these brands
 python allbrands.py --skip harley          # everything except these
 ```
+Caution: `--only`/`--skip` rewrite `data/master_models.csv` with **only the brands crawled in
+that run** (history in `data/raw/` is kept). Re-run without filters before `build_canonical.py`.
 
-Legacy overwrite-style pipeline (do not use for canonical data; scheduled for removal in
-Roadmap task 4):
-```bash
-python main.py
-```
+`legacy/main.py` is the old overwrite-style pipeline (overwrites `data/raw/<brand>.csv` history)
+— do not run it.
 
 Run/debug a single brand (ad-hoc, prints results to stdout):
 ```bash
@@ -144,19 +141,17 @@ There is no test suite or linter configured in this repo (Roadmap task 5 adds a 
 
 ## Architecture
 
-### Two separate top-level pipelines — don't assume they're in sync
+### Pipeline and scraper registry
 
-- **`main.py`**: loops over `ALL_SCRAPERS` (from `scrapers/__init__.py`), calls
-  `save_to_csv()` per brand (**overwrites** `data/raw/<brand>.csv` every run), then
-  `merge_all_brands()` concatenates all `data/raw/*.csv` into `data/processed/all_motorcycles.csv`.
-- **`allbrands.py`**: has its **own** `SCRAPERS` dict (currently missing `cfmoto` and `kove`,
-  which do exist in `ALL_SCRAPERS`). Calls `append_history()` per brand (appends and dedups
-  same-day rows, so history across days is preserved rather than overwritten), takes the
-  `latest_snapshot()` of each, and concatenates into `data/master_models.csv`.
+Pipeline: `allbrands.py` → `build_canonical.py` (→ `validate.py` after Roadmap task 5).
 
-Until Roadmap task 4 is done: when adding a new brand scraper, register it in **both**
-`scrapers/__init__.py` (`ALL_SCRAPERS`) and `allbrands.py`'s `SCRAPERS` dict — these lists are
-maintained by hand and can drift.
+- **`scrapers/__init__.py` `SCRAPERS`** is the single registry (brand key → scraper class). The
+  key is also the history file name `data/raw/<key>.csv`. Register new brands there only.
+  `ALL_SCRAPERS` is a derived list kept for `legacy/main.py`.
+- **`allbrands.py`** imports `SCRAPERS`, calls `append_history()` per brand (appends and dedups
+  same-day rows, so history across days is preserved), takes the `latest_snapshot()` of each,
+  and concatenates into `data/master_models.csv`.
+- Add each new brand's site host to `HOST_PAGE_TYPES` in `build_canonical.py` (oem_vn/dealer_vn).
 
 ### Scraper layer
 
@@ -178,7 +173,7 @@ maintained by hand and can drift.
   static value), but the rows must be labelled `oem_foreign`/`static_fallback` — today they
   are indistinguishable from `crawl` (fixed in Roadmap task 2).
 - `scrapers/hyosung_scraper.py` is a stub (`scrape()` returns `[]`) and is commented out of
-  `ALL_SCRAPERS` — `BRAND_URLS` has no `"hyosung"` entry, so instantiating it will `KeyError`.
+  `SCRAPERS` — `BRAND_URLS` has no `"hyosung"` entry, so instantiating it will `KeyError`.
 
 ### Config
 
@@ -225,7 +220,7 @@ or the build fails). 3-state price status, no estimate columns, no PDF data.
 ### Data layout
 
 - `data/raw/<brand>.csv` — per-brand scrape output.
-- `data/processed/all_motorcycles.csv` — output of `main.py` (legacy).
+- `legacy/` — retired code (`main.py`, `reconcile.py`) and `legacy/data/processed/` (gitignored).
 - `data/master_models.csv` — output of `allbrands.py`.
 - `canonical_models.csv` (repo root) — output of `normalize_schema.py`.
 - `data/raw-pdf/` — downloaded PDFs + old `pdf/master_pdf.csv` from the deleted PDF pipeline.
@@ -233,7 +228,7 @@ or the build fails). 3-state price status, no estimate columns, no PDF data.
 - `data/canonical_master.csv` — canonical dataset, output of `build_canonical.py`.
 - `data/archive/` — frozen pre-migration snapshots (Roadmap task 0). Never modify.
 - `reports/` — coverage, cross-check, and QA reports produced by the roadmap scripts.
-- `data/raw/`, `data/processed/`, and `.env` are gitignored; `logs/*.log` currently are not.
+- `data/raw/`, `legacy/data/`, `logs/*.log` and `.env` are gitignored.
 
 ## Roadmap — PDF cut-over to crawl-only (Oct 2026)
 
