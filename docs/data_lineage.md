@@ -179,6 +179,15 @@ The data supports this decision:
   - Only 2 of 183 models changed price: Kawasaki Meguro S1 and W230 each rose by 2,000,000 VND
     on 10 July.
   - Every other model kept the same listed price for the whole period.
+  - The October crawls show the same pattern: price moves come with a new model year.
+    - The full crawl history (`export/supabase/price_snapshots.csv`, 26 dates) adds 4 changes,
+      all in October.
+    - Three are a new model-year page taking over the same model name, not a price change on
+      the same bike:
+      - BMW R 1300 GS → `r1300gs-2026.html`, 789 → 849 million VND.
+      - Kawasaki Eliminator 500 2025 → 2027, 182.8 → 184.3 million VND.
+      - Kawasaki Vulcan S ABS 2023 → 2027, 251 → 254.5 million VND.
+    - Only Yamaha MT-03 changed price on the same page: 129 → 132 million VND, seen 6 October.
 - **The line-up changed instead.** 16 models dropped off the brand listings and are kept as
   `model_status = discontinued`:
   - Yamaha MT-07, MT-09 and MT-09 SP were replaced by their 2026 pages.

@@ -197,3 +197,16 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
 - `docs/data_lineage.md`: why local PDFs were cut, allowed sources, lineage columns, coverage
   tables, row changes, ≥200cc n, and why the time series is Jun–Jul (dense crawls 21 Jun–29 Jul;
   later dates sparse; only 2 price changes in 24 dates).
+
+### Task 7 — Supabase export files ✅ (2026-10-10, prepare-only)
+- User decision: this project only prepares files; the upload to Supabase is done by hand.
+- `export_supabase.py` → `export/supabase/`:
+  - models 190, price_snapshots 3633 (26 dates, 2026-06-11 → 10-10; official_listed 3301,
+    on_request 332; oem_vn 3115, dealer_vn 518), field_sources 1508, v_models_analysis 180.
+  - Also `schema.sql`, `seed.sql`, `verify.sql`, `manifest.csv` and `README.md`.
+- Checks: validate.py PASS; every snapshot maps to a model; all sources are allowed. The latest
+  snapshot equals the canonical price except for 4 Ducati models (FB price backfilled; the site
+  shows liên hệ on 10-10).
+- October price moves in the snapshots: BMW R 1300 GS 789 → 849 tr, Kawasaki Eliminator 500 and
+  Vulcan S ABS (all new model-year pages under the same name), and Yamaha MT-03 129 → 132 tr on
+  the same page. Added to docs/data_lineage.md §6.

@@ -138,6 +138,15 @@ displacement or inconsistent `is_big_displacement`, duplicate (brand, model_key)
 `model_status`. Warnings only:
 same price for different displacement within a brand, `price_is_odd`.
 
+Prepare Supabase import files (this project never uploads; the user imports by hand):
+```bash
+python export_supabase.py [canonical_csv] [out_dir]   # defaults: data/canonical_master.csv → export/supabase/
+```
+Runs `validate.py` first and writes nothing unless it passes. Output: `schema.sql`
+(models / price_snapshots / field_sources + view `v_models_analysis`), the three CSVs, `seed.sql`,
+`verify.sql` and `manifest.csv` (expected row counts). Snapshots use the same history masking as
+`build_canonical.py`. Import steps: `export/supabase/README.md`.
+
 Source coverage of a canonical CSV (brand × field, by `<field>_source`):
 ```bash
 python scripts/source_coverage.py [canonical_csv] [out_csv]   # defaults: archive → reports/coverage_before.csv
