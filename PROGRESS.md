@@ -179,3 +179,21 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
   seat 785 mm (crawl 2026-09-08). Aprilia RX/SX 125 cylinders stay null (history values were
   inferred from the name — blocked).
 - validate.py: + model_status check. PASS, 0 errors, 13 warnings (all confirmed).
+- User 2026-10-10: Kawasaki KLE500 → KLE500 SE (2027) and Vulcan S → Vulcan S ABS (2027) are
+  the current listing pages (already `continued`); the old pages stay discontinued. Ducati VN
+  Facebook "giá ưu đãi" is the official price (promotion wording only).
+
+### Task 6 — coverage before/after + lineage doc ✅ (2026-10-10)
+- `scripts/source_coverage.py` summary now prints torque counts per source label (works for the
+  old crawl/pdf vocabulary and the new page types). → `reports/coverage_after.csv`.
+- New `scripts/coverage_diff.py` → `reports/coverage_diff.csv` (brand × field, grouped sources:
+  before crawl/foreign_fallback/local_pdf/estimated vs after vn/oem_web_pdf/foreign, change =
+  gained/lost/same).
+- Numbers: rows 194 → 190 (−9 pdf-only models, −4 Yamaha pdf duplicates, +9 new Honda/BMW
+  models; Panigale New V2 renamed Panigale V2 S). Local-PDF values 13 → 0 per spec field,
+  estimates 28 → 0. price 85.6% → 94.7%; weight_type 32.5% → 100%; only loss Aprilia RX/SX 125
+  cylinders. ≥200cc: 180 rows, all with torque (oem_vn 135, dealer_vn 40, oem_foreign 3,
+  oem_web_pdf 2) — before 184 (crawl 171 incl. 3 foreign, pdf 13).
+- `docs/data_lineage.md`: why local PDFs were cut, allowed sources, lineage columns, coverage
+  tables, row changes, ≥200cc n, and why the time series is Jun–Jul (dense crawls 21 Jun–29 Jul;
+  later dates sparse; only 2 price changes in 24 dates).

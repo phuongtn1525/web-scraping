@@ -4,7 +4,8 @@ Usage:
     python scripts/source_coverage.py [canonical_csv] [out_csv]
 
 Defaults read the pre-PDF-cut archive and write reports/coverage_before.csv. Roadmap task 6
-reruns it on the new data/canonical_master.csv with out_csv=reports/coverage_after.csv.
+reruns it on the new data/canonical_master.csv with out_csv=reports/coverage_after.csv, then
+scripts/coverage_diff.py compares the two.
 
 Output columns: brand, field, rows, non_null, pct_non_null, and for every source value seen
 in `<field>_source` a pair `n_<source>` / `pct_<source>` (percent of all rows of that brand).
@@ -71,25 +72,24 @@ def main(in_path: str = DEFAULT_IN, out_path: str = DEFAULT_OUT) -> None:
     cov.to_csv(out_path, index=False, encoding="utf-8-sig")
 
     big = df[pd.to_numeric(df["displacement_cc"], errors="coerce") >= BIG_CC]
-    tq_src = big["torque_nm_source"] if "torque_nm_source" in big else pd.Series(index=big.index, dtype=object)
-    tq_crawl = big["torque_nm"].notna() & (tq_src == "crawl")
-    if "spec_is_foreign" in big:
-        tq_crawl_vn = tq_crawl & ~big["spec_is_foreign"].fillna(False).astype(bool)
-    else:
-        tq_crawl_vn = tq_crawl
+    tq = big["torque_nm"].notna()
+    tq_src = big["torque_nm_source"].where(tq) if "torque_nm_source" in big else pd.Series(index=big.index, dtype=object)
 
     print(f"input : {in_path}")
     print(f"output: {out_path} ({len(cov)} rows)")
     print(f"total rows                         : {len(df)}")
     print(f"rows >= {BIG_CC}cc                       : {len(big)}")
-    print(f"  with torque_nm non-null          : {int(big['torque_nm'].notna().sum())}")
-    print(f"  with torque_nm from crawl        : {int(tq_crawl.sum())}")
-    print(f"  ... from crawl, VN-market spec   : {int(tq_crawl_vn.sum())}")
+    print(f"  with torque_nm non-null          : {int(tq.sum())}")
+    for s, k in tq_src.value_counts().items():
+        print(f"    torque_nm_source={s:<17}: {k}")
+    if "spec_is_foreign" in big:   # pre-cut archive: 'crawl' also covered foreign-market specs
+        vn = tq & (tq_src == "crawl") & ~big["spec_is_foreign"].fillna(False).astype(bool)
+        print(f"  ... from crawl, VN-market spec   : {int(vn.sum())}")
     print()
     allrow = cov[cov.brand == "ALL"].set_index("field")
-    cols = ["non_null", "pct_non_null"] + [f"n_{s}" for s in LEGACY_SOURCES] + ["n_crawl_foreign", "n_labelled_but_null"]
+    srcs = [c[2:] for c in allrow.columns if c.startswith("n_") and c not in ("n_labelled_but_null", "n_crawl_foreign")]
+    cols = ["non_null", "pct_non_null"] + [f"n_{s}" for s in srcs if allrow[f"n_{s}"].sum()]         + ["n_crawl_foreign", "n_labelled_but_null"]
     print(allrow[[c for c in cols if c in allrow.columns]].to_string())
-
 
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):

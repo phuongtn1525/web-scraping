@@ -142,6 +142,9 @@ Source coverage of a canonical CSV (brand × field, by `<field>_source`):
 ```bash
 python scripts/source_coverage.py [canonical_csv] [out_csv]   # defaults: archive → reports/coverage_before.csv
 ```
+Task 6 (after): `python scripts/source_coverage.py data/canonical_master.csv reports/coverage_after.csv`
+then `python scripts/coverage_diff.py` → `reports/coverage_diff.csv`. Lineage write-up:
+`docs/data_lineage.md` (update it when sources or coverage change).
 
 Inspect a new brand's site to find CSS selectors before writing a scraper for it:
 ```bash
