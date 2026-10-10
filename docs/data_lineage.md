@@ -152,8 +152,17 @@ URL. More of them come from VN pages than before (168 → 175).
 
 ## 6. Why the price time series covers only June–July 2026
 
-The crawl history in `data/raw/*.csv` spans 26 crawl dates, from 2026-06-11 to 2026-10-10. The
-crawl cadence was very uneven:
+**Reason: the market was mostly frozen, so the crawl frequency was deliberately reduced.** The
+crawl started near-daily in June. During June–July, observation showed that VN list prices
+almost never move. The VN market changes through the model line-up rather than through price:
+- New model years replace old ones on the brand listings.
+- Old models disappear from the listing. Only some brands keep old stock listed, at an unchanged
+  price.
+
+After July, crawling more often added almost no new information. Crawls were therefore spaced
+further and further apart, aimed at catching line-up changes rather than price moves.
+
+The crawl history in `data/raw/*.csv` spans 26 crawl dates, from 2026-06-11 to 2026-10-10:
 
 | Month | Crawl dates |
 |---|---|
@@ -163,22 +172,30 @@ crawl cadence was very uneven:
 | September | 4, 8, 9 |
 | October | 6, 10 |
 
-- **Only June–July has a dense series.** Between 21 June and 29 July the crawl ran 18 times in
-  39 days, near-daily. After 29 July there are only 7 more dates, with gaps of up to 25 days
-  (29 July → 23 August) and 27 days (9 September → 6 October). August to October is a handful of
-  isolated snapshots, not a series.
-- **Listed prices barely move.** Across the 24 dates in `price_history.csv` (11 June to
-  9 September; built by `build_price_history.py`, which skips Moto Guzzi and Royal Enfield),
-  only 2 of 183 models changed price. Both were Kawasaki models on 10 July: the
-  Meguro S1 and W230 each rose by 2,000,000 VND. VN list prices change rarely, so sparse later
-  snapshots add little information.
-- **The October crawls are not directly comparable.**
-  - The 2026-10-10 crawl uses the scrapers fixed in Roadmap task 2. Earlier values of the fields
-    those fixes changed are excluded from backfill (`UNTRUSTED_BEFORE_FIX` in
-    `build_canonical.py`); Royal Enfield price is one example.
-  - The model line-up itself also changed in October: Kawasaki 2027 models replaced
-    2023–2026 pages, and Honda added its 2026 models.
+The data supports this decision:
 
-The canonical dataset is therefore a **cross-section**: each model's latest crawled state.
-`model_status` records which models left the listings. Time-series price analysis should be
-limited to the June–July window.
+- **Prices stayed put.** The 24 dates in `price_history.csv` run from 11 June to 9 September.
+  That file is built by `build_price_history.py`, which skips Moto Guzzi and Royal Enfield.
+  - Only 2 of 183 models changed price: Kawasaki Meguro S1 and W230 each rose by 2,000,000 VND
+    on 10 July.
+  - Every other model kept the same listed price for the whole period.
+- **The line-up changed instead.** 16 models dropped off the brand listings and are kept as
+  `model_status = discontinued`:
+  - Yamaha MT-07, MT-09 and MT-09 SP were replaced by their 2026 pages.
+  - Honda CB650R/CBR650R 2024 and CB350 H'ness were removed.
+  - Kawasaki KLE500 and Vulcan S were replaced by 2027 KLE500 SE / Vulcan S ABS, and the KLX230
+    range was removed.
+  - BMW R 18 Transcontinental, S 1000 R 2022, F 900 XR and R nineT Scrambler were removed.
+
+  New models appeared: Honda's 2026 models and GB350S, and BMW F 450 GS, R 12 G/S and R 12 S.
+- **Only June–July is dense enough for a series.** Between 21 June and 29 July the crawl ran
+  18 times in 39 days. After 29 July there are 7 dates, with gaps of up to 25 days
+  (29 July → 23 August) and 27 days (9 September → 6 October).
+- **The October crawls use the fixed scrapers.**
+  - The 2026-10-10 crawl uses the scrapers fixed in Roadmap task 2.
+  - Earlier values of the fields those fixes changed are not reused (`UNTRUSTED_BEFORE_FIX` in
+    `build_canonical.py`); Royal Enfield price is one example.
+
+The canonical dataset is therefore a **cross-section**: each model's latest crawled state, with
+`model_status` recording which models left the listings. Time-series price analysis is limited
+to the June–July window, and its main finding is price stability itself.
