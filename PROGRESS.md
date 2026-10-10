@@ -106,6 +106,21 @@ Full crawl 2026-10-10 (`python allbrands.py`, 15 brands, all OK) → `data/maste
   → task 3 must decide: null their weight or label them.
 - Labelled non-VN-page fields: oem_foreign (Kawasaki US, RE IN/AU, Voge global, Benda global),
   oem_web_pdf (RE spec PDFs); Harley price_vnd_source = oem_vn (price from VN page, not listing).
-- Same-price warnings (all look like genuine list prices, not misalignment): yamaha Ténéré 700 /
+- Same-price warnings — confirmed correct by user 2026-10-10 (genuine list prices, not
+  misalignment; do not set needs_review for these): yamaha Ténéré 700 /
   Tracer 9 369 tr; kawasaki ZX-6R / Z900 299 tr; harley Road King Special / Street Glide / CVO
   Road Glide 1,339.9 tr; triumph Speed Twin 900 / Tiger Sport 800 399.9 tr.
+
+### Task 3 — build crawl-only canonical (READY, decisions taken 2026-10-10)
+- Weight: weight_kg is treated as one universal "weight" field (brands publish wet/dry/kerb
+  differently). Keep weight_kg on all rows; the 16 carry-over rows without a type get
+  `weight_type = unspecified`. weight_type stays as an informational column.
+- `segment_detail` = scraper `category` (11 values); `other` remapped: Honda GB350S → classic,
+  BMW F 450 GS / R 12 G/S → adventure, BMW R 12 S → retro.
+- `segment_main` (5): naked ← naked; sport ← sport, sport_touring; adventure_offroad ←
+  adventure, dual_sport, supermoto; cruiser_touring ← cruiser, touring; retro_classic ← classic,
+  retro, scrambler.
+- `needs_review` = any of flag_price / flag_torque / flag_range, price_status `undetermined`,
+  weight_type `unknown`, or carry-over row (scraped_at older than the brand's latest crawl).
+  NOT set for the user-confirmed same-price groups.
+- `is_big_displacement` = displacement_cc ≥ 200.
