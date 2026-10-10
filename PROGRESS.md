@@ -150,3 +150,15 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
 - build_canonical: a year in the model name now always defines model_year (stored value only
   fills names without a year); no row changed on current data.
 - Gotcha documented: `allbrands.py --only/--skip` rewrites master_models.csv with only those brands.
+
+### Task 5 — QA gate ✅ (2026-10-10)
+- `validate.py` → `reports/qa_report.csv` (level, check, brand, model_name, model_key, field,
+  detail); exit 1 on any error. Standard pipeline: allbrands.py → build_canonical.py → validate.py.
+- Current canonical (190 rows): PASS — 0 errors, 13 warnings: same_price_diff_displacement 12
+  rows in 5 groups (Harley 1,339.9 tr ×3, Kawasaki 151 tr KLX230S/KLX230SM/Ninja 500, Kawasaki
+  299 tr ZX-6R/Z900, Triumph 399.9 tr, Yamaha 369 tr Tracer 9/Ténéré 700 — all user-confirmed)
+  and price_is_odd 1 (Harley Nightster 599,900,900, confirmed).
+- Negative test: a corrupted copy (pdf source, foreign value without URL, estimate column,
+  missing weight_type, wrong is_big_displacement, duplicate key) → all 6 caught, exit 1.
+- weight_type has no own source column (scrapers take it from the same weight label); the
+  "different source" check runs only if a `weight_type_source` column ever appears.

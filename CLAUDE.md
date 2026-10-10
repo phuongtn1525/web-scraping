@@ -128,6 +128,15 @@ Refuses to write (exit 1) if any value has a source outside the allowed page typ
 lacks its `<field>_url`, weight/type are unpaired, or (brand, model_key) is duplicated.
 `legacy/reconcile.py` is the old crawl+PDF reconcile — do not run or extend it.
 
+QA gate — must PASS (exit 0) before any export (e.g. Supabase):
+```bash
+python validate.py [canonical_csv] [report_csv]   # defaults: data/canonical_master.csv → reports/qa_report.csv
+```
+Errors (fail): source outside allowed types, oem_foreign/static_fallback without URL,
+`price_vnd_estimate` column, weight without type / type from another source, ≥200cc without
+displacement or inconsistent `is_big_displacement`, duplicate (brand, model_key). Warnings only:
+same price for different displacement within a brand, `price_is_odd`.
+
 Source coverage of a canonical CSV (brand × field, by `<field>_source`):
 ```bash
 python scripts/source_coverage.py [canonical_csv] [out_csv]   # defaults: archive → reports/coverage_before.csv
@@ -140,13 +149,13 @@ python utils/selector_finder.py
 # prints candidate elements/classes, optionally dumps raw HTML to logs/<brand>_raw.html
 ```
 
-There is no test suite or linter configured in this repo (Roadmap task 5 adds a QA gate).
+There is no test suite or linter configured in this repo; `validate.py` is the data QA gate.
 
 ## Architecture
 
 ### Pipeline and scraper registry
 
-Pipeline: `allbrands.py` → `build_canonical.py` (→ `validate.py` after Roadmap task 5).
+Pipeline: `allbrands.py` → `build_canonical.py` → `validate.py`.
 
 - **`scrapers/__init__.py` `SCRAPERS`** is the single registry (brand key → scraper class). The
   key is also the history file name `data/raw/<key>.csv`. Register new brands there only.
