@@ -134,7 +134,8 @@ python validate.py [canonical_csv] [report_csv]   # defaults: data/canonical_mas
 ```
 Errors (fail): source outside allowed types, oem_foreign/static_fallback without URL,
 `price_vnd_estimate` column, weight without type / type from another source, ≥200cc without
-displacement or inconsistent `is_big_displacement`, duplicate (brand, model_key). Warnings only:
+displacement or inconsistent `is_big_displacement`, duplicate (brand, model_key), invalid
+`model_status`. Warnings only:
 same price for different displacement within a brand, `price_is_odd`.
 
 Source coverage of a canonical CSV (brand × field, by `<field>_source`):
@@ -215,7 +216,8 @@ is a superset/reshaping of `SCHEMA_FIELDS` — the two are not automatically kep
 
 ### Canonical layer (`build_canonical.py`)
 
-Crawl-only: reads `data/master_models.csv`, writes `data/canonical_master.csv`. `<field>_source`
+Crawl-only: reads `data/master_models.csv` (+ crawl history `data/raw/*.csv` for backfill),
+writes `data/canonical_master.csv`. `<field>_source`
 holds the source **page type** — one of `oem_vn`, `dealer_vn`, `oem_web_pdf`, `oem_foreign`,
 `static_fallback` — plus `<field>_url`. Scraper-set labels win; unlabelled values take the page
 type of the row's own `source_url` via `HOST_PAGE_TYPES` (add a host there when adding a brand,
@@ -226,8 +228,16 @@ or the build fails). 3-state price status, no estimate columns, no PDF data.
   `SEGMENT_MAIN` (naked / sport / adventure_offroad / cruiser_touring / retro_classic).
 - `weight_kg` is one universal weight field; `weight_type` is informational (`unspecified` when
   the page gives a plain weight).
+- `model_status`: `discontinued` = model taken down from the brand's listing (absent from the
+  brand's latest crawl, row kept from an older snapshot), else `continued`. Not a review reason.
+- **History backfill** (user rule 2026-10-10: full known data beats gaps): a field the latest
+  crawl left empty / `contact` is filled from the most recent older crawl of the same
+  (brand, model_name) that had it, keeping that row's page type + URL; `backfilled_fields`
+  records `field@date`. Never donors: values from scraper code removed in task 2
+  (`UNTRUSTED_BEFORE_FIX`), and manual clean-up cells that only copied an earlier crawl
+  (`reports/raw_fills_20261006.csv`). Ducati VN Facebook prices (URL kept) are valid donors.
 - `needs_review` + `review_reasons`: flag_price/flag_torque/flag_range, price undetermined,
-  weight_type unknown, carry-over row (not in the brand's latest crawl), no segment.
+  weight_type unknown, no segment.
 
 ### Data layout
 

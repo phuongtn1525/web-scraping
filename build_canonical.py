@@ -6,6 +6,8 @@ and <field>_url (the page it came from).
 
 Usage: python build_canonical.py [master_csv] [out_csv]
 """
+import glob
+import os
 import sys
 from urllib.parse import urlparse
 
@@ -17,6 +19,22 @@ from utils.canonical import (
 )
 
 MASTER_CSV = "data/master_models.csv"
+HISTORY_GLOB = "data/raw/*.csv"          # per-brand crawl history written by allbrands.py
+RAW_FILLS_CSV = "reports/raw_fills_20261006.csv"   # manual raw clean-up log (pre task 0)
+
+# History values written by scraper code that task 2 removed (hardcoded patches, cylinder
+# inference from the name, third-party/cross-model values) are never used as backfill donors.
+TASK2_FIX_DATE = "2026-10-10"
+UNTRUSTED_BEFORE_FIX = {
+    ("aprilia", "cylinders"), ("aprilia", "torque_nm"),
+    ("moto_guzzi", "cylinders"), ("moto_guzzi", "torque_nm"),
+    ("ducati", "cylinders"), ("ducati", "weight_kg"), ("ducati", "seat_height_mm"),
+    ("ducati", "tank_liter"),
+    ("royal_enfield", "price_vnd"),
+    ("voge", "seat_height_mm"),
+    ("benda", "torque_nm"), ("benda", "seat_height_mm"),
+    ("kawasaki", "tank_liter"),   # W175 static tank was unlabelled before the fix
+}
 OUT_PATH = "data/canonical_master.csv"
 
 ALLOWED_SOURCES = {"oem_vn", "dealer_vn", "oem_web_pdf", "oem_foreign", "static_fallback"}
@@ -41,6 +59,7 @@ HOST_PAGE_TYPES = {
     ("www.mforcevn.com", ""): "dealer_vn",                   # MForce: Benda/Brixton/CFMOTO/QJ/Voge
     ("motoplexsaigon.com", ""): "dealer_vn",                 # Motoplex: Aprilia/Moto Guzzi
     ("maxmoto.vn", ""): "dealer_vn",
+    ("www.facebook.com", "/ducativietnamofficial"): "oem_vn",   # Ducati VN official page (CLAUDE.md)
 }
 
 # segment_detail = scraper category, except rows the scraper could only call "other".
@@ -61,11 +80,11 @@ SEGMENT_MAIN = {
 
 CANONICAL_COLS = (
     ["brand", "model_name", "model_name_raw", "model_year", "model_key", "model_family_key",
-     "segment_detail", "segment_main", "is_big_displacement", "availability"]
+     "segment_detail", "segment_main", "is_big_displacement", "model_status"]
     + [c for f in VALUE_FIELDS[1:] for c in (
         [f, f"{f}_source", f"{f}_url"] + (["weight_type"] if f == "weight_kg" else []))]
     + ["price_vnd", "price_vnd_source", "price_vnd_url", "price_status", "price_is_odd",
-       "has_foreign_spec", "source_url", "scraped_at", "is_carry_over",
+       "has_foreign_spec", "backfilled_fields", "source_url", "scraped_at",
        "flag_price", "flag_torque", "flag_range", "needs_review", "review_reasons"]
 )
 
@@ -101,8 +120,97 @@ def label_sources(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def build(master: pd.DataFrame) -> pd.DataFrame:
+def _usable(row, field) -> bool:
+    """Does this row hold a real value for field? A price must be numeric and not marked
+    not-listed (harley/cfmoto keep a stale number next to price_status=not_listed)."""
+    if field == "price_vnd":
+        return (pd.notna(pd.to_numeric(row.get("price_vnd"), errors="coerce"))
+                and str(row.get("price_status")).lower() not in {"contact", "not_listed"})
+    return pd.notna(pd.to_numeric(row.get(field), errors="coerce"))
+
+
+def _row_source(row, field):
+    """(page type, url) of a field's value in a raw history row."""
+    src, url = row.get(f"{field}_source"), row.get(f"{field}_url")
+    if isinstance(src, str) and src:
+        return src, url
+    url = row.get("source_url")
+    if field == "price_vnd" and isinstance(row.get("price_source_url"), str):
+        url = row.get("price_source_url")
+    return page_type(url), url
+
+
+def backfill_from_history(df: pd.DataFrame, history: pd.DataFrame) -> pd.DataFrame:
+    """Fill fields the latest crawl left empty (or 'contact') from the most recent older crawl of
+    the same (brand, model_name) that had the value (user rule 2026-10-10: a model with full
+    known data beats one with gaps). The value keeps its original page type + URL, and the
+    field@date goes into backfilled_fields. weight_type travels with weight_kg."""
+    df["backfilled_fields"] = ""
+    if history.empty:
+        return df
+    history = history.assign(_t=pd.to_datetime(history["scraped_at"], errors="coerce"))
+    groups = {k: g.sort_values("_t", ascending=False) for k, g in history.groupby(["brand", "model_name"])}
+    for i, row in df.iterrows():
+        older = groups.get((row["brand"], row["model_name"]))
+        if older is None:
+            continue
+        older = older[older["_t"] < pd.to_datetime(row["scraped_at"], errors="coerce")]
+        filled = []
+        for f in VALUE_FIELDS:
+            if _usable(row, f):
+                continue
+            donors = [r for _, r in older.iterrows() if _usable(r, f)]
+            if not donors:
+                continue
+            d = donors[0]
+            src, url = _row_source(d, f)
+            if df[f].dtype != object:
+                df[f] = df[f].astype(object)
+            df.at[i, f] = float(pd.to_numeric(d[f]))
+            df.at[i, f"{f}_source"], df.at[i, f"{f}_url"] = src, url
+            if f == "price_vnd":
+                df.at[i, "price_status"] = "listed"
+            if f == "weight_kg":
+                df.at[i, "weight_type"] = d.get("weight_type")
+            filled.append(f"{f}@{str(d['scraped_at'])[:10]}")
+        df.at[i, "backfilled_fields"] = ";".join(filled)
+    return df
+
+
+def load_history(pattern=HISTORY_GLOB, fills_path=RAW_FILLS_CSV) -> pd.DataFrame:
+    frames = [pd.read_csv(p, encoding="utf-8-sig", dtype=str).assign(_file=p.replace(os.sep, "/"))
+              for p in sorted(glob.glob(pattern))]
+    if not frames:
+        return pd.DataFrame()
+    hist = pd.concat(frames, ignore_index=True, sort=False)
+    day = hist["scraped_at"].astype(str).str[:10]
+
+    for brand, field in UNTRUSTED_BEFORE_FIX:
+        if field in hist:
+            hist.loc[(hist["brand"] == brand) & (day < TASK2_FIX_DATE), field] = np.nan
+
+    # Manual clean-up cells that were only copies of an earlier crawl are dropped, so backfill
+    # reaches the original crawl row (its own date + URL). Fills with their own source (Ducati VN
+    # Facebook prices, URL in price_source_url) stay.
+    try:
+        fills = pd.read_csv(fills_path, encoding="utf-8-sig", dtype=str)
+    except FileNotFoundError:
+        fills = pd.DataFrame()
+    for _, f in fills[fills.get("donor_scraped_at", pd.Series(dtype=str)).notna()].iterrows():
+        mask = ((hist["_file"] == f["file"]) & (hist["model_name"] == f["model_name"])
+                & (day == str(f["row_scraped_at"])[:10]))
+        if f["field"] in hist:
+            hist.loc[mask, f["field"]] = np.nan
+    return hist
+
+
+def build(master: pd.DataFrame, history: pd.DataFrame | None = None) -> pd.DataFrame:
     df = master.copy()
+    for col in [c for f in VALUE_FIELDS for c in (f"{f}_source", f"{f}_url")] + ["weight_type", "price_status"]:
+        if col not in df:
+            df[col] = np.nan
+        df[col] = df[col].astype(object)
+    df = backfill_from_history(df, history if history is not None else pd.DataFrame())
 
     # --- names / year / key
     df["model_name_raw"] = df["model_name"]
@@ -156,9 +264,11 @@ def build(master: pd.DataFrame) -> pd.DataFrame:
     spec_src_cols = [f"{f}_source" for f in VALUE_FIELDS[1:]]
     df["has_foreign_spec"] = df[spec_src_cols].isin({"oem_foreign", "static_fallback"}).any(axis=1)
 
-    # carry-over: model not seen in the brand's latest crawl, kept from an older snapshot
+    # discontinued = taken down from the brand's listing: absent from the brand's latest crawl
+    # (row kept from an older snapshot). Still listed = continued.
     scraped = pd.to_datetime(df["scraped_at"], errors="coerce").dt.normalize()
-    df["is_carry_over"] = scraped < scraped.groupby(df["brand"]).transform("max")
+    carry_over = scraped < scraped.groupby(df["brand"]).transform("max")
+    df["model_status"] = np.where(carry_over, "discontinued", "continued")
 
     # --- QA flags + needs_review (auto-flag for a human; never excludes the row)
     df["flag_price"] = flag_price(df["price_vnd"])
@@ -170,7 +280,6 @@ def build(master: pd.DataFrame) -> pd.DataFrame:
         "flag_range": df["flag_range"],
         "price_undetermined": df["price_status"] == "undetermined",
         "weight_type_unknown": df["weight_type"] == "unknown",
-        "carry_over": df["is_carry_over"],
         "no_segment": df["segment_detail"].isna(),
     }
     reason_df = pd.DataFrame(reasons).fillna(False).astype(bool)
@@ -208,7 +317,10 @@ def report(out: pd.DataFrame, n_in: int) -> None:
           f"{int((out['is_big_displacement'] & out['torque_nm'].notna()).sum())}")
     print(f"  price_status: {out['price_status'].value_counts().to_dict()}")
     print(f"  price_is_odd: {int(out['price_is_odd'].sum())} | has_foreign_spec: "
-          f"{int(out['has_foreign_spec'].sum())} | carry-over: {int(out['is_carry_over'].sum())}")
+          f"{int(out['has_foreign_spec'].sum())} | model_status: {out['model_status'].value_counts().to_dict()}")
+    bf = out["backfilled_fields"].fillna("")
+    print(f"  backfilled from history: {int((bf != '').sum())} rows, fields "
+          f"{bf[bf != ''].str.split(';').explode().str.split('@').str[0].value_counts().to_dict()}")
     print(f"  segment_main: {out['segment_main'].value_counts(dropna=False).to_dict()}")
     print(f"  weight_type: {out['weight_type'].value_counts(dropna=False).to_dict()}")
     print(f"  needs_review: {int(out['needs_review'].sum())}")
@@ -221,7 +333,7 @@ def report(out: pd.DataFrame, n_in: int) -> None:
 
 def main(master_path=MASTER_CSV, out_path=OUT_PATH):
     master = pd.read_csv(master_path, encoding="utf-8-sig")
-    out = build(master)
+    out = build(master, load_history())
     errors = check(out)
     if errors:
         print("Canonical NOT written — integrity check failed:")

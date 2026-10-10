@@ -162,3 +162,20 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
   missing weight_type, wrong is_big_displacement, duplicate key) → all 6 caught, exit 1.
 - weight_type has no own source column (scrapers take it from the same weight label); the
   "different source" check runs only if a `weight_type_source` column ever appears.
+
+### Pre-task-6 review (2026-10-10)
+- User re-confirmed all same-price warnings: Harley (same price, different types), Kawasaki
+  (different classes), Triumph, Yamaha — correct.
+- New `model_status` (continued 174 / discontinued 16) replaces `availability`/`is_carry_over`.
+  Live check of the 16: Yamaha MT-07/MT-09/MT-09 SP redirect to the 2026 pages; Honda ×3 and BMW
+  R 18 Transcontinental / S 1000 R 2022 → 404; Kawasaki KLE500/KLX230 R/S/SM/Vulcan S →
+  "Không Tìm Thấy Trang". Kawasaki Z H2 SE, BMW F 900 XR, R nineT Scrambler pages still open
+  by direct URL but are off the listing → discontinued (user decision).
+- Discontinued no longer sets needs_review → needs_review 19 → 2 (Ducati Streetfighter V2
+  weight_type unknown; Harley Nightster odd price).
+- History backfill added (see CLAUDE.md): 6 rows — Ducati Diavel V4 939 tr, Hypermotard 950 SP
+  619 tr, Multistrada V2 S 559 tr, Panigale V2 S 599 tr (Ducati VN Facebook, URLs kept;
+  on_request 14 → 10); BMW R 1300 GS tank 19 L (crawl 2026-09-08, r1300gs.html); CFMOTO 450SR
+  seat 785 mm (crawl 2026-09-08). Aprilia RX/SX 125 cylinders stay null (history values were
+  inferred from the name — blocked).
+- validate.py: + model_status check. PASS, 0 errors, 13 warnings (all confirmed).

@@ -7,6 +7,7 @@ Errors (exit code 1):
   - weight_kg without weight_type, or weight_type from a different source than weight_kg
   - a ≥200cc row without displacement_cc / is_big_displacement inconsistent with displacement_cc
   - duplicate (brand, model_key)
+  - model_status not in {continued, discontinued}
 Warnings (reported, never fail):
   - identical price for clearly different displacement within a brand
   - price_is_odd
@@ -107,6 +108,14 @@ def check_duplicates(df):
             for _, r in df[dup].iterrows()]
 
 
+def check_model_status(df):
+    if "model_status" not in df:
+        return [_finding("error", "model_status_missing", field="model_status")]
+    bad = ~df["model_status"].isin({"continued", "discontinued"})
+    return [_finding("error", "model_status_invalid", r, "model_status", repr(r["model_status"]))
+            for _, r in df[bad].iterrows()]
+
+
 def warn_same_price(df):
     out = []
     price = pd.to_numeric(df["price_vnd"], errors="coerce")
@@ -128,7 +137,7 @@ def warn_odd_price(df):
 
 
 CHECKS = [check_sources, check_no_estimate, check_weight, check_displacement, check_duplicates,
-          warn_same_price, warn_odd_price]
+          check_model_status, warn_same_price, warn_odd_price]
 
 
 def main(canonical_path=CANONICAL_CSV, report_path=REPORT_CSV) -> int:
