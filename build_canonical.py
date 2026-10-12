@@ -82,6 +82,22 @@ SPEC_CORRECTIONS = {
     # bmw_scraper animated facts stored "77 | kW (105 hp)" as 77 hp (fixed 2026-10-12;
     # page copy: logs/bmw_f-900-xr_raw.html)
     ("bmw", "F 900 XR", "horsepower_hp"): 105,
+    # aprilia/motoguzzi scrapers (Motoplex) took the rounded product-box size ("1100cc") over
+    # the detailed spec list (fixed 2026-10-12; values re-read from each detail page)
+    ("aprilia", "Aprilia RS660", "displacement_cc"): 659,
+    ("aprilia", "Aprilia RSV4 Base", "displacement_cc"): 1099,
+    ("aprilia", "Aprilia RSV4 Factory", "displacement_cc"): 1099,
+    ("aprilia", "Aprilia RX 125", "displacement_cc"): 124.2,
+    ("aprilia", "Aprilia SX 125", "displacement_cc"): 124.2,
+    ("aprilia", "Aprilia Tuareg 660", "displacement_cc"): 659,
+    ("aprilia", "Aprilia Tuono 660", "displacement_cc"): 659,
+    ("aprilia", "Aprilia Tuono V4", "displacement_cc"): 1077,
+    ("aprilia", "Aprilia Tuono V4 Factory", "displacement_cc"): 1077,
+    ("moto_guzzi", "Moto Guzzi V100", "displacement_cc"): 1042,
+    ("moto_guzzi", "Moto Guzzi V7 Special", "displacement_cc"): 853,
+    ("moto_guzzi", "Moto Guzzi V7 Stone", "displacement_cc"): 853,
+    ("moto_guzzi", "Moto Guzzi V85 TT", "displacement_cc"): 853,
+    ("moto_guzzi", "Moto Guzzi V9 Bobber", "displacement_cc"): 853,
 }
 SEGMENT_MAIN = {
     "naked": "naked",

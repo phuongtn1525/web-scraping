@@ -239,3 +239,17 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
   (F 900 XR horsepower_hp 77 → 105; source and URL unchanged) — no re-crawl needed.
 - Rebuild: exactly 1 cell changed; price_history.csv unchanged; validate.py PASS (0 errors).
   Backup: `data/backup_20261012_bmw_hp/`. Re-exported `export/platform/`.
+
+### Spec fix — Motoplex rounded displacement (Aprilia, Moto Guzzi) ✅ (2026-10-12)
+- motoplexsaigon.com product pages show a rounded engine size in the product box ("1100cc")
+  and the exact one in the detailed spec list ("Phân khối: 1077cc"). Both scrapers set the box
+  value first, so every Aprilia and Moto Guzzi row carried the rounded size (Tuono V4 1100 for
+  1077, V100 1100 for 1042, 660 for 659, 850 for 853). Found by the platform's spec cross-check.
+- `scrapers/aprilia_scraper.py`, `scrapers/motoguzzi_scraper.py`: the detailed spec list wins;
+  the box only fills a missing value. Re-reading the 14 detail pages with the fixed scrapers
+  changed displacement only (power and torque identical).
+- `build_canonical.py` `SPEC_CORRECTIONS`: the 14 values read from those pages, for the rows
+  already in the history. Rebuild: exactly 14 cells changed; price_history.csv unchanged;
+  validate.py PASS. Backup: `data/backup_20261012_motoplex_cc/`. Re-exported `export/platform/`.
+- Checked and kept: Ninja H2R torque 141.7 Nm is what kawasaki-motors.vn publishes (the global
+  figure is 165 Nm) — the crawl copies the VN page faithfully.

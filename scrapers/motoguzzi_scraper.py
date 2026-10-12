@@ -335,14 +335,16 @@ class MotoGuzziScraper(BaseScraper):
         if image_url:
             data["image_url"] = image_url
 
-        capacity = self._scrape_capacity_from_detail(soup)
-        if capacity:
-            data["displacement_cc"] = capacity
-
         specs = self._scrape_specs_from_html(soup)
         for key, value in specs.items():
             if value is not None and data.get(key) in (None, "", 0):
                 data[key] = value
+
+        # the product box rounds the engine size ("1100cc" for a 1077 cc Tuono V4): the
+        # detailed spec list wins, the box only fills a missing value
+        capacity = self._scrape_capacity_from_detail(soup)
+        if capacity and data.get("displacement_cc") in (None, "", 0):
+            data["displacement_cc"] = capacity
 
         if specs:
             data["spec_source_type"] = "html"
