@@ -210,3 +210,32 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
 - October price moves in the snapshots: BMW R 1300 GS 789 → 849 tr, Kawasaki Eliminator 500 and
   Vulcan S ABS (all new model-year pages under the same name), and Yamaha MT-03 129 → 132 tr on
   the same page. Added to docs/data_lineage.md §6.
+
+### Segment fix — Harley Sportster family → cruiser ✅ (2026-10-11)
+- harleyvietnam.vn files Nightster, Nightster Special and Sportster S under its "Sport" group
+  (group id 2), so they were exported as `sport` — a Harley marketing label, not the cross-brand
+  segment (sport = supersport bikes elsewhere). User decision: map them to `cruiser`.
+- `scrapers/harley_scraper.py`: group "2" and the nightster/sportster keywords now give
+  `cruiser` (new crawls). `build_canonical.py` `SEGMENT_OVERRIDES` fixes the 3 rows already in
+  the crawl history — no re-crawl needed.
+- Rebuilt without the fix first: identical to the existing canonical (0 diffs). After the fix:
+  exactly 3 rows changed (segment_detail sport→cruiser, segment_main sport→cruiser_touring);
+  price_history.csv unchanged; validate.py PASS (0 errors). Backup:
+  `data/backup_20261011_harley_segment/`. Re-exported `export/platform/`.
+
+### Spec fix — BMW animated-facts parser (kW stored as HP) ✅ (2026-10-12)
+- bmw-motorcycles.vn detail pages show key facts as a number + a description, e.g.
+  `77` + `kW (105 hp) công suất cực đại`. `_parse_animated_facts` took the number without its
+  unit, so F 900 XR was exported with 77 HP (the page says 105 hp). Found by cross-checking the
+  hand-saved BMW spec sheet in the platform repo (`data/specs/`).
+- `scrapers/bmw_scraper.py`: the power fact is now parsed together with its unit
+  (`_parse_power_hp`: published HP wins, kW is converted). Two latent mis-matches in the same
+  function also fixed (not in the data — the technical page filled those fields first):
+  "kg trọng lượng ..., đầy nhiên liệu" read as tank volume and "lít dung tích bình xăng" read as
+  displacement (branch order now weight → tank → displacement), and "3,8 lít/100 km" (fuel
+  consumption) read as tank volume. Re-parsing the 5 saved pages in `logs/bmw_*_raw.html` now
+  gives the values printed on each page.
+- `build_canonical.py` `SPEC_CORRECTIONS` fixes the row already in the crawl history
+  (F 900 XR horsepower_hp 77 → 105; source and URL unchanged) — no re-crawl needed.
+- Rebuild: exactly 1 cell changed; price_history.csv unchanged; validate.py PASS (0 errors).
+  Backup: `data/backup_20261012_bmw_hp/`. Re-exported `export/platform/`.

@@ -62,12 +62,26 @@ HOST_PAGE_TYPES = {
     ("www.facebook.com", "/ducativietnamofficial"): "oem_vn",   # Ducati VN official page (CLAUDE.md)
 }
 
-# segment_detail = scraper category, except rows the scraper could only call "other".
+# segment_detail = scraper category, except rows the scraper could only call "other", and rows
+# whose crawled category is a brand marketing label rather than the cross-brand segment.
 SEGMENT_OVERRIDES = {
     ("honda", "GB350S"): "classic",
     ("bmw", "F 450 GS"): "adventure",
     ("bmw", "R 12 G/S"): "adventure",
     ("bmw", "R 12 S"): "retro",
+    # Harley VN lists the Sportster family under "Sport"; they are cruisers. harley_scraper.py
+    # now maps them to cruiser for new crawls — these entries fix rows already in the history.
+    ("harley_davidson", "Nightster"): "cruiser",
+    ("harley_davidson", "Nightster Special"): "cruiser",
+    ("harley_davidson", "Sportster S"): "cruiser",
+}
+# Spec values a since-fixed parser bug mis-read from the brand's own page; each entry is the
+# value printed on that page (source and URL unchanged). Rows already in the crawl history keep
+# the bad value until a re-crawl, so these fix them here.
+SPEC_CORRECTIONS = {
+    # bmw_scraper animated facts stored "77 | kW (105 hp)" as 77 hp (fixed 2026-10-12;
+    # page copy: logs/bmw_f-900-xr_raw.html)
+    ("bmw", "F 900 XR", "horsepower_hp"): 105,
 }
 SEGMENT_MAIN = {
     "naked": "naked",
@@ -211,6 +225,8 @@ def build(master: pd.DataFrame, history: pd.DataFrame | None = None) -> pd.DataF
             df[col] = np.nan
         df[col] = df[col].astype(object)
     df = backfill_from_history(df, history if history is not None else pd.DataFrame())
+    for (brand, name, field), value in SPEC_CORRECTIONS.items():
+        df.loc[(df["brand"] == brand) & (df["model_name"] == name), field] = value
 
     # --- names / year / key
     df["model_name_raw"] = df["model_name"]

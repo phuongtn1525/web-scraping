@@ -339,20 +339,28 @@ class BMWScraper(BaseScraper):
 
             desc = self._strip_accents(desc_el.get_text(" ", strip=True).lower())
 
-            if "cc" in desc or "dung tich" in desc:
-                specs.setdefault("displacement_cc", value)
-            elif "binh" in desc or "nhien lieu" in desc or "xang" in desc:
-                specs.setdefault("tank_liter", value)
-            elif "trong luong" in desc or "khoi luong" in desc or desc.startswith("kg"):
+            # weight first: "kg trong luong xe, day nhien lieu" mentions fuel; tank before
+            # displacement: "lit dung tich binh xang" mentions "dung tich"
+            if "trong luong" in desc or "khoi luong" in desc or desc.startswith("kg"):
                 if "weight_kg" not in specs:
                     specs["weight_kg"] = value
                     specs["weight_type"] = self._weight_type_from_label(desc) or "unknown"
+            elif "100 km" in desc or "100km" in desc:
+                continue  # fuel consumption ("lit/100 km"), not tank volume
+            elif "binh" in desc or desc.startswith(("lit", "l ")):
+                specs.setdefault("tank_liter", value)
+            elif "cc" in desc or "dung tich" in desc:
+                specs.setdefault("displacement_cc", value)
             elif "mo-men" in desc or "mo men" in desc or "xoan" in desc or desc.startswith("nm"):
                 specs.setdefault("torque_nm", value)
             elif "chieu cao yen" in desc or "yen" in desc:
                 specs.setdefault("seat_height_mm", value)
-            elif "cong suat" in desc or "ma luc" in desc or desc.startswith(("hp", "ps")):
-                specs.setdefault("horsepower_hp", value)
+            elif "cong suat" in desc or "ma luc" in desc or desc.startswith(("hp", "ps", "kw")):
+                # the fact number may be in kW ("77" + "kW (105 hp) ..."): parse it together
+                # with its unit so the published HP wins and kW is never stored as HP
+                power = self._parse_power_hp(f"{num_el.get_text(' ', strip=True)} {desc}")
+                if power:
+                    specs.setdefault("horsepower_hp", power)
 
         return specs
 

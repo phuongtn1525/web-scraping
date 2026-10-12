@@ -99,14 +99,17 @@ class HarleyScraper(BaseScraper):
         "1365": "touring",
         "1316": "cruiser",
         "1318": "adventure",
-        "2": "sport",
+        # harleyvietnam.vn files the Sportster family (Nightster, Sportster S) under its "Sport"
+        # group, but they are cruisers (low seat, ~90-120 HP, 220+ kg) — map to the cross-brand
+        # segment, not Harley's marketing label (user decision 2026-10-11)
+        "2": "cruiser",
     }
 
     CATEGORY_KEYWORDS = {
         "touring": ["road king", "street glide", "road glide", "ultra", "cvo"],
-        "cruiser": ["breakout", "fat boy", "heritage", "low rider", "street bob"],
+        "cruiser": ["breakout", "fat boy", "heritage", "low rider", "street bob",
+                    "nightster", "sportster"],
         "adventure": ["pan america"],
-        "sport": ["nightster", "sportster"],
     }
 
     def scrape(self) -> list[dict]:
