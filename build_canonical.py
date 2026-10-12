@@ -74,6 +74,49 @@ SEGMENT_OVERRIDES = {
     ("harley_davidson", "Nightster"): "cruiser",
     ("harley_davidson", "Nightster Special"): "cruiser",
     ("harley_davidson", "Sportster S"): "cruiser",
+    # Cross-brand style taxonomy (user decision 2026-10-12). Distributors label body style
+    # inconsistently (BMW R 18 B is a "cruiser" while the Harley Street Glide is "touring"), so
+    # these rows follow written definitions, the brand's own family name where it is clear:
+    #   sport_touring  road-only (17" wheels front and rear), upright, fairing, luggage-ready
+    #   bagger         fixed fairing + hard saddlebags, or the brand's touring family
+    #   touring        full dresser: bagger + top case (long-distance two-up)
+    #   adventure      19"/21" front wheel, built for unpaved roads
+    #   supermoto / dual_sport / bobber / power_cruiser: sub-styles of naked / adventure / cruiser
+    ("yamaha", "TRACER 9"): "sport_touring",          # Yamaha: "Sport Touring"
+    ("yamaha", "TRACER 9 GT"): "sport_touring",
+    ("yamaha", "Tracer 9"): "sport_touring",
+    ("yamaha", "Tracer 9 GT"): "sport_touring",
+    ("bmw", "F 900 XR"): "sport_touring",
+    ("kawasaki", "VERSYS 650"): "sport_touring",       # 17"/17" road wheels
+    ("triumph", "TIGER SPORT 660"): "sport_touring",   # 17"/17" road wheels, unlike the Tiger 900
+    ("triumph", "TIGER SPORT 800"): "sport_touring",
+    ("ducati", "Multistrada V4 RS"): "sport_touring",  # 17" front, unlike the 19" Multistrada V4 S
+    ("triumph", "TIGER 850 SPORT"): "adventure",        # Tiger 900 family, 19" front
+    ("harley_davidson", "Street Glide"): "bagger",      # Harley: Grand American Touring
+    ("harley_davidson", "Road Glide"): "bagger",
+    ("harley_davidson", "CVO Street Glide"): "bagger",
+    ("harley_davidson", "CVO Road Glide"): "bagger",
+    ("harley_davidson", "CVO Road Glide ST"): "bagger",
+    ("harley_davidson", "Road King Special"): "bagger",
+    ("harley_davidson", "Low Rider ST"): "bagger",      # frame-mounted fairing + hard bags
+    ("bmw", "R 18 B"): "bagger",
+    ("harley_davidson", "Street Glide Ultra"): "touring",
+    ("bmw", "R 18 Transcontinental"): "touring",
+    ("ducati", "Diavel V4"): "power_cruiser",
+    ("triumph", "ROCKET 3 R"): "power_cruiser",
+    ("triumph", "ROCKET 3 GT"): "power_cruiser",
+    ("harley_davidson", "Street Bob"): "bobber",
+    ("moto_guzzi", "Moto Guzzi V9 Bobber"): "bobber",
+    ("triumph", "BONNEVILLE BOBBER"): "bobber",
+    ("ducati", "Hypermotard 698 Mono"): "supermoto",
+    ("ducati", "Hypermotard 950"): "supermoto",
+    ("ducati", "Hypermotard 950 RVE"): "supermoto",
+    ("ducati", "Hypermotard 950 SP"): "supermoto",
+    ("kawasaki", "KLX230SM"): "supermoto",
+    ("kawasaki", "KLX230R"): "dual_sport",
+    ("kawasaki", "KLX230S"): "dual_sport",
+    ("yamaha", "XSR700"): "retro",                     # Yamaha: "Sport Heritage", not scramblers
+    ("yamaha", "XSR900"): "retro",
 }
 # Spec values a since-fixed parser bug mis-read from the brand's own page; each entry is the
 # value printed on that page (source and URL unchanged). Rows already in the crawl history keep
@@ -100,11 +143,11 @@ SPEC_CORRECTIONS = {
     ("moto_guzzi", "Moto Guzzi V9 Bobber", "displacement_cc"): 853,
 }
 SEGMENT_MAIN = {
-    "naked": "naked",
+    "naked": "naked", "supermoto": "naked",   # road supermotos, as the platform's segment
     "sport": "sport", "sport_touring": "sport",
     "adventure": "adventure_offroad", "dual_sport": "adventure_offroad",
-    "supermoto": "adventure_offroad",
-    "cruiser": "cruiser_touring", "touring": "cruiser_touring",
+    "cruiser": "cruiser_touring", "bobber": "cruiser_touring", "power_cruiser": "cruiser_touring",
+    "touring": "cruiser_touring", "bagger": "cruiser_touring",
     "classic": "retro_classic", "retro": "retro_classic", "scrambler": "retro_classic",
 }
 

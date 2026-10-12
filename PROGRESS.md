@@ -253,3 +253,15 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
   validate.py PASS. Backup: `data/backup_20261012_motoplex_cc/`. Re-exported `export/platform/`.
 - Checked and kept: Ninja H2R torque 141.7 Nm is what kawasaki-motors.vn publishes (the global
   figure is 165 Nm) — the crawl copies the VN page faithfully.
+
+### Taxonomy — cross-brand body styles ✅ (2026-10-12)
+- Distributors file body style inconsistently: BMW R 18 B ("cruiser") and the Harley Street
+  Glide ("touring") are the same kind of bike; sport tourers on 17" wheels (Tracer 9, F 900 XR,
+  Tiger Sport) sat in "touring" next to full dressers three to five times their price; the
+  Hypermotard was "naked" but the KLX230SM "adventure". User decision: a two-level taxonomy.
+- `SEGMENT_OVERRIDES` gains 34 rows following written definitions (comment block in
+  `build_canonical.py`): sport_touring, bagger, touring (full dresser), power_cruiser, bobber,
+  supermoto, dual_sport; Tiger 850 Sport → adventure; XSR700/900 → retro (Yamaha "Sport
+  Heritage", not scramblers). `SEGMENT_MAIN` maps the new styles; supermoto → naked.
+- Rebuild: 35 rows changed, only segment_detail / segment_main; validate.py PASS. Backup
+  `data/backup_20261012_taxonomy/`. The platform maps these styles to 7 segments.
