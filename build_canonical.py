@@ -117,6 +117,11 @@ SEGMENT_OVERRIDES = {
     ("kawasaki", "KLX230S"): "dual_sport",
     ("yamaha", "XSR700"): "retro",                     # Yamaha: "Sport Heritage", not scramblers
     ("yamaha", "XSR900"): "retro",
+    # Model audit (2026-10-13): labels the distributor pages got wrong
+    ("honda", "CB350 H'ness"): "classic",              # same platform as the GB350S (Japan: GB350)
+    ("benda", "Benda Napoleon 250"): "bobber",         # Benda "NapoleonBob": bobber-style cruiser
+    ("benda", "Benda Napoleon 500"): "bobber",
+    ("yamaha", "WR155R"): "dual_sport",                # road-legal enduro, not an adventure tourer
 }
 # Spec values a since-fixed parser bug mis-read from the brand's own page; each entry is the
 # value printed on that page (source and URL unchanged). Rows already in the crawl history keep

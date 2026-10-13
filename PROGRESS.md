@@ -265,3 +265,12 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
   Heritage", not scramblers). `SEGMENT_MAIN` maps the new styles; supermoto → naked.
 - Rebuild: 35 rows changed, only segment_detail / segment_main; validate.py PASS. Backup
   `data/backup_20261012_taxonomy/`. The platform maps these styles to 7 segments.
+
+### Model audit — body styles ✅ (2026-10-13)
+- Trigger: the platform showed the Honda CB350 H'ness as naked (Honda VN's own label). All 190
+  rows re-checked against the taxonomy definitions and the makers' families (web sources).
+- `SEGMENT_OVERRIDES`: CB350 H'ness → classic (same platform as the GB350S; Japan: GB350);
+  Benda Napoleon 250/500 → bobber (Benda "NapoleonBob"); WR155R → dual_sport (road enduro).
+- Rebuild: exactly 4 rows changed (segment_detail; segment_main for the CB350); validate.py PASS;
+  price_history.csv unchanged. Backup `data/backup_20261013_segment_audit/`. Re-exported
+  `export/platform/`. The platform links the CB350 H'ness to the GB350S as its successor.
