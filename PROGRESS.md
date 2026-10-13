@@ -274,3 +274,11 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
 - Rebuild: exactly 4 rows changed (segment_detail; segment_main for the CB350); validate.py PASS;
   price_history.csv unchanged. Backup `data/backup_20261013_segment_audit/`. Re-exported
   `export/platform/`. The platform links the CB350 H'ness to the GB350S as its successor.
+
+### Re-crawl — availability check ✅ (2026-10-13)
+- Full `allbrands.py` run (15 brands, all OK). Every brand listed exactly the same models as on
+  2026-10-10: 0 taken down, 0 new; no price changed since 2026-10-10.
+- Rebuild: canonical 190 rows (174 continued / 16 discontinued, unchanged); only change is one
+  `backfilled_fields` donor date (CFMoto 450SR seat height, still missing on the VN page).
+  validate.py PASS. price_history.csv gains the 2026-10-13 snapshot (27 dates). Backup
+  `data/backup_20261013_recrawl/`. Re-exported `export/platform/` (price_history 3807 rows).
