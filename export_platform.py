@@ -44,7 +44,7 @@ PLATFORM_COLS = [
 # appended after the old layout; prepare_for_db.py ignores them until it lists them
 EXTRA_COLS = ["segment_detail", "segment_main", "model_status", "is_big_displacement",
               "price_is_odd", "has_foreign_spec", "backfilled_fields", "needs_review",
-              "review_reasons"] + [f"{f}_url" for f in VALUE_FIELDS]
+              "review_reasons"] + [f"{f}_url" for f in VALUE_FIELDS] + ["image_url", "image_source_url"]
 HISTORY_COLS = ["brand", "model_name", "model_year", "observed_at", "price_vnd", "price_status",
                 "price_is_odd", "source_url"]
 

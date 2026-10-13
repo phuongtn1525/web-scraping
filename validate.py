@@ -8,6 +8,7 @@ Errors (exit code 1):
   - a ≥200cc row without displacement_cc / is_big_displacement inconsistent with displacement_cc
   - duplicate (brand, model_key)
   - model_status not in {continued, discontinued}
+  - image_url without image_source_url, or an image page outside the official VN sites
 Warnings (reported, never fail):
   - identical price for clearly different displacement within a brand
   - price_is_odd
@@ -116,6 +117,21 @@ def check_model_status(df):
             for _, r in df[bad].iterrows()]
 
 
+def check_images(df):
+    """An image must name the official page it was read from (crawl_images.py)."""
+    if "image_url" not in df:
+        return []
+    from build_canonical import page_type
+    out = []
+    no_page = df["image_url"].notna() & df["image_source_url"].isna()
+    for _, r in df[no_page].iterrows():
+        out.append(_finding("error", "image_missing_source", r, "image_url", r["image_url"]))
+    off = df["image_source_url"].notna() & ~df["image_source_url"].map(page_type).isin({"oem_vn", "dealer_vn"})
+    for _, r in df[off].iterrows():
+        out.append(_finding("error", "image_source_not_allowed", r, "image_source_url", r["image_source_url"]))
+    return out
+
+
 def warn_same_price(df):
     out = []
     price = pd.to_numeric(df["price_vnd"], errors="coerce")
@@ -137,7 +153,7 @@ def warn_odd_price(df):
 
 
 CHECKS = [check_sources, check_no_estimate, check_weight, check_displacement, check_duplicates,
-          check_model_status, warn_same_price, warn_odd_price]
+          check_model_status, check_images, warn_same_price, warn_odd_price]
 
 
 def main(canonical_path=CANONICAL_CSV, report_path=REPORT_CSV) -> int:

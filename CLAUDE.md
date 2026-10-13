@@ -128,6 +128,16 @@ Refuses to write (exit 1) if any value has a source outside the allowed page typ
 lacks its `<field>_url`, weight/type are unpaired, or (brand, model_key) is duplicated.
 `legacy/reconcile.py` is the old crawl+PDF reconcile — do not run or extend it.
 
+Product images (one official image per model, replaces the 3D viewer; run after
+`build_canonical.py`, then rebuild so the images are merged):
+```bash
+python crawl_images.py                    # all brands → data/images.csv
+python crawl_images.py --only honda bmw   # these brands; other rows kept
+python build_canonical.py                 # merges image_url + image_source_url
+```
+Per-site rules live in `utils/images.py`; a brand without a rule uses og:image, which must be
+checked by eye first (on several sites it is a logo or one picture for every model).
+
 QA gate — must PASS (exit 0) before any export (e.g. Supabase):
 ```bash
 python validate.py [canonical_csv] [report_csv]   # defaults: data/canonical_master.csv → reports/qa_report.csv

@@ -282,3 +282,16 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
   `backfilled_fields` donor date (CFMoto 450SR seat height, still missing on the VN page).
   validate.py PASS. price_history.csv gains the 2026-10-13 snapshot (27 dates). Backup
   `data/backup_20261013_recrawl/`. Re-exported `export/platform/` (price_history 3807 rows).
+
+### Product images (replace the 3D viewer) ✅ (2026-10-13)
+- Platform decision: one official image per model instead of the 3D viewer. New
+  `crawl_images.py` reads each row's own `source_url` page and takes the main product image with
+  per-site rules in `utils/images.py` (og:image only where it was checked by eye); logos,
+  default banners and images shared by different model pages are rejected.
+- `data/images.csv` → `build_canonical.py` merges `image_url` + `image_source_url` (only an image
+  from the row's own page); `validate.py` fails on an image without its page or from a page
+  outside the official VN sites; `export_platform.py` appends both columns.
+- Result: 177 of 190 models, all 174 models on sale; the 13 without an image are discontinued.
+  No site blocks hotlinking. Rebuild changed no other cell; validate.py PASS. Details and the
+  visual check: `reports/image_check.md`.
+

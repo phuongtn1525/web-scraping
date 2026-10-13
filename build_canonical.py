@@ -36,6 +36,8 @@ UNTRUSTED_BEFORE_FIX = {
     ("kawasaki", "tank_liter"),   # W175 static tank was unlabelled before the fix
 }
 OUT_PATH = "data/canonical_master.csv"
+IMAGES_CSV = "data/images.csv"     # written by crawl_images.py (one official image per model)
+IMAGE_OK = {"ok", "hotlink_blocked"}   # hotlink_blocked: real image, the platform must store a copy
 
 ALLOWED_SOURCES = {"oem_vn", "dealer_vn", "oem_web_pdf", "oem_foreign", "static_fallback"}
 VALUE_FIELDS = [
@@ -163,7 +165,8 @@ CANONICAL_COLS = (
         [f, f"{f}_source", f"{f}_url"] + (["weight_type"] if f == "weight_kg" else []))]
     + ["price_vnd", "price_vnd_source", "price_vnd_url", "price_status", "price_is_odd",
        "has_foreign_spec", "backfilled_fields", "source_url", "scraped_at",
-       "flag_price", "flag_torque", "flag_range", "needs_review", "review_reasons"]
+       "flag_price", "flag_torque", "flag_range", "needs_review", "review_reasons",
+       "image_url", "image_source_url"]
 )
 
 
@@ -369,6 +372,24 @@ def build(master: pd.DataFrame, history: pd.DataFrame | None = None) -> pd.DataF
     return df.reindex(columns=CANONICAL_COLS)
 
 
+def attach_images(out: pd.DataFrame, path=IMAGES_CSV) -> pd.DataFrame:
+    """image_url / image_source_url from crawl_images.py. Only an image read from the row's own
+    page (image_source_url == source_url) and judged usable is kept; anything else stays null."""
+    out = out.copy()
+    out["image_url"], out["image_source_url"] = pd.NA, pd.NA
+    if not os.path.exists(path):
+        print(f"  images: {path} not found, image columns left empty (run crawl_images.py)")
+        return out
+    img = pd.read_csv(path, encoding="utf-8-sig")
+    img = img[img["image_status"].isin(IMAGE_OK)].drop_duplicates(["brand", "model_key"])
+    m = out[["brand", "model_key", "source_url"]].merge(
+        img[["brand", "model_key", "image_url", "image_source_url"]], on=["brand", "model_key"], how="left")
+    same_page = m["image_source_url"].eq(m["source_url"])
+    out["image_url"] = m["image_url"].where(same_page).values
+    out["image_source_url"] = m["image_source_url"].where(same_page).values
+    return out
+
+
 def check(out: pd.DataFrame) -> list[str]:
     """Integrity checks that must hold before writing (task 5 turns these into validate.py)."""
     errors = []
@@ -383,6 +404,12 @@ def check(out: pd.DataFrame) -> list[str]:
             errors.append(f"{f}: {no_url.sum()} value(s) without {f}_url")
     if out["weight_kg"].notna().sum() != out["weight_type"].notna().sum():
         errors.append("weight_kg / weight_type not paired")
+    no_page = out["image_url"].notna() & out["image_source_url"].isna()
+    if no_page.any():
+        errors.append(f"image_url: {no_page.sum()} image(s) without image_source_url")
+    off_site = out["image_source_url"].notna() & ~out["image_source_url"].map(page_type).isin({"oem_vn", "dealer_vn"})
+    if off_site.any():
+        errors.append(f"image_source_url: {off_site.sum()} page(s) outside the official VN sites")
     dup = out.duplicated(["brand", "model_key"], keep=False)
     if dup.any():
         errors.append(f"duplicate (brand, model_key): "
@@ -403,7 +430,8 @@ def report(out: pd.DataFrame, n_in: int) -> None:
           f"{bf[bf != ''].str.split(';').explode().str.split('@').str[0].value_counts().to_dict()}")
     print(f"  segment_main: {out['segment_main'].value_counts(dropna=False).to_dict()}")
     print(f"  weight_type: {out['weight_type'].value_counts(dropna=False).to_dict()}")
-    print(f"  needs_review: {int(out['needs_review'].sum())}")
+    print(f"  needs_review: {int(out['needs_review'].sum())} | with image: "
+          f"{int(out['image_url'].notna().sum())}")
     reasons = out["review_reasons"].str.split(";").explode()
     print(f"    reasons: {reasons[reasons != ''].value_counts().to_dict()}")
     for f in VALUE_FIELDS:
@@ -413,7 +441,7 @@ def report(out: pd.DataFrame, n_in: int) -> None:
 
 def main(master_path=MASTER_CSV, out_path=OUT_PATH):
     master = pd.read_csv(master_path, encoding="utf-8-sig")
-    out = build(master, load_history())
+    out = attach_images(build(master, load_history()))
     errors = check(out)
     if errors:
         print("Canonical NOT written — integrity check failed:")
