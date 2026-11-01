@@ -1,4 +1,6 @@
 ﻿level,check,brand,model_name,model_key,field,detail
+warning,same_price_diff_displacement,ducati,Multistrada V4 S,multistradav4s_2025,price_vnd,"989,000,000: Multistrada V4 S (1158cc), Panigale V4 (1103cc)"
+warning,same_price_diff_displacement,ducati,Panigale V4,panigalev4_2025,price_vnd,"989,000,000: Multistrada V4 S (1158cc), Panigale V4 (1103cc)"
 warning,same_price_diff_displacement,harley_davidson,CVO Road Glide,cvoroadglide,price_vnd,"1,339,900,000: CVO Road Glide (1977cc), Road King Special (1868cc), Street Glide (1923cc)"
 warning,same_price_diff_displacement,harley_davidson,Road King Special,roadkingspecial,price_vnd,"1,339,900,000: CVO Road Glide (1977cc), Road King Special (1868cc), Street Glide (1923cc)"
 warning,same_price_diff_displacement,harley_davidson,Street Glide,streetglide,price_vnd,"1,339,900,000: CVO Road Glide (1977cc), Road King Special (1868cc), Street Glide (1923cc)"

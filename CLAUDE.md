@@ -37,7 +37,10 @@ These override convenience. If code violates one, flag it before changing anythi
 - Royal Enfield Vietnam uses the same spec as other markets, so RE AU/IN/global spec values are
   valid for VN.
 - Ducati: the "giá ưu đãi" published by Ducati Vietnam (site or official Facebook) is the
-  official price for this brand.
+  official price for this brand. Since 2026-10 the Ducati Vietnam site is
+  ducatiasiapacific.com/vietnam (ducativietnam.com redirects there); its "Retail Price (VND)" is
+  the listed price. Its pages give few specs: the rest comes from the ducati.com page the VN page
+  links (`oem_foreign`). Model years come from the user's register (see PROGRESS.md 2026-10-30).
 - **Pricing standard:** `price_vnd` = giá niêm yết, đã VAT, chưa phí lăn bánh, trước khuyến mãi.
   A published pre-order / launch price ("giá nhận đặt sớm từ …", e.g. BMW R 12 nineT) counts as
   the official price.

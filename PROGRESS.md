@@ -295,3 +295,37 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
   No site blocks hotlinking. Rebuild changed no other cell; validate.py PASS. Details and the
   visual check: `reports/image_check.md`.
 
+
+### Re-crawl + Ducati site move ✅ (2026-10-30)
+- Full `allbrands.py` (log `logs/recrawl_20261030.txt`). 14 brands: 0 new, 0 taken down. Prices:
+  Yamaha XS155R 77 → 79 tr, CFMoto 450MT 165 → 168 tr. Taken down (old model years, already
+  superseded on the platform): Honda CB500 Hornet 2023, CBR500R 2024, NX500 2023, Yamaha XS155R
+  2025 (Yamaha now lists one XS155R, under the plain name, on the 2025 page).
+- **Ducati: ducativietnam.com redirects to ducatiasiapacific.com/vietnam** (Ducati Asia Pacific,
+  WordPress), so the old scraper found 0 pages. `scrapers/ducati_scraper.py` rewritten:
+  - model list from `/vietnam/wp-json/wp/v2/model`; `PAGES` = road models in series production
+    (user decision), `SKIP_PAGES` = family / landing pages, limited and replica editions,
+    Desmo MX/enduro, campaign pages; an unknown slug is logged as a warning.
+  - per page: "Retail Price (VND)" when shown (8 pages), else on request; the page's own spec tab
+    (matched by label) for displacement / power / torque / weight; the rest from the ducati.com
+    tech-spec page the VN page links (or one given in `PAGES`), `oem_foreign` with its URL.
+  - Scrambler Icon / Icon Dark / Full Throttle / Nightshift from the VN Scrambler page, specs from
+    scramblerducati.com (`oem_foreign`), on request.
+  - model years from the user's register (`data/specs/All Brand Model.docx` in the platform repo),
+    put into the model name like BMW "S 1000 R 2025", so the models now on sale get their own
+    key and the rows crawled until 2026-10-13 (no year) stay as discontinued history.
+    DesertX Rally keeps its plain name: its ducati.com page is gone, so its specs are backfilled
+    from the 2026-10-13 crawl (`backfilled_fields`).
+  - Result: 33 Ducati models on sale (was 19), 18 old rows discontinued.
+- Other changes: `config/settings.py` base URL; `HOST_PAGE_TYPES` + ducatiasiapacific.com/vietnam
+  (oem_vn); `SEGMENT_OVERRIDES` for Hypermotard V2 / V2 SP / 698 Mono Nera (supermoto), Multistrada
+  V4 Pikes Peak (sport_touring), Diavel V4 RS (power_cruiser); `utils/canonical.model_key` spells
+  '+' as 'plus' (Monster vs Monster+, as the platform slug); `utils/images._ducati` = og:image
+  (checked by eye), none for the shared Scrambler page; `crawl_images.check_image` reads the first
+  bytes when a server sends no content-type (Ducati's .webp files).
+- master rebuilt from the latest snapshot of every brand file (same code as allbrands.py) after a
+  `--only ducati` run, instead of a second full crawl. Canonical 222 rows (184 continued / 38
+  discontinued), images 186 (179 of 184 on sale), validate.py PASS. The scraper's old-generation
+  rule renamed two old Ducati keys (`multistradav4rs`, `scramblericon` → `_2023`, because the new
+  rows carry 2026). Backup `data/backup_20261030_recrawl/`. Re-exported `export/platform/`
+  (price_history 3991 rows, 28 dates).
