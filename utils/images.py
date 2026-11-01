@@ -71,24 +71,13 @@ def _tokens(text: str) -> set[str]:
 
 
 def _ducati(soup, page_url, model_name):
-    # The model menu pairs each model page link with its product image and a full title
-    # ("Multistrada V4 S"). Trims that share one page (Hypermotard 950 / RVE / SP) have one menu
-    # entry each, so among the entries for this page take the title closest to the model name.
-    path = urlparse(page_url).path.rstrip("/")
-    want = _tokens(model_name)
-    best, best_score = None, -1.0
-    for li in soup.select("li.link"):
-        a = li.find("a", href=True)
-        img = li.select_one(".model-sheet img")
-        if not (a and img) or urlparse(urljoin(page_url, a["href"])).path.rstrip("/") != path:
-            continue
-        title = li.select_one(".model-sheet .title")
-        have = _tokens(title.get_text(" ") if title else img.get("alt", ""))
-        # Jaccard overlap: an exact title wins over a shorter one contained in it
-        score = len(want & have) / len(want | have) if want | have else 0.0
-        if score > best_score:
-            best, best_score = img, score
-    return _src(best) if best else None
+    # Ducati Asia Pacific's Vietnam site (ducativietnam.com redirects there since October 2026):
+    # every model page declares its own studio picture as og:image ("...-Model-Blocks-630x390",
+    # checked by eye on 2026-10-30). The Scrambler page serves four models with one picture of
+    # the Icon Dark: no image for the models whose source page it is.
+    if urlparse(page_url).path.rstrip("/").endswith("/model/scrambler"):
+        return None
+    return declared_preview(soup)
 
 
 def _kawasaki(soup, page_url, model_name):

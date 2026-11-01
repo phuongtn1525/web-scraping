@@ -44,19 +44,35 @@ def session() -> requests.Session:
     return s
 
 
+# Leading bytes of the image formats in use, for servers that send no content-type
+# (Ducati Asia Pacific serves its .webp files without one).
+IMAGE_MAGIC = ((b"\x89PNG", "image/png"), (b"\xff\xd8\xff", "image/jpeg"), (b"GIF8", "image/gif"))
+
+
+def _image_type(r: requests.Response) -> str:
+    """content-type when it names an image, else the type read from the first bytes."""
+    ctype = r.headers.get("content-type", "")
+    if ctype.startswith("image/") or r.status_code != 200 or ctype:
+        return ctype
+    head = next(r.iter_content(16), b"")
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return "image/webp"
+    return next((t for magic, t in IMAGE_MAGIC if head.startswith(magic)), "")
+
+
 def check_image(s: requests.Session, url: str) -> tuple[str, int | None, str | None]:
     """Load the image as a browser on another site would (foreign Referer)."""
     hdr = {"User-Agent": HEADERS["User-Agent"], "Referer": FOREIGN_REFERER,
            "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"}
     try:
         r = s.get(url, headers=hdr, timeout=25, stream=True)
-        ctype = r.headers.get("content-type", "")
+        ctype = _image_type(r)
         r.close()
         if r.status_code == 200 and ctype.startswith("image/"):
             return "ok", r.status_code, ctype
         # does it work without the foreign Referer? then the site blocks hotlinking
         r2 = s.get(url, headers={"User-Agent": HEADERS["User-Agent"]}, timeout=25, stream=True)
-        ctype2 = r2.headers.get("content-type", "")
+        ctype2 = _image_type(r2)
         r2.close()
         if r2.status_code == 200 and ctype2.startswith("image/"):
             return "hotlink_blocked", r.status_code, ctype

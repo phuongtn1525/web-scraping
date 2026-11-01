@@ -54,7 +54,8 @@ HOST_PAGE_TYPES = {
     ("www.bmw-motorcycles.vn", ""): "oem_vn",
     ("www.triumph-motorcycles.com.vn", ""): "oem_vn",
     ("www.revzoneyamaha-motor.com.vn", ""): "oem_vn",      # Yamaha Motor VN big-bike site
-    ("ducativietnam.com", ""): "oem_vn",                     # Ducati Vietnam official site
+    ("ducativietnam.com", ""): "oem_vn",                     # Ducati Vietnam official site (until 2026-10)
+    ("ducatiasiapacific.com", "/vietnam/"): "oem_vn",        # Ducati Vietnam since 2026-10 (redirect)
     ("www.royalenfield.com", "/vn/"): "oem_vn",
     ("www.harley-davidson.com", "/vn/"): "oem_vn",
     ("harleyvietnam.vn", ""): "dealer_vn",
@@ -114,6 +115,11 @@ SEGMENT_OVERRIDES = {
     ("ducati", "Hypermotard 950"): "supermoto",
     ("ducati", "Hypermotard 950 RVE"): "supermoto",
     ("ducati", "Hypermotard 950 SP"): "supermoto",
+    ("ducati", "Hypermotard 698 Mono Nera"): "supermoto",
+    ("ducati", "Hypermotard V2"): "supermoto",
+    ("ducati", "Hypermotard V2 SP"): "supermoto",
+    ("ducati", "Multistrada V4 Pikes Peak"): "sport_touring",  # 17" front, as the V4 RS
+    ("ducati", "Diavel V4 RS"): "power_cruiser",
     ("kawasaki", "KLX230SM"): "supermoto",
     ("kawasaki", "KLX230R"): "dual_sport",
     ("kawasaki", "KLX230S"): "dual_sport",

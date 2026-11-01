@@ -31,8 +31,9 @@ def extract_year(name: str):
 
 
 def model_key(name: str) -> str:
-    """Khóa dedup: bỏ dấu cách/ký tự đặc biệt, lowercase."""
-    return re.sub(r"[^a-z0-9]", "", str(name).lower())
+    """Khóa dedup: bỏ dấu cách/ký tự đặc biệt, lowercase. '+' is spelt out so that
+    Ducati Monster and Monster+ get different keys (the platform slug does the same)."""
+    return re.sub(r"[^a-z0-9]", "", str(name).lower().replace("+", "plus"))
 
 
 def norm_price(row):

@@ -1,4 +1,4 @@
-﻿import time
+import time
 from scrapers.base_scraper import BaseScraper
 from utils.parser import make_soup, clean_text
 from utils.logger import get_logger
@@ -6,26 +6,93 @@ from config.settings import BRAND_URLS
 import re
 
 logger = get_logger(__name__)
-BASE = "https://ducativietnam.com"
+
+# Since October 2026 ducativietnam.com redirects to Ducati Asia Pacific's Vietnam site, a
+# WordPress site with one "model" post per page. Its pages carry the Vietnamese retail price
+# ("Retail Price (VND)") and a short spec block (displacement / power / torque, sometimes
+# weight); weight, seat height and tank come from the ducati.com global tech-spec page the VN
+# page links to, labelled oem_foreign.
+VN_BASE = "https://ducatiasiapacific.com/vietnam"
+MODEL_LIST_API = VN_BASE + "/wp-json/wp/v2/model?per_page=100&_fields=slug,link"
+WW = "https://www.ducati.com/ww/en/bikes/"
 
 
 class DucatiScraper(BaseScraper):
     brand = "ducati"
     base_url = BRAND_URLS["ducati"]
 
-    SKIP_SLUGS = {
-        "diavel-1260-s",
-        "ducati-panigale-v2-2022-phien-ban-ky-niem-20-nam-nha-vo-dich",
-        "supersport",
+    # VN page slug -> (model name, ducati.com tech-spec page). The tech-spec page is None when
+    # the VN page links one itself; it is given here when the VN page links none or a page of
+    # another model. Road bikes in series production only (user decision 2026-10-30).
+    PAGES = {
+        "panigale-v2":               ("Panigale V2", None),
+        "panigale-v2s":              ("Panigale V2 S", None),
+        "panigale-v4":               ("Panigale V4", None),
+        "panigale-v4-s":             ("Panigale V4 S", None),
+        "panigale-v4-r":             ("Panigale V4 R", None),
+        "streetfighter-v2":          ("Streetfighter V2", None),
+        "streetfighter-v2-s":        ("Streetfighter V2 S", None),
+        "streetfighter-v4":          ("Streetfighter V4", WW + "streetfighter/streetfighter-v4?tab=Tech%20Spec"),
+        "streetfighter-v4s":         ("Streetfighter V4 S", WW + "streetfighter/streetfighter-v4?tab=Tech%20Spec"),
+        "monster-v2":                ("Monster", WW + "monster/monster?tab=Tech%20Spec"),
+        "monster-plus-v2":           ("Monster+", WW + "monster/monster?tab=Tech%20Spec"),
+        "multistrada-v2":            ("Multistrada V2", None),
+        "multistrada-v2-s":          ("Multistrada V2 S", None),
+        "multistrada-v4":            ("Multistrada V4", None),
+        "multistrada-v4-s":          ("Multistrada V4 S", None),
+        "multistrada-v4-rs":         ("Multistrada V4 RS", None),
+        "multistrada-v4-rally":      ("Multistrada V4 Rally", None),
+        "multistrada-v4-pikes-peak": ("Multistrada V4 Pikes Peak",
+                                      WW + "multistrada/multistrada-v4-pikes-peak/insights?tab=Tech%20Spec"),
+        "diavel-v4":                 ("Diavel V4", None),
+        "diavel-v4-rs":              ("Diavel V4 RS", None),
+        "xdiavel-v4":                ("XDiavel V4", None),
+        "hypermotard-698-mono":      ("Hypermotard 698 Mono", None),
+        "hypermotard-698-mono-nera": ("Hypermotard 698 Mono Nera", None),
+        "hypermotard-v2":            ("Hypermotard V2", None),
+        "hypermotard-v2-sp":         ("Hypermotard V2 SP", None),
+        "desertx":                   ("DesertX", None),
+        "desertx-discovery":         ("DesertX Discovery", None),
+        "desertx-rally":             ("DesertX Rally", None),
+        # the new 890 cc DesertX; its VN page links no tech-spec page
+        "desertx-v2":                ("New DesertX", WW + "desertx/desertx-v2/insights?tab=Tech%20Spec"),
     }
 
-    # Site name -> canonical name (user decision 2026-10-06). History in data/raw uses the right side.
-    MODEL_NAME_OVERRIDES = {
-        "panigale new v2": "Panigale V2 S",
+    # Pages that are not a road model in series production: family / landing pages, limited and
+    # replica editions, off-road competition bikes, campaign pages. A slug in neither list is
+    # logged so new pages are noticed.
+    SKIP_PAGES = {
+        "panigale", "desertx-family", "hypermotard", "scrambler", "ducati-unica",
+        "ducati-speciale", "limited-series", "racing-replica", "racing-real", "formula-73",
+        "panigale-v4-tricolore", "panigale-v4-marquez-2025-world-champion-replica",
+        "panigale-v2-mm93", "panigale-v2-fb63", "multistrada-v4-voyagers",
+        "desmo250-mx", "desmo450-mx", "desmo450-mx-factory", "desmo450-enduro",
     }
 
-    TECH_SPECS_FALLBACK = {
-        "hypermotard-950-sp": "/hypermotard-950-tech-specs",
+    # Scrambler models: the VN site's Scrambler page links to scramblerducati.com, which holds
+    # the specs (no VN price -> on request). Only the models in the current range.
+    SCRAMBLER_PAGE = VN_BASE + "/model/scrambler/"
+    SCRAMBLER = {
+        "Scrambler Icon":          "https://scramblerducati.com/ww/bike/icon/",
+        "Scrambler Icon Dark":     "https://www.scramblerducati.com/en/bikes/icon-dark/",
+        "Scrambler Full Throttle": "https://scramblerducati.com/ww/bike/full-throttle/",
+        "Scrambler Nightshift":    "https://scramblerducati.com/ww/bike/nightshift/",
+    }
+
+    # Model years from the user's register of current models (data/specs/All Brand Model.docx,
+    # user decision 2026-10-30: its years are the reference). Pages report no model year. The
+    # year goes into the model name, as the BMW scraper does for "S 1000 R 2025": the rows
+    # crawled from ducativietnam.com until 2026-10-13 have no year, so a model now on sale gets
+    # its own key and history, and the old row stays as a discontinued model.
+    # DesertX Rally (register: 2024) keeps its plain name: no page holds its specs any more, and
+    # build_canonical backfills them from the earlier crawls of the same name.
+    MODEL_YEARS = {
+        "Panigale V2 S": 2025, "Panigale V4": 2025, "Panigale V4 S": 2025,
+        "Streetfighter V2": 2025, "Streetfighter V2 S": 2025, "Streetfighter V4 S": 2025,
+        "Multistrada V2 S": 2025, "Multistrada V4 S": 2025, "Multistrada V4 RS": 2026,
+        "Diavel V4": 2025, "Hypermotard 698 Mono": 2024, "DesertX": 2025,
+        "Scrambler Icon": 2026, "Scrambler Icon Dark": 2025,
+        "Scrambler Full Throttle": 2025, "Scrambler Nightshift": 2025,
     }
 
     CATEGORY_MAP = [
@@ -36,210 +103,142 @@ class DucatiScraper(BaseScraper):
         ("scrambler", ["scrambler", "icon", "nightshift", "throttle"]),
     ]
 
-    CORE_SPEC_FIELDS = [
-        "displacement_cc",
-        "horsepower_hp",
-        "torque_nm",
-        "weight_kg",
-        "seat_height_mm",
-        "tank_liter",
-        "cylinders",
-    ]
-
-    FALLBACK_CHECK_FIELDS = [
-        "displacement_cc",
-        "weight_kg",
-        "seat_height_mm",
-        "tank_liter",
-    ]
+    PRICE_RE = re.compile(r"Retail Price\s*\(VND\)\s*:?\s*([\d][\d.,]*)", re.I)
 
     def scrape(self) -> list[dict]:
-        data, seen_urls = [], set()
-
+        data = []
         try:
-            resp = self.get(self.base_url)
-            soup = make_soup(resp.text)
+            pages = {p["slug"]: p["link"] for p in self.get(MODEL_LIST_API).json()}
         except Exception as e:
-            logger.error(f"[ducati] Cannot fetch main page: {e}")
+            logger.error(f"[ducati] Cannot read the model list: {e}")
             return data
+        logger.info(f"[ducati] {len(pages)} model pages on the VN site")
 
-        url_variants = self._parse_nav(soup)
-        logger.info(f"[ducati] {len(url_variants)} unique URLs")
+        for slug in sorted(set(pages) - set(self.PAGES) - self.SKIP_PAGES):
+            logger.warning(f"[ducati] unclassified model page (add to PAGES or SKIP_PAGES): {slug}")
+        for slug in sorted(set(self.PAGES) - set(pages)):
+            logger.warning(f"[ducati] page gone from the VN site: {slug}")
 
-        for url, variants in url_variants.items():
-            if url in seen_urls:
-                continue
+        for slug, (name, ww_url) in self.PAGES.items():
+            if slug in pages:
+                record = self._scrape_vn_page(pages[slug], name, ww_url)
+                if record:
+                    data.append(record)
 
-            slug = url.rstrip("/").split("/")[-1]
-            if slug in self.SKIP_SLUGS:
-                continue
-            seen_urls.add(url)
-
-            detail_bundle = self._scrape_detail(url)
-            if detail_bundle is None:
-                continue
-
-            # Trang tech-specs riêng (VN site): chỉ merge vào field còn thiếu.
-            fallback_bundle = None
-            fallback_path = self.TECH_SPECS_FALLBACK.get(slug)
-            if fallback_path and self._bundle_has_missing_core(detail_bundle):
-                fallback_bundle = self._scrape_detail(BASE + fallback_path)
-
-            # Each nav card (name + price + hp/Nm) is one container; its specs column is found
-            # by the page's own tab label, never by list position (CLAUDE.md).
-            for name, nav_price, nav_hp, nav_nm in variants:
-                detail = self._detail_for_variant(name, detail_bundle)
-                if fallback_bundle:
-                    self._merge_missing(detail, self._detail_for_variant(name, fallback_bundle))
-
-                record = self.empty_record()
-                record["model_name"] = self.MODEL_NAME_OVERRIDES.get(self._normalize_model_name(name), name)
-                record["source_url"] = url
-                record["availability"] = "available"
-                record["category"] = self._detect_category(name)
-                record["price_vnd"] = nav_price or "contact"
-
-                # Specs: detail page -> variant table -> nav card fallback cho hp/Nm.
-                record["displacement_cc"] = detail.get("displacement_cc")
-                record["cylinders"] = detail.get("cylinders")
-                record["weight_kg"] = detail.get("weight_kg")
-                record["seat_height_mm"] = detail.get("seat_height_mm")
-                record["tank_liter"] = detail.get("tank_liter")
-                record["horsepower_hp"] = detail.get("horsepower_hp") or nav_hp
-                record["torque_nm"] = detail.get("torque_nm") or nav_nm
-
-                # Nếu CSV writer của bạn dùng fixed fieldnames, nhớ thêm weight_type vào schema.
-                # Nếu không muốn đổi schema, có thể xóa dòng này.
-                if detail.get("weight_type") is not None:
-                    record["weight_type"] = detail.get("weight_type")
-
-                has_data = any(record.get(f) for f in [
-                    "displacement_cc", "horsepower_hp", "torque_nm",
-                    "weight_kg", "cylinders",
-                ])
-                if not has_data:
-                    logger.info(f"  [skip empty] {name}")
-                    continue
-
-                record = self._validate_record(record)
-
-                p = record["price_vnd"]
-                p_str = f"{p / 1e6:>6.0f}M" if isinstance(p, (int, float)) else "contact"
-                logger.info(
-                    f"  → {name:32s} | {p_str}"
-                    f" | {record['displacement_cc'] or '—'}cc"
-                    f" | {record['horsepower_hp'] or '—'}hp"
-                )
-                data.append(record)
+        if "scrambler" in pages:
+            for name, url in self.SCRAMBLER.items():
+                record = self._scrape_scrambler(name, url)
+                if record:
+                    data.append(record)
 
         logger.info(f"[ducati] Total: {len(data)} models")
         return data
 
-    def _parse_nav(self, soup) -> dict:
-        url_variants = {}
-        seen = set()
+    def _fetch_soup(self, url: str):
+        # one extra attempt after a pause: both Ducati sites sometimes drop the connection
+        for attempt in (1, 2):
+            try:
+                return make_soup(self.get(url).text)
+            except Exception as e:
+                logger.warning(f"[ducati] Fetch failed (attempt {attempt}) {url}: {e}")
+                time.sleep(10)
+        return None
 
-        # ── Ducati models ────────────────────────────────────────
-        for li in soup.select("li.link"):
-            if "-cursor" in " ".join(li.get("class", [])):
+    def _new_record(self, name: str, url: str) -> dict:
+        record = self.empty_record(url)
+        year = self.MODEL_YEARS.get(name)
+        record["model_name"] = f"{name} {year}" if year else name
+        record["availability"] = "available"
+        record["category"] = self._detect_category(name)
+        return record
+
+    def _scrape_vn_page(self, url: str, name: str, ww_url: str | None) -> dict | None:
+        soup = self._fetch_soup(url)
+        if soup is None:
+            return None
+        record = self._new_record(name, url)
+
+        text = " ".join(soup.get_text(" ").split())
+        m = self.PRICE_RE.search(text)   # the page's own price comes first (hero block)
+        record["price_vnd"] = self._parse_price(m.group(1)) if m else "contact"
+
+        # VN spec block: one tab per variant. Only the tab labelled with this model is used (the
+        # Multistrada V4 S page shows the Multistrada V4 tab); otherwise every field comes from
+        # the tech-spec page, matched there by its own label.
+        want = self._squash(name)
+        vn = next((s for label, s in self._vn_spec_tabs(soup) if self._squash(label) == want), None)
+        if vn is None:
+            logger.info(f"    [ducati] {name}: no VN spec tab for this model")
+        for key, value in (vn or {}).items():
+            record[key] = value
+
+        # missing fields from the ducati.com tech-spec page, labelled oem_foreign
+        if ww_url is None:
+            links = [a["href"] for a in soup.select("a[href]")
+                     if a["href"].startswith(WW) and re.search(r"tech|openTechSpec", a["href"], re.I)]
+            ww_url = links[0] if links else None
+        if ww_url:
+            bundle = self._scrape_detail(ww_url)
+            if bundle:
+                detail = self._detail_for_variant(name, bundle)
+                if record.get("weight_kg") not in (None, "", 0):
+                    detail.pop("weight_type", None)   # weight_type travels with weight_kg
+                self.fill_missing(record, detail, "oem_foreign", ww_url)
+        else:
+            logger.warning(f"[ducati] {name}: no tech-spec page")
+
+        return self._finish(record)
+
+    def _scrape_scrambler(self, name: str, url: str) -> dict | None:
+        bundle = self._scrape_detail(url)
+        if not bundle:
+            return None
+        record = self._new_record(name, self.SCRAMBLER_PAGE)
+        record["price_vnd"] = "contact"
+        self.fill_missing(record, self._detail_for_variant(name, bundle), "oem_foreign", url)
+        return self._finish(record)
+
+    def _finish(self, record: dict) -> dict | None:
+        if not any(record.get(f) for f in ("displacement_cc", "horsepower_hp", "torque_nm", "weight_kg")):
+            # Still listed on the VN site, but no page holds its specs (the DesertX Rally's
+            # ducati.com page is gone): keep the row; build_canonical backfills the specs from
+            # the last crawl of the same model and records it in backfilled_fields.
+            logger.warning(f"[ducati] {record['model_name']}: listed, but no specs on any page")
+        record = self._validate_record(record)
+        p = record["price_vnd"]
+        p_str = f"{p / 1e6:>6.0f}M" if isinstance(p, (int, float)) else "contact"
+        logger.info(f"  → {record['model_name']:28s} | {p_str} | {record['displacement_cc'] or '—'}cc"
+                    f" | {record['horsepower_hp'] or '—'}hp | {record['weight_kg'] or '—'}kg")
+        return record
+
+    @staticmethod
+    def _squash(name: str) -> str:
+        """'New Streetfighter V4S' and 'Streetfighter V4 S' -> 'streetfighterv4s'."""
+        return re.sub(r"[^a-z0-9+]", "", re.sub(r"^\s*new\s*", "", (name or "").lower()))
+
+    def _vn_spec_tabs(self, soup) -> list[tuple[str, dict]]:
+        """(tab label, specs) for each tab of the VN page's Tech Spec block."""
+        out = []
+        for wrap in soup.select("div.d-tabs-wrap"):
+            labels = [clean_text(a.get_text(" ", strip=True)) for a in wrap.select("a.d-tab.specification_comparison")]
+            contents = wrap.find_all("div", attrs={"data-js-tabswitch-content": True}, recursive=False)
+            if not labels or len(labels) != len(contents):
                 continue
-
-            sheet = li.select_one("div.model-sheet")
-            if not sheet:
-                continue
-
-            a = li.select_one("a[href*='/models/']")
-            if not a:
-                continue
-
-            href = a.get("href", "")
-            url = self._fix_url(href)
-            slug = url.split("/models/")[-1].rstrip("/")
-            if slug in self.SKIP_SLUGS:
-                continue
-
-            title_el = sheet.select_one("div.wrap > div.title")
-            name = clean_text(title_el.get_text()) if title_el else clean_text(a.get_text())
-            if not name or (url, name.lower()) in seen:
-                continue
-            seen.add((url, name.lower()))
-
-            price_el = sheet.select_one("div.price strong")
-            price = self._parse_price(price_el.get_text(strip=True)) if price_el else None
-
-            hp = nm = None
-            for cell in sheet.select("ul.table li.cell"):
-                s = cell.select_one("strong")
-                sp = cell.select_one("span")
-                if not s or not sp:
-                    continue
-
-                lbl = sp.get_text(strip=True).lower()
-                val = s.get_text(strip=True)
-                if "công suất" in lbl:
-                    hp = self._parse_hp(val)
-                elif "xoắn" in lbl:
-                    nm = self._parse_nm(val)
-
-            url_variants.setdefault(url, []).append((name, price, hp, nm))
-
-        # ── Scrambler models ──────────────────────────────────────
-        for li in soup.select("li.link.-cursor"):
-            sheet = li.select_one("div.model-sheet")
-            if not sheet:
-                continue
-
-            a = li.select_one("a[href*='/scrambler/']")
-            if not a:
-                continue
-
-            href = a.get("href", "")
-            url = self._fix_url(href)
-
-            title_el = sheet.select_one("div.title")
-            raw = clean_text(title_el.get_text()) if title_el else clean_text(a.get_text())
-            name = raw if "scrambler" in raw.lower() else f"Scrambler {raw}"
-
-            if (url, name.lower()) in seen:
-                continue
-            seen.add((url, name.lower()))
-
-            url_variants.setdefault(url, []).append((name, None, None, None))
-
-        # Scrambler models đã được cover bởi /scrambler/ URLs.
-        # Skip /models/icon|nightshift|full-throttle để tránh duplicate.
-        scrambler_slugs = {"icon", "nightshift", "full-throttle"}
-
-        # ── Swiper slides backup ─────────────────────────────────
-        for a in soup.select("a.swiper-slide-wrapper[href]"):
-            href = a.get("href", "")
-            if not href or "scramblerducati" in href:
-                continue
-
-            url = self._fix_url(href)
-            slug = url.rstrip("/").split("/")[-1]
-            if slug in self.SKIP_SLUGS:
-                continue
-            if slug in scrambler_slugs and "/models/" in url:
-                continue
-
-            t_el = a.select_one("p.title")
-            if not t_el:
-                continue
-
-            name = clean_text(t_el.get_text())
-            if not name or (url, name.lower()) in seen:
-                continue
-            seen.add((url, name.lower()))
-
-            url_variants.setdefault(url, []).append((name, None, None, None))
-
-        return url_variants
+            for label, content in zip(labels, contents):
+                specs = {}
+                dl = content.select_one("section.sheets-data dl.list")
+                if dl:
+                    for dt, dd in zip(dl.select("dt.term"), dl.select("dd.definition")):
+                        self._apply(dt.get_text(strip=True).lower(), dd.get_text(" ", strip=True), specs)
+                out.append((re.sub(r"^New\s*", "", label), specs))
+            if out:
+                break
+        return out
 
     # ─── DETAIL PAGE ─────────────────────────────────────────────
 
     def _scrape_detail(self, url: str) -> dict | None:
-        # ducativietnam.com regularly drops connections; one extra attempt after a pause.
+        # ducati.com sometimes drops the connection; one extra attempt after a pause.
         soup = None
         for attempt in (1, 2):
             try:
@@ -461,7 +460,7 @@ class DucatiScraper(BaseScraper):
                         specs["weight_kg"] = w
                         specs["weight_type"] = new_type
 
-        elif "chiều cao" in label and any(x in label for x in ["ghế", "yên"]):
+        elif "seat height" in label or ("chiều cao" in label and any(x in label for x in ["ghế", "yên"])):
             if "seat_height_mm" not in specs:
                 m = re.search(r"(\d{3,4})\s*mm", val.lower())
                 if m:
@@ -530,17 +529,6 @@ class DucatiScraper(BaseScraper):
             common.pop("weight_type", None)  # weight_type travels with weight_kg
         return common
 
-    def _bundle_has_missing_core(self, detail_bundle: dict) -> bool:
-        default_detail = detail_bundle.get("default", {})
-        variant_details = detail_bundle.get("variants", [])
-
-        if any(default_detail.get(f) is None for f in self.FALLBACK_CHECK_FIELDS):
-            return True
-
-        return any(
-            any(variant.get(f) is None for f in self.FALLBACK_CHECK_FIELDS)
-            for variant in variant_details
-        )
 
     def _merge_missing(self, target: dict, fallback: dict):
         for key, value in fallback.items():
@@ -623,10 +611,6 @@ class DucatiScraper(BaseScraper):
     def _f(self, text: str):
         return self._num(text)
 
-    def _fix_url(self, href: str) -> str:
-        url = href if href.startswith("http") else BASE + href
-        url = re.sub(r"/models//", "/models/", url)
-        return url.replace("https://www.ducativietnam.com", BASE).rstrip("/")
 
     def _parse_price(self, text: str):
         if not text:

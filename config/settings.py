@@ -28,7 +28,7 @@ BRAND_URLS = {
     "kawasaki"     : "https://www.kawasaki-motors.vn/vi-vn/cong-cu-mua-hang/so-sanh-xe/xe-mo-to",
     # "kawasaki"     : "https://maxmoto.vn/product-category/kawasaki/",
     "triumph"      : "https://www.triumph-motorcycles.com.vn/mo-to",
-    "ducati"       : "https://ducativietnam.com/",
+    "ducati"       : "https://ducatiasiapacific.com/vietnam/",
     "aprilia"      : "https://motoplexsaigon.com/aprilia",
     "harley"       : "https://harleyvietnam.vn/vi/showroom",
     "royal_enfield": "https://www.royalenfield.com/vn/vi/motorcycles/",
