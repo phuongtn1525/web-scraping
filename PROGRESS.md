@@ -329,3 +329,25 @@ Result (`python build_canonical.py` → `data/canonical_master.csv`; `reconcile.
   rule renamed two old Ducati keys (`multistradav4rs`, `scramblericon` → `_2023`, because the new
   rows carry 2026). Backup `data/backup_20261030_recrawl/`. Re-exported `export/platform/`
   (price_history 3991 rows, 28 dates).
+
+### Spec fix — Bonneville T120 / T120 Black power and torque ✅ (2026-11-02)
+- Found by the platform's cross-check against the user's register. Triumph VN's T120 pages
+  contradict themselves: the spec table says 85 PS / 82 Nm, while the same table gives
+  58.8 kW and the highlights above it say 80 PS / 105 Nm. `triumph_scraper` reads the table.
+- `SPEC_CORRECTIONS` in `build_canonical.py`: horsepower_hp 78.9 (58.8 kW x 1.341, the page's
+  own figure) and torque_nm 105 (the page's highlights) for both models; source and URL
+  unchanged. T120 and T120 Black differ only in colour and stay two models (user decision).
+- Rebuilt without re-crawling: canonical 222 rows, exactly 4 values changed, price history
+  unchanged, validate.py PASS, export/platform re-written. Backup `data/backup_20261102_t120/`.
+
+### Ducati status from the VN model menu ✅ (2026-11-22, user decision)
+- A Ducati model not on the current Vietnamese site is discontinued. All 29 pages in
+  `DucatiScraper.PAGES` are still published (Monster, Monster+, New DesertX answer HTTP 500), but
+  the site's model menu lists 12 models: Diavel V4, Panigale V2 S / V4 / V4 S, Multistrada V2 S /
+  V4 S, Streetfighter V2 S / V4 S and the four Scramblers.
+- `DUCATI_MENU` in `build_canonical.py` marks the other 21 `discontinued`. Rebuilt without
+  re-crawling: 222 rows, exactly 21 cells of `model_status` changed; validate.py PASS;
+  price_history.csv unchanged; export/platform re-written. Ducati now 12 continued / 39
+  discontinued. Backup `data/backup_20261122_ducati_status/`.
+- A future crawl should read the menu instead of the fixed set (the menu links point to
+  ducativietnam.com/model/<slug>/).

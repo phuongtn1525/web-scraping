@@ -154,7 +154,25 @@ SPEC_CORRECTIONS = {
     ("moto_guzzi", "Moto Guzzi V7 Stone", "displacement_cc"): 853,
     ("moto_guzzi", "Moto Guzzi V85 TT", "displacement_cc"): 853,
     ("moto_guzzi", "Moto Guzzi V9 Bobber", "displacement_cc"): 853,
+    # Triumph VN's Bonneville T120 pages contradict themselves (checked 2026-11-02): the spec
+    # table says 85 PS and 82 Nm, while the same table gives 58.8 kW and the highlights above it
+    # say 80 PS and 105 Nm. The scraper reads the table. Power is the table's own kW figure
+    # (58.8 x 1.341), torque the page's highlight figure; the user's register agrees with both.
+    # T120 and T120 Black differ only in colour and stay two models (user decision 2026-11-02).
+    ("triumph", "Bonneville T120", "horsepower_hp"): 78.9,
+    ("triumph", "Bonneville T120", "torque_nm"): 105,
+    ("triumph", "Bonneville T120 Black", "horsepower_hp"): 78.9,
+    ("triumph", "Bonneville T120 Black", "torque_nm"): 105,
 }
+# Ducati Vietnam's model menu ("XE ĐẠP", the 2026 range), read on 2026-11-22: 12 models on 8
+# pages (the Scrambler page holds the four Scrambler models). The other 21 model pages stay
+# published (three answer HTTP 500) but the menu no longer offers them; user decision 2026-11-22:
+# a Ducati model missing from this menu is discontinued. Prices and specs are not changed.
+DUCATI_MENU = {
+    "diavel-v4", "panigale-v2s", "panigale-v4", "panigale-v4-s", "multistrada-v2-s",
+    "multistrada-v4-s", "streetfighter-v2-s", "streetfighter-v4s", "scrambler",
+}
+
 SEGMENT_MAIN = {
     "naked": "naked", "supermoto": "naked",   # road supermotos, as the platform's segment
     "sport": "sport", "sport_touring": "sport",
@@ -358,6 +376,11 @@ def build(master: pd.DataFrame, history: pd.DataFrame | None = None) -> pd.DataF
     scraped = pd.to_datetime(df["scraped_at"], errors="coerce").dt.normalize()
     carry_over = scraped < scraped.groupby(df["brand"]).transform("max")
     df["model_status"] = np.where(carry_over, "discontinued", "continued")
+    # Ducati VN offers fewer models than it has pages: a page can stay published after the model
+    # leaves the range. A Ducati page missing from the site's model menu is discontinued.
+    slug = df["source_url"].astype(str).str.extract(r"ducatiasiapacific\.com/vietnam/model/([^/?#]+)")[0]
+    off_menu = df["brand"].eq("ducati") & slug.notna() & ~slug.isin(DUCATI_MENU)
+    df.loc[off_menu, "model_status"] = "discontinued"
 
     # --- QA flags + needs_review (auto-flag for a human; never excludes the row)
     df["flag_price"] = flag_price(df["price_vnd"])
