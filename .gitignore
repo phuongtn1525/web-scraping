@@ -10,3 +10,4 @@ data/raw_backup_*/
 .claude/worktrees/
 logs/*.log
 .claude
+CLAUDE.md
