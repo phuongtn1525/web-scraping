@@ -101,7 +101,7 @@ class HarleyScraper(BaseScraper):
         "1318": "adventure",
         # harleyvietnam.vn files the Sportster family (Nightster, Sportster S) under its "Sport"
         # group, but they are cruisers (low seat, ~90-120 HP, 220+ kg) — map to the cross-brand
-        # segment, not Harley's marketing label (user decision 2026-10-11)
+        # segment, not Harley's marketing label (design decision 2026-10-11)
         "2": "cruiser",
     }
 

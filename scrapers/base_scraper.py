@@ -42,7 +42,7 @@ class BaseScraper(ABC):
         record["scraped_at"] = str(date.today())
         return record
 
-    # Page types allowed in <field>_source (see CLAUDE.md integrity rules). Fields without a
+    # Page types allowed in <field>_source (see the project's data-integrity rules). Fields without a
     # <field>_source column came from the record's own source_url page.
     SOURCE_TYPES = {"oem_vn", "dealer_vn", "oem_web_pdf", "oem_foreign", "static_fallback"}
     LABELLED_FIELDS = (
@@ -88,7 +88,7 @@ class BaseScraper(ABC):
     @staticmethod
     def warn_same_price(records: list[dict], brand: str, min_cc_gap: float = 50) -> list[tuple]:
         """Warn when models of clearly different displacement share an identical price —
-        the usual symptom of prices paired to the wrong model (CLAUDE.md)."""
+        the usual symptom of prices paired to the wrong model (project data rules)."""
         by_price = {}
         for r in records:
             price, cc = r.get("price_vnd"), r.get("displacement_cc")

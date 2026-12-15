@@ -62,7 +62,7 @@ HOST_PAGE_TYPES = {
     ("www.mforcevn.com", ""): "dealer_vn",                   # MForce: Benda/Brixton/CFMOTO/QJ/Voge
     ("motoplexsaigon.com", ""): "dealer_vn",                 # Motoplex: Aprilia/Moto Guzzi
     ("maxmoto.vn", ""): "dealer_vn",
-    ("www.facebook.com", "/ducativietnamofficial"): "oem_vn",   # Ducati VN official page (CLAUDE.md)
+    ("www.facebook.com", "/ducativietnamofficial"): "oem_vn",   # Ducati VN official page (project data rules)
 }
 
 # segment_detail = scraper category, except rows the scraper could only call "other", and rows
@@ -77,7 +77,7 @@ SEGMENT_OVERRIDES = {
     ("harley_davidson", "Nightster"): "cruiser",
     ("harley_davidson", "Nightster Special"): "cruiser",
     ("harley_davidson", "Sportster S"): "cruiser",
-    # Cross-brand style taxonomy (user decision 2026-10-12). Distributors label body style
+    # Cross-brand style taxonomy (design decision 2026-10-12). Distributors label body style
     # inconsistently (BMW R 18 B is a "cruiser" while the Harley Street Glide is "touring"), so
     # these rows follow written definitions, the brand's own family name where it is clear:
     #   sport_touring  road-only (17" wheels front and rear), upright, fairing, luggage-ready
@@ -157,8 +157,8 @@ SPEC_CORRECTIONS = {
     # Triumph VN's Bonneville T120 pages contradict themselves (checked 2026-11-02): the spec
     # table says 85 PS and 82 Nm, while the same table gives 58.8 kW and the highlights above it
     # say 80 PS and 105 Nm. The scraper reads the table. Power is the table's own kW figure
-    # (58.8 x 1.341), torque the page's highlight figure; the user's register agrees with both.
-    # T120 and T120 Black differ only in colour and stay two models (user decision 2026-11-02).
+    # (58.8 x 1.341), torque the page's highlight figure; my register agrees with both.
+    # T120 and T120 Black differ only in colour and stay two models (design decision 2026-11-02).
     ("triumph", "Bonneville T120", "horsepower_hp"): 78.9,
     ("triumph", "Bonneville T120", "torque_nm"): 105,
     ("triumph", "Bonneville T120 Black", "horsepower_hp"): 78.9,
@@ -166,7 +166,7 @@ SPEC_CORRECTIONS = {
 }
 # Ducati Vietnam's model menu ("XE ĐẠP", the 2026 range), read on 2026-11-22: 12 models on 8
 # pages (the Scrambler page holds the four Scrambler models). The other 21 model pages stay
-# published (three answer HTTP 500) but the menu no longer offers them; user decision 2026-11-22:
+# published (three answer HTTP 500) but the menu no longer offers them; design decision 2026-11-22:
 # a Ducati model missing from this menu is discontinued. Prices and specs are not changed.
 DUCATI_MENU = {
     "diavel-v4", "panigale-v2s", "panigale-v4", "panigale-v4-s", "multistrada-v2-s",

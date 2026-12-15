@@ -509,7 +509,7 @@ class BMWScraper(BaseScraper):
             self._apply_weight(specs, label_norm, value_clean)
             return
 
-    # wet (ready to ride, fuelled) overrides dry when the page lists both (CLAUDE.md)
+    # wet (ready to ride, fuelled) overrides dry when the page lists both (project data rules)
     WEIGHT_PRIORITY = {"wet": 3, "dry": 1}
 
     def _weight_type_from_label(self, label_norm: str):
@@ -576,7 +576,7 @@ class BMWScraper(BaseScraper):
             return min(prices)
 
         # Pre-order / launch price, e.g. "GIÁ NHẬN ĐẶT SỚM TỪ 689 TRIỆU ĐỒNG" — counts as the
-        # official price (user decision 2026-10-06). Only "giá ... từ N triệu" to avoid promo text.
+        # official price (design decision 2026-10-06). Only "giá ... từ N triệu" to avoid promo text.
         m = re.search(r"giá[^.\d]{0,40}?từ\s*(\d{2,4}(?:[.,]\d{1,3})?)\s*triệu", text, flags=re.I)
         if m:
             price = float(m.group(1).replace(",", ".")) * 1_000_000

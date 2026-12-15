@@ -22,7 +22,7 @@ class VOGEScraper(BaseScraper):
     ]
 
     # MForce (VN dealer) pages may miss seat height, so fall back to Voge's official global
-    # page (oem_foreign). Third-party spec sites are not allowed (CLAUDE.md integrity rules).
+    # page (oem_foreign). Third-party spec sites are not allowed (project data-integrity rules).
     FALLBACK_SPEC_URLS = {
         "Voge DS900X": "https://www.vogeglobal.com/ds900x",
     }

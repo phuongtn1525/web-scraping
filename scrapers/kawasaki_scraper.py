@@ -201,7 +201,7 @@ class KawasakiScraper(BaseScraper):
 
         specs[field] = extract_numbers(value)
 
-    # wet (kerb, with fuel) > wet without fuel > dry — wet overrides dry (CLAUDE.md)
+    # wet (kerb, with fuel) > wet without fuel > dry — wet overrides dry (project data rules)
     WEIGHT_PRIORITY = {"wet": 3, "wet_no_fuel": 2, "dry": 1}
 
     def _apply_weight(self, specs: dict, label: str, value: str):

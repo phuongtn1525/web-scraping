@@ -23,7 +23,7 @@ class DucatiScraper(BaseScraper):
 
     # VN page slug -> (model name, ducati.com tech-spec page). The tech-spec page is None when
     # the VN page links one itself; it is given here when the VN page links none or a page of
-    # another model. Road bikes in series production only (user decision 2026-10-30).
+    # another model. Road bikes in series production only (design decision 2026-10-30).
     PAGES = {
         "panigale-v2":               ("Panigale V2", None),
         "panigale-v2s":              ("Panigale V2 S", None),
@@ -79,8 +79,8 @@ class DucatiScraper(BaseScraper):
         "Scrambler Nightshift":    "https://scramblerducati.com/ww/bike/nightshift/",
     }
 
-    # Model years from the user's register of current models (data/specs/All Brand Model.docx,
-    # user decision 2026-10-30: its years are the reference). Pages report no model year. The
+    # Model years from my register of current models (data/specs/All Brand Model.docx,
+    # design decision 2026-10-30: its years are the reference). Pages report no model year. The
     # year goes into the model name, as the BMW scraper does for "S 1000 R 2025": the rows
     # crawled from ducativietnam.com until 2026-10-13 have no year, so a model now on sale gets
     # its own key and history, and the old row stays as a discontinued model.
